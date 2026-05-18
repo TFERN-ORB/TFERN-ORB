@@ -1,0 +1,12 @@
+version: "3.9"
+
+services:
+  scout:
+    build: .
+    env_file: .env
+    volumes:
+      - scout_data:/data
+    restart: unless-stopped
+
+volumes:
+  scout_data:

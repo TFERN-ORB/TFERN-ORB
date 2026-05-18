@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K8s Speaker Scout Digest</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 20px; color: #333; }
+  .container { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  .header { background: #326CE5; color: #fff; padding: 24px 32px; }
+  .header h1 { margin: 0; font-size: 22px; }
+  .header p { margin: 6px 0 0; opacity: 0.85; font-size: 14px; }
+  .summary { padding: 16px 32px; background: #EBF2FF; border-bottom: 1px solid #D0E3FF; font-size: 14px; color: #1a3a6e; }
+  table { width: 100%; border-collapse: collapse; }
+  th { background: #326CE5; color: #fff; padding: 12px 16px; text-align: left; font-size: 13px; white-space: nowrap; }
+  td { padding: 12px 16px; font-size: 13px; border-bottom: 1px solid #eee; vertical-align: top; }
+  tr:nth-child(even) td { background: #f9fbff; }
+  a { color: #326CE5; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .badge { display: inline-block; background: #e8f0fe; color: #1a3a6e; border-radius: 4px; padding: 2px 8px; font-size: 11px; }
+  .footer { padding: 16px 32px; font-size: 12px; color: #888; border-top: 1px solid #eee; }
+  .none { color: #aaa; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🚢 K8s Speaker Scout — UK Engineer Digest</h1>
+    <p>Generated {{ generated_at }} &nbsp;·&nbsp; {{ candidates|length }} new candidate{% if candidates|length != 1 %}s{% endif %}</p>
+  </div>
+
+  <div class="summary">
+    This digest contains UK-based engineers spotted giving Kubernetes talks at meetups and conferences.
+    All candidates have been filtered for UK location signals in their bios or event listings.
+  </div>
+
+  {% if candidates %}
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Event</th>
+        <th>Talk</th>
+        <th>LinkedIn</th>
+        <th>GitHub</th>
+        <th>Contact</th>
+        <th>UK Signal</th>
+        <th>Source</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for c in candidates %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td><strong>{{ c.name }}</strong></td>
+        <td><span class="badge">{{ c.event_name }}</span></td>
+        <td>{{ c.talk_title }}</td>
+        <td>
+          {% if c.linkedin_url %}
+            {% if c.linkedin_url.startswith('search:') %}
+              <a href="{{ c.linkedin_url[7:] }}" target="_blank">🔍 Search</a>
+            {% else %}
+              <a href="{{ c.linkedin_url }}" target="_blank">Profile</a>
+            {% endif %}
+          {% else %}
+            <span class="none">—</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if c.github_url and c.github_confidence >= 0.80 %}
+            <a href="{{ c.github_url }}" target="_blank">{{ c.github_url.split('/')[-1] }}</a>
+          {% elif c.github_url %}
+            <a href="{{ c.github_url }}" target="_blank">{{ c.github_url.split('/')[-1] }}</a> <em style="font-size:11px;color:#aaa;">(low confidence)</em>
+          {% else %}
+            <span class="none">—</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if c.email %}<div>✉ <a href="mailto:{{ c.email }}">{{ c.email }}</a></div>{% endif %}
+          {% if c.twitter_handle %}<div>𝕏 <a href="https://x.com/{{ c.twitter_handle }}" target="_blank">@{{ c.twitter_handle }}</a></div>{% endif %}
+          {% if not c.email and not c.twitter_handle %}<span class="none">—</span>{% endif %}
+        </td>
+        <td><span class="badge">{{ c.location_hint }}</span></td>
+        <td><a href="{{ c.source_url }}" target="_blank">Link</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <div style="padding: 32px; text-align: center; color: #888;">No new candidates found since the last digest.</div>
+  {% endif %}
+
+  <div class="footer">
+    K8s Speaker Scout &nbsp;·&nbsp; Sources: KubeCon/Sched.com, London Kubernetes User Group, Cloud Native London, CNCF Community, Platform Engineering, YouTube CNCF<br>
+    To stop receiving these emails, remove EMAIL_TO from your .env configuration.
+  </div>
+</div>
+</body>
+</html>
