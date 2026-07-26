@@ -1,0 +1,78 @@
+// Wedding RSVP data model.
+//
+// A Household is the unit an invite code unlocks. Access to each day is
+// modelled independently (day1Access / day2Access) so the three guest
+// tiers from the brief fall out as combinations rather than a fixed enum:
+//   - Day1 + Day2 guests  -> day1Access=FULL, day2Access=FULL
+//   - Day1 only guests    -> day1Access=FULL, day2Access=NONE
+//   - Evening only guests -> day1Access=EVENING and/or day2Access=EVENING
+//
+// Each Guest belongs to a Household and has independent RSVP status per day,
+// so a household of 4 can split attendance per person and per event.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum AccessLevel {
+  NONE
+  FULL
+  EVENING
+}
+
+enum RsvpStatus {
+  PENDING
+  ATTENDING
+  NOT_ATTENDING
+  TENTATIVE
+}
+
+model Household {
+  id          String   @id @default(cuid())
+  name        String
+  inviteCode  String   @unique
+  email       String?
+  phone       String?
+  day1Access  AccessLevel @default(NONE)
+  day2Access  AccessLevel @default(NONE)
+  songRequest String?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  guests Guest[]
+}
+
+model Guest {
+  id          String   @id @default(cuid())
+  householdId String
+  household   Household @relation(fields: [householdId], references: [id], onDelete: Cascade)
+
+  name    String
+  isChild Boolean @default(false)
+
+  day1Status  RsvpStatus @default(PENDING)
+  day1Dietary String?
+
+  day2Status         RsvpStatus @default(PENDING)
+  day2Dietary        String?
+  day2ReminderSentAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([householdId])
+}
+
+// Simple key/value store for the handful of admin-editable settings
+// (Day 1 RSVP deadline is TBC per the brief; Day 2 tentative conversion
+// deadline defaults to 1 Apr 2027 but stays editable from /admin/settings).
+model Setting {
+  key   String @id
+  value String
+}
