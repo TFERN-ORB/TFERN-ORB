@@ -1,0 +1,110 @@
+"""Render and send the alert and digest emails.
+
+Phase 1: only the dry-run sender exists (writes out/*.html). Phase 10 adds Gmail / Resend.
+"""
+from __future__ import annotations
+
+import os
+import re
+from dataclasses import dataclass, field
+from datetime import date, datetime
+from pathlib import Path
+from typing import Protocol
+
+from jinja2 import Environment, PackageLoader, select_autoescape
+
+from radar.models import Job
+
+_env = Environment(
+    loader=PackageLoader("radar", "templates"),
+    autoescape=select_autoescape(["html", "j2"]),
+    trim_blocks=True,
+    lstrip_blocks=True,
+)
+_PATTERNS = {"hybrid": "Hybrid", "remote": "Remote", "onsite": "Office-based", "unknown": "Pattern n/k"}
+_env.filters["pattern_label"] = lambda p: _PATTERNS.get(p, p)
+_env.filters["nice_date"] = lambda d: f"{d:%a} {d.day} {d:%b %Y}" if d else ""
+
+
+@dataclass
+class Email:
+    subject: str
+    html: str
+    to: list[str]
+    bcc: list[str] = field(default_factory=list)
+    slug: str = "email"
+
+
+def recipients() -> tuple[list[str], list[str]]:
+    to = os.environ.get("RECIPIENT_EMAIL", "rachelbostock19@gmail.com")
+    bcc = os.environ.get("BCC_EMAIL", "")
+    return [to], [b for b in [bcc] if b]
+
+
+def render_alert(jobs: list[Job]) -> Email:
+    to, bcc = recipients()
+    if len(jobs) == 1:
+        subject = f"🔥 Perfect match: {jobs[0].title} at {jobs[0].employer}"
+    else:
+        subject = f"🔥 {len(jobs)} perfect matches: {jobs[0].title} at {jobs[0].employer} + more"
+    html = _env.get_template("alert.html.j2").render(jobs=jobs)
+    return Email(subject=subject, html=html, to=to, bcc=bcc, slug=f"alert-{jobs[0].id}")
+
+
+@dataclass
+class Digest:
+    today: date
+    perfect: list[Job]
+    strong: list[Job]
+    closing: list[Job]
+    quiet_brands: list[str]
+    total: int
+
+    @property
+    def shown(self) -> int:
+        return len(self.perfect) + len(self.strong)
+
+    @property
+    def job_ids(self) -> list[str]:
+        return [j.id for j in self.perfect + self.strong]
+
+
+def render_digest(d: Digest) -> Email:
+    to, bcc = recipients()
+    subject = f"Weekly roles digest – {d.today.day} {d.today:%B %Y}"
+    html = _env.get_template("digest.html.j2").render(
+        today=d.today, perfect=d.perfect, strong=d.strong, closing=d.closing,
+        quiet_brands=d.quiet_brands, total=d.total, shown=d.shown, more=d.total - d.shown,
+    )
+    return Email(subject=subject, html=html, to=to, bcc=bcc, slug=f"digest-{d.today.isoformat()}")
+
+
+class Sender(Protocol):
+    def send(self, email: Email) -> str: ...
+
+
+class DryRunSender:
+    """Writes each email to out/<slug>.html with the headers in an HTML comment."""
+
+    def __init__(self, out_dir: Path):
+        self.out_dir = Path(out_dir)
+
+    def send(self, email: Email) -> str:
+        self.out_dir.mkdir(parents=True, exist_ok=True)
+        path = self.out_dir / f"{re.sub(r'[^A-Za-z0-9_.-]', '_', email.slug)}.html"
+        header = (
+            f"<!-- DRY RUN {datetime.now():%Y-%m-%d %H:%M}\n"
+            f"Subject: {email.subject}\nTo: {', '.join(email.to)}\n"
+            f"Bcc: {', '.join(email.bcc) or '-'}\n-->\n"
+        )
+        path.write_text(header + email.html, encoding="utf-8")
+        return str(path)
+
+
+def get_sender(dry_run: bool, out_dir: Path) -> Sender:
+    if dry_run:
+        return DryRunSender(out_dir)
+    raise SystemExit(
+        "Live email sending is not built yet (phase 10) and stays off until Tom says 'go live'. "
+        "Use --dry-run."
+    )

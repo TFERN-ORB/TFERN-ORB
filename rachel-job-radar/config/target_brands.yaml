@@ -1,0 +1,49 @@
+# Brand -> ATS. `ats: unknown` = still to discover (phase 2/3).
+# ats values: greenhouse | lever | lever_eu | ashby | workable | smartrecruiters |
+#             workday | teamtailor | successfactors | custom | unknown
+# Confirmed in the spec:
+- {name: Strava, ats: greenhouse, slug: strava, sector: fitness_sport}
+- {name: Flo Health, ats: greenhouse, slug: flohealth, sector: womens_health}
+- {name: Peppy, ats: lever_eu, slug: peppy, sector: womens_health}
+
+# To discover (spec list):
+- {name: BBC, ats: unknown, sector: media}
+- {name: BBC Studios, ats: unknown, sector: media}
+- {name: ITV, ats: unknown, sector: media}
+- {name: ASOS, ats: unknown, sector: fashion}
+- {name: Marks & Spencer, ats: unknown, sector: retail}
+- {name: Lululemon, ats: unknown, sector: fitness_sport}
+- {name: Adidas, ats: unknown, sector: fitness_sport}
+- {name: New Balance, ats: unknown, sector: fitness_sport}
+- {name: Salomon, ats: unknown, sector: fitness_sport}
+- {name: Jubel, ats: unknown, sector: other}
+- {name: Sainsbury's, ats: unknown, sector: retail}
+- {name: TALA, ats: unknown, sector: fitness_sport}
+- {name: Saucony, ats: unknown, sector: fitness_sport}
+- {name: Nike, ats: unknown, sector: fitness_sport}
+- {name: Runna, ats: unknown, sector: fitness_sport}
+- {name: Abercrombie & Fitch, ats: unknown, sector: fashion}
+- {name: Le Creuset, ats: unknown, sector: retail}
+- {name: Crocs, ats: unknown, sector: fashion}
+- {name: Under Armour, ats: unknown, sector: fitness_sport}
+
+# Extra suggestions:
+- {name: Gymshark, ats: unknown, sector: fitness_sport}
+- {name: Third Space, ats: unknown, sector: fitness_sport}
+- {name: Hyrox, ats: unknown, sector: fitness_sport}
+- {name: Peloton UK, ats: unknown, sector: fitness_sport}
+- {name: Whoop, ats: unknown, sector: fitness_sport}
+- {name: On Running, ats: unknown, sector: fitness_sport}
+- {name: Sweaty Betty, ats: unknown, sector: fitness_sport}
+- {name: Represent, ats: unknown, sector: fashion}
+- {name: Elvie, ats: unknown, sector: womens_health}
+- {name: Maven, ats: unknown, sector: womens_health}
+- {name: Hertility, ats: unknown, sector: womens_health}
+- {name: Juniper, ats: unknown, sector: womens_health}
+- {name: Teach First, ats: unknown, sector: education}
+- {name: Ark, ats: unknown, sector: education}
+- {name: Oak National Academy, ats: unknown, sector: education}
+- {name: The Open University, ats: unknown, sector: education}
+- {name: Coursera UK, ats: unknown, sector: education}
+- {name: FutureLearn, ats: unknown, sector: education}
+- {name: Multiverse, ats: unknown, sector: education}

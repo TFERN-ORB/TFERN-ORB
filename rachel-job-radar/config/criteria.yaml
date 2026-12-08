@@ -1,0 +1,45 @@
+# Rules from SPEC.md §1 / §7. Edit here, not in code.
+salary_floor: 52000
+perfect_salary_floor: 60000
+perfect_fit_score: 85
+perfect_sales_confidence: 0.8   # is_sales=false must be at least this confident
+digest_min_fit_score: 60
+digest_cap: 10
+closing_soon_days: 7
+lookback_days: 30               # daily run re-pulls this window ("old jobs it missed")
+deep_backfill_days: 90
+max_llm_calls_per_run: 300
+
+locations: [London, Greater London, Remote UK, United Kingdom (Remote)]
+
+title_include:
+  - client services
+  - client service
+  - client success
+  - customer success
+  - account manager
+  - senior account manager
+  - account director
+  - client partner
+  - partnerships manager
+  - partnership manager
+  - partner manager
+  - relationship manager
+  - member relations
+  - partner relations
+
+title_exclude:
+  - sales
+  - business development
+  - bdr
+  - sdr
+  - new business
+  - account executive
+  - trainee
+  - assistant
+  - graduate
+  - intern
+
+perfect_sectors: [fashion, fitness_sport, education, womens_health]
+perfect_pattern: hybrid
+excluded_industries: [banking, legal, insurance]

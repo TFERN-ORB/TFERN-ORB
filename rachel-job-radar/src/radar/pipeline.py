@@ -1,0 +1,118 @@
+"""The daily run, the Friday digest and their steps (spec §5)."""
+from __future__ import annotations
+
+import logging
+from datetime import date, datetime, timedelta
+
+from radar.clock import london_now
+from radar.config import Config
+from radar.emailer import Digest, Sender, render_alert, render_digest
+from radar.filters import is_perfect_match
+from radar.models import normalise_employer
+from radar.sources import SourceContext, enabled_sources
+from radar.store import Store, utcnow
+
+log = logging.getLogger(__name__)
+
+
+def collect(store: Store, cfg: Config, ctx: SourceContext) -> tuple[dict, dict]:
+    """5.1: run every enabled source; upsert what they return. Errors are per source."""
+    counts: dict[str, dict[str, int]] = {}
+    errors: dict[str, str] = {}
+    for name, fn in enabled_sources(cfg).items():
+        seen = new = 0
+        try:
+            for job in fn(cfg, ctx):
+                _, is_new = store.upsert_seen(job)
+                seen += 1
+                new += int(is_new)
+        except Exception as exc:  # one source must never kill the run
+            log.exception("source %s failed", name)
+            errors[name] = f"{type(exc).__name__}: {exc}"[:500]
+        counts[name] = {"seen": seen, "new": new}
+    return counts, errors
+
+
+def refresh_perfect_flags(store: Store, cfg: Config) -> int:
+    """Recompute is_perfect_match from current fields. Returns how many are perfect."""
+    n = 0
+    for job in store.query("status != 'closed'"):
+        flag = is_perfect_match(job, cfg.criteria)
+        n += int(flag)
+        if flag != job.is_perfect_match:
+            job.is_perfect_match = flag
+            store.save(job)
+    return n
+
+
+def send_alerts(store: Store, sender: Sender, dry_run: bool) -> list[str]:
+    """5.7: one combined email for all new perfect matches."""
+    jobs = store.pending_alerts()
+    if not jobs:
+        return []
+    where = sender.send(render_alert(jobs))
+    log.info("alert for %d job(s) -> %s", len(jobs), where)
+    if not dry_run:
+        store.mark([j.id for j in jobs], "alert_sent_at")
+    return [where]
+
+
+def run_daily(store: Store, cfg: Config, sender: Sender, dry_run: bool, deep: bool = False) -> dict:
+    kind = "backfill" if deep else "daily"
+    run_id = store.start_run(kind, dry_run)
+    days = cfg.criteria["deep_backfill_days" if deep else "lookback_days"]
+    counts, errors = collect(store, cfg, SourceContext(lookback_days=days, deep=deep))
+    # Phases 7–9 slot in here: normalise -> dedupe -> rule filter -> classify -> liveness.
+    perfect = refresh_perfect_flags(store, cfg)
+    sent = send_alerts(store, sender, dry_run)
+    total_seen = sum(c["seen"] for c in counts.values())
+    summary = {
+        "sources": counts, "total_seen": total_seen, "perfect_live": perfect,
+        "alerts": sent, "jobs_in_db": store.count(),
+    }
+    store.finish_run(run_id, ok=not errors, counts=summary, errors=errors)
+    summary["errors"] = errors
+    return summary
+
+
+def quiet_brands(store: Store, cfg: Config, since: datetime) -> list[str]:
+    """Target brands we actively check (known ATS) that produced nothing new since `since`."""
+    active = {normalise_employer(e) for e in store.employers_seen_since(since)}
+    return [
+        b["name"] for b in cfg.brands
+        if b.get("ats", "unknown") != "unknown" and normalise_employer(b["name"]) not in active
+    ]
+
+
+def build_digest(store: Store, cfg: Config, today: date | None = None) -> Digest:
+    """5.8: perfect first, then by fit; capped."""
+    c = cfg.criteria
+    today = today or london_now().date()
+    cands = store.digest_candidates(c["digest_min_fit_score"])
+    shown = cands[: c["digest_cap"]]
+    return Digest(
+        today=today,
+        perfect=[j for j in shown if j.is_perfect_match],
+        strong=[j for j in shown if not j.is_perfect_match],
+        closing=store.closing_soon(today, c["closing_soon_days"]),
+        quiet_brands=quiet_brands(store, cfg, utcnow() - timedelta(days=7)),
+        total=len(cands),
+    )
+
+
+def send_digest(store: Store, cfg: Config, sender: Sender, dry_run: bool) -> dict:
+    run_id = store.start_run("digest", dry_run)
+    # Phase 9: re-check liveness of every candidate here before building.
+    refresh_perfect_flags(store, cfg)
+    digest = build_digest(store, cfg)
+    where = sender.send(render_digest(digest))
+    if not dry_run:
+        store.mark(digest.job_ids, "digest_sent_at")
+    summary = {
+        "perfect": len(digest.perfect), "strong": len(digest.strong),
+        "more": digest.total - digest.shown, "closing_soon": len(digest.closing),
+        "quiet_brands": len(digest.quiet_brands), "output": where,
+    }
+    store.finish_run(run_id, ok=True, counts=summary, errors={})
+    return summary
+

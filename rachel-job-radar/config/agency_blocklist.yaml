@@ -1,0 +1,116 @@
+# Recruitment agencies: any posting from these is dropped.
+recruitment_agencies:
+  - Hays
+  - Michael Page
+  - Page Personnel
+  - PageGroup
+  - Robert Walters
+  - Robert Half
+  - Reed Specialist Recruitment
+  - Reed Recruitment
+  - Prospectus
+  - Harris Hill
+  - Sphere Digital Recruitment
+  - Peas Recruitment
+  - Peaches Recruitment
+  - Stopgap
+  - Gravitas Recruitment
+  - Hanson Search
+  - Searchability
+  - Goodman Masson
+  - Major Players
+  - Aspire
+  - Talent Spa
+  - Digital Gurus
+  - Cooper Lomaz
+  - Tiro Partners
+  - Arrows Group
+  - Allen & York
+  - La Fosse
+  - Morgan McKinley
+  - Adecco
+  - Manpower
+  - Randstad
+  - Pertemps
+  - Office Angels
+  - Kforce
+  - Totaljobs
+
+# Phrases that mark an agency ad, whatever the poster's name.
+recruitment_phrases:
+  - on behalf of our client
+  - my client
+  - our client is
+  - our client are
+  - we are recruiting for
+  - we are partnering with
+  - i am recruiting
+  - i'm recruiting
+  - exclusively partnering
+  - recruitment agency
+  - employment agency
+  - acting as an employment
+
+# Words in an employer name/description that suggest a creative-style agency.
+creative_agency_markers:
+  - creative agency
+  - design agency
+  - pr agency
+  - public relations agency
+  - media agency
+  - marketing agency
+  - experiential agency
+  - digital agency
+  - advertising agency
+  - integrated agency
+  - brand agency
+  - comms agency
+  - communications agency
+
+# Agencies stay IN if they are sports- or fashion-focused.
+agency_exception_markers:
+  - sport
+  - sports
+  - fashion
+  - athlete
+  - football
+  - fitness
+
+# Traditional corporate finance — out.
+excluded_employers:
+  - Barclays
+  - HSBC
+  - Lloyds Banking Group
+  - NatWest
+  - Santander
+  - JPMorgan
+  - J.P. Morgan
+  - Goldman Sachs
+  - Morgan Stanley
+  - Citi
+  - Deutsche Bank
+  - UBS
+  - Standard Chartered
+  - Aviva
+  - Allianz
+  - AXA
+  - Zurich
+  - Lloyd's of London
+  - Legal & General
+  - Hiscox
+  - Clifford Chance
+  - Allen & Overy
+  - A&O Shearman
+  - Linklaters
+  - Freshfields
+  - Slaughter and May
+excluded_industry_markers:
+  - bank
+  - banking
+  - law firm
+  - solicitors
+  - llp
+  - insurance
+  - insurer
+  - underwriting
+  - reinsurance

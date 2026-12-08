@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><body style="margin:0;padding:0;background:#f6f3ef;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
+  <tr><td style="padding:0 0 16px;">
+    <div style="font-size:20px;font-weight:600;color:#1f1d1a;">Weekly roles digest – {{ today|nice_date }}</div>
+    <div style="font-size:14px;color:#57534e;margin-top:4px;">
+      {% if total == 0 %}No new roles cleared the bar this week.
+      {% else %}{{ shown }} role{{ "s" if shown != 1 }} worth a look{% if more %}, plus {{ more }} more that scored lower{% endif %}. All checked as still open this morning.{% endif %}
+    </div>
+  </td></tr>
+
+  {% if perfect %}
+  <tr><td style="padding:4px 0 8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#c27c0e;">★ Perfect matches</td></tr>
+  <tr><td>{% for job in perfect %}{% with star=true, alerted=job.alert_sent_at is not none %}{% include "_job_card.html.j2" %}{% endwith %}{% endfor %}</td></tr>
+  {% endif %}
+
+  {% if strong %}
+  <tr><td style="padding:8px 0 8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#57534e;">Strong matches</td></tr>
+  <tr><td>{% for job in strong %}{% include "_job_card.html.j2" %}{% endfor %}</td></tr>
+  {% endif %}
+
+  {% if closing %}
+  <tr><td style="padding:8px 0 8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#57534e;">Still open, closing soon</td></tr>
+  <tr><td style="font-size:14px;color:#1f1d1a;padding-bottom:12px;">
+    {% for job in closing %}<div style="margin-bottom:6px;"><a href="{{ job.apply_url or job.url }}" style="color:#2f5d8a;">{{ job.title }}</a> – {{ job.employer }} · closes {{ job.closing_date|nice_date }}</div>{% endfor %}
+  </td></tr>
+  {% endif %}
+
+  {% if quiet_brands %}
+  <tr><td style="padding:8px 0 6px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#57534e;">Target brands with nothing this week</td></tr>
+  <tr><td style="font-size:13px;color:#8a847c;padding-bottom:12px;">{{ quiet_brands|join(", ") }}</td></tr>
+  {% endif %}
+
+  <tr><td style="font-size:12px;color:#8a847c;padding-top:8px;border-top:1px solid #e6e1da;">Rachel Job Radar · London / remote-UK client services &amp; account management, £52k+, no sales or agency roles.</td></tr>
+</table></td></tr></table>
+</body></html>
