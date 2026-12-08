@@ -117,3 +117,31 @@ def test_bad_job_does_not_sink_board(family):
     bad = []
     _, jobs, total = brands.fetch_brand(s, {"name": "Peppy", "ats": "lever_eu", "slug": "peppy"}, family, bad)
     assert total == 3 and len(jobs) == 1 and len(bad) == 1
+
+
+class RoutedSession:
+    """Returns a payload by URL substring."""
+
+    def __init__(self, routes):
+        self.routes, self.urls = routes, []
+
+    def get_json(self, url, **kw):
+        self.urls.append(url)
+        for key, payload in self.routes.items():
+            if key in url:
+                return payload
+        raise AssertionError(f"unexpected url {url}")
+
+
+def test_smartrecruiters_fetches_detail_only_for_kept_jobs(family):
+    detail = load("smartrecruiters_asos_detail.json")
+    s = RoutedSession({"/postings?": load("smartrecruiters_asos_list.json"), "/postings/": detail})
+    src, jobs, total = brands.fetch_brand(s, {"name": "ASOS", "ats": "smartrecruiters", "slug": "asos", "sector": "fashion"}, family)
+    assert src == "smartrecruiters" and total == 2
+    assert "country=gb" in s.urls[0]
+    # Buying Assistant is outside the role family: no detail call for it
+    assert len([u for u in s.urls if "/postings/" in u]) == 1
+    assert [j.title for j in jobs] == ["Account Management Assistant (ASOS Partner Fulfilment)"]
+    j = jobs[0]
+    assert j.is_london and j.url.startswith("https://jobs.smartrecruiters.com/ASOS/")
+    assert len(j.description_text) > 500 and "<" not in j.description_text

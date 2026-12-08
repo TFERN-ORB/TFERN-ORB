@@ -4,8 +4,8 @@ target_brands: {enabled: true}          # reads every brand in target_brands.yam
 greenhouse: {enabled: true}
 lever: {enabled: true}
 ashby: {enabled: true}
-workday: {enabled: false}               # phase 3
-smartrecruiters: {enabled: false}       # phase 3
+workday: {enabled: true}
+smartrecruiters: {enabled: true}
 workable: {enabled: false}
 teamtailor: {enabled: false}
 adzuna: {enabled: false, needs: [ADZUNA_APP_ID, ADZUNA_APP_KEY]}   # phase 4

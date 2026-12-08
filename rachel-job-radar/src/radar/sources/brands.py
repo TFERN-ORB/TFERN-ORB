@@ -7,7 +7,7 @@ from typing import Iterator
 from radar.config import Config
 from radar.models import Job
 from radar.sources import SourceContext, register
-from radar.sources import ashby, greenhouse, lever
+from radar.sources import ashby, greenhouse, lever, smartrecruiters, workday
 from radar.sources.common import is_relevant_location, title_in_family
 from radar.sources.http import PoliteSession
 
@@ -20,7 +20,14 @@ FETCHERS = {
     "lever": (lever, None, "lever"),
     "lever_eu": (lever, "eu", "lever"),
     "ashby": (ashby, None, "ashby"),
+    "smartrecruiters": (smartrecruiters, None, "smartrecruiters"),
+    "workday": (workday, None, "workday"),
 }
+
+
+def board_id(brand: dict) -> str:
+    """Slug for most ATSs; the full board URL for Workday."""
+    return brand.get("url") if brand.get("ats") == "workday" else brand["slug"]
 
 
 def fetch_brand(session: PoliteSession, brand: dict, family: list[str],
@@ -28,10 +35,22 @@ def fetch_brand(session: PoliteSession, brand: dict, family: list[str],
     """Return (source name, relevant UK jobs, total jobs on board). A job that can't be
     parsed is skipped and noted in `bad`; it never sinks the rest of the board."""
     mod, region, _ = FETCHERS[brand["ats"]]
-    raws = mod.fetch(session, brand["slug"], region)
+    bid = board_id(brand)
+    raws = mod.fetch(session, bid, region)
     jobs = []
     for raw in raws:
         kw = {"region": region} if mod is lever else {}
+        if mod is smartrecruiters:
+            # cheap pre-check on list fields, then one detail call per kept job
+            if not (is_relevant_location(smartrecruiters.location_text(raw))
+                    and title_in_family(raw.get("name", ""), family)):
+                continue
+            kw = {"get_detail": lambda pid: smartrecruiters.detail(session, bid, pid)}
+        elif mod is workday:
+            if not (workday.list_location_ok(raw, is_relevant_location)
+                    and title_in_family(raw.get("title", ""), family)):
+                continue
+            kw = {"get_detail": lambda path: workday.detail(session, bid, path), "board_url": bid}
         try:
             job = mod.to_job(raw, brand["name"], brand.get("sector", "unknown"), **kw)
         except Exception as exc:
