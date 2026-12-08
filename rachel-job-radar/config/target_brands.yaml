@@ -1,8 +1,19 @@
 # Brand -> ATS. `ats: unknown` = not on a public Greenhouse/Lever/Ashby/SmartRecruiters/Workable
-# board (checked 2026-12-08 with `radar discover`); phase 3 looks at Workday and careers pages.
+# board (checked 2026-12-08 with `radar discover`, then each careers page's apply links).
+# Where the rest are (2026-12-08), for later phases:
+#  - Job boards only (phase 6 feeds): Jubel, Veja -> Welcome to the Jungle / Escape the City;
+#    Beavertown -> LinkedIn only.
+#  - Other systems, no reader yet: Nike (Avature, nikeats.avature.net), Saucony + Sweaty Betty
+#    (Wolverine Workday wwwinc.wd1/WWW, returned 429 and site name unconfirmed), Third Space +
+#    LTA (Eploy), Le Creuset (Teamdash), Sainsbury's (own site), Vinted (own site), Hyrox
+#    (Deel), Ultrahuman (Zoho), PureGym (inploi), Adanola (Pinpoint, 0 jobs), Puttshack
+#    (Hirebridge), Tracksmith (own pages), Mindful Chef (Personio, feed switched off).
+#  - No vacancies / email only: TALA, Camden Town, Allplants, Fever-Tree, Frame, Teach First.
+#  - Couldn't load (503/403): Lululemon, Adidas, BBC, ITV, Selfridges, DICE, Flight Club,
+#    Lucky Saint, Gymbox, Castore, Depop, Sezane, FutureLearn, Parkrun, Playtomic.
 # Slug guesses that hit a DIFFERENT company (don't reuse): New Balance->greenhouse/new,
 # TALA->lever/tala, Ark->greenhouse/ark, Oak->ashby/oak, Mindful Chef->lever/mindful,
-# Formula E->ashby/formula, Seneca->ashby/seneca, Up Learn->ashby/up.
+# Formula E->ashby/formula (real board: Teamtailor), Seneca->ashby/seneca, Up Learn->ashby/up.
 # Unconfirmed (empty or ambiguous boards): Maven->ashby/maven, Natural Cycles->ashby/natural,
 # Pip & Nut->lever/pip, Under Armour/1Rebel->workable (0 jobs).
 # ats values: greenhouse | lever | lever_eu | ashby | workable | smartrecruiters |
@@ -17,7 +28,7 @@
 - {name: BBC Studios, ats: unknown, sector: media}
 - {name: ITV, ats: unknown, sector: media}
 - {name: ASOS, ats: smartrecruiters, slug: asos, sector: fashion}
-- {name: Marks & Spencer, ats: unknown, sector: retail}
+- {name: Marks & Spencer, ats: oracle, url: https://fa-eqid-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1, sector: retail}
 - {name: Lululemon, ats: unknown, sector: fitness_sport}
 - {name: Adidas, ats: unknown, sector: fitness_sport}
 - {name: New Balance, ats: unknown, sector: fitness_sport}
@@ -28,10 +39,10 @@
 - {name: Saucony, ats: unknown, sector: fitness_sport}
 - {name: Nike, ats: unknown, sector: fitness_sport}
 - {name: Runna, ats: ashby, slug: runna, sector: fitness_sport}
-- {name: Abercrombie & Fitch, ats: unknown, sector: fashion}
+- {name: Abercrombie & Fitch, ats: workday, url: https://abercrombie.wd108.myworkdayjobs.com/anf, sector: fashion}
 - {name: Le Creuset, ats: unknown, sector: retail}
-- {name: Crocs, ats: unknown, sector: fashion}
-- {name: Under Armour, ats: unknown, sector: fitness_sport}
+- {name: Crocs, ats: successfactors, url: https://careers-crocsinc.jobs.hr.cloud.sap, sector: fashion}
+- {name: Under Armour, ats: successfactors, url: https://careers.underarmour.com, sector: fitness_sport}
 
 # Extra suggestions:
 - {name: Gymshark, ats: greenhouse, slug: gymshark, sector: fitness_sport}
@@ -41,15 +52,15 @@
 - {name: Whoop, ats: ashby, slug: whoop, sector: fitness_sport}
 - {name: On Running, ats: greenhouse, slug: onrunning, sector: fitness_sport}
 - {name: Sweaty Betty, ats: unknown, sector: fitness_sport}
-- {name: Represent, ats: unknown, sector: fashion}
-- {name: Elvie, ats: unknown, sector: womens_health}
+- {name: Represent, ats: teamtailor, url: https://careers.representclo.com, sector: fashion}
+- {name: Elvie, ats: greenhouse, slug: willow-blossom, sector: womens_health}
 - {name: Maven, ats: unknown, sector: womens_health}
 - {name: Hertility, ats: unknown, sector: womens_health}
 - {name: Juniper, ats: unknown, sector: womens_health}
 - {name: Teach First, ats: unknown, sector: education}
 - {name: Ark, ats: unknown, sector: education}
 - {name: Oak National Academy, ats: unknown, sector: education}
-- {name: The Open University, ats: unknown, sector: education}
+- {name: The Open University, ats: successfactors, url: https://jobs.open.ac.uk, sector: education}
 - {name: Coursera UK, ats: greenhouse, slug: coursera, sector: education}
 - {name: FutureLearn, ats: unknown, sector: education}
 - {name: Multiverse, ats: ashby, slug: multiverse, sector: education}
@@ -71,17 +82,17 @@
 - {name: Dash Water, ats: unknown, sector: other, group: challenger_consumer}
 - {name: TRIP Drinks, ats: unknown, sector: other, group: challenger_consumer, slug_hints: [trip, drinktrip]}
 - {name: MOJU, ats: unknown, sector: other, group: challenger_consumer}
-- {name: Minor Figures, ats: unknown, sector: other, group: challenger_consumer}
-- {name: Oatly, ats: unknown, sector: other, group: challenger_consumer}
-- {name: Huel, ats: unknown, sector: fitness_sport, group: challenger_consumer}
+- {name: Minor Figures, ats: personio, url: https://minor-figures.jobs.personio.com, sector: other, group: challenger_consumer}
+- {name: Oatly, ats: teamtailor, url: https://careers.oatly.com, sector: other, group: challenger_consumer}
+- {name: Huel, ats: teamtailor, url: https://careers.huel.com, sector: fitness_sport, group: challenger_consumer}
 - {name: Grind, ats: unknown, sector: other, group: challenger_consumer}
-- {name: Tony's Chocolonely, ats: unknown, sector: other, group: challenger_consumer, slug_hints: [tonyschocolonely]}
+- {name: Tony's Chocolonely, ats: recruitee, url: https://jobs.tonyschocolonely.com, sector: other, group: challenger_consumer, slug_hints: [tonyschocolonely]}
 - {name: Pip & Nut, ats: unknown, sector: other, group: challenger_consumer, slug_hints: [pipandnut]}
 - {name: Gousto, ats: smartrecruiters, slug: gousto, sector: other, group: challenger_consumer}
 - {name: Mindful Chef, ats: unknown, sector: other, group: challenger_consumer}
-- {name: Oddbox, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Oddbox, ats: teamtailor, url: https://careers.oddbox.co.uk, sector: other, group: challenger_consumer}
 - {name: Allplants, ats: unknown, sector: other, group: challenger_consumer}
-- {name: Deliciously Ella, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Deliciously Ella, ats: successfactors, url: https://careers.hero-group.ch, sector: other, group: challenger_consumer}
 - {name: Who Gives A Crap, ats: greenhouse, slug: whogivesacrap, sector: other, group: challenger_consumer, slug_hints: [whogivesacrap]}
 
 # Fun experiences, events and entertainment
@@ -116,7 +127,7 @@
 - {name: Playtomic, ats: unknown, sector: fitness_sport}
 - {name: Parkrun, ats: unknown, sector: fitness_sport}
 - {name: Premier League, ats: unknown, sector: fitness_sport}
-- {name: Formula E, ats: unknown, sector: fitness_sport}
+- {name: Formula E, ats: teamtailor, url: https://careers.fiaformulae.com, sector: fitness_sport}
 - {name: Matchroom, ats: unknown, sector: fitness_sport}
 - {name: Lawn Tennis Association, ats: unknown, sector: fitness_sport, slug_hints: [lta]}
 
@@ -136,7 +147,7 @@
 - {name: ME+EM, ats: unknown, sector: fashion, slug_hints: [meandem, me-em]}
 - {name: Sezane, ats: unknown, sector: fashion}
 - {name: Mulberry, ats: lever, slug: mulberry, sector: fashion}
-- {name: Burberry, ats: unknown, sector: fashion}
+- {name: Burberry, ats: successfactors, url: https://burberrycareers.com, sector: fashion}
 - {name: Net-a-Porter, ats: unknown, sector: fashion, slug_hints: [ynap, netaporter]}
 - {name: Selfridges, ats: unknown, sector: fashion}
 
@@ -153,12 +164,12 @@
 - {name: Bloody Good Period, ats: unknown, sector: womens_health}
 
 # Education
-- {name: Kahoot, ats: unknown, sector: education}
+- {name: Kahoot, ats: workable, slug: kahoot, sector: education}
 - {name: Duolingo, ats: greenhouse, slug: duolingo, sector: education}
 - {name: GoStudent, ats: greenhouse, slug: gostudent, sector: education}
 - {name: Seneca Learning, ats: unknown, sector: education, slug_hints: [senecalearning, seneca]}
-- {name: Atom Learning, ats: unknown, sector: education}
-- {name: Third Space Learning, ats: unknown, sector: education}
+- {name: Atom Learning, ats: teamtailor, url: https://careers.atomlearning.com, sector: education}
+- {name: Third Space Learning, ats: workable, slug: thirdspacelearning, sector: education}
 - {name: Sparx, ats: greenhouse, slug: sparxlearning, sector: education, slug_hints: [sparx, sparxlearning]}
 - {name: Century Tech, ats: unknown, sector: education, slug_hints: [centurytech, century]}
 - {name: Bright Network, ats: greenhouse, slug: brightnetwork, sector: education}
@@ -167,4 +178,4 @@
 - {name: Up Learn, ats: unknown, sector: education, slug_hints: [uplearn]}
 - {name: Springpod, ats: unknown, sector: education}
 - {name: Cambridge University Press & Assessment, ats: unknown, sector: education, slug_hints: [cambridge]}
-- {name: Pearson, ats: unknown, sector: education}
+- {name: Pearson, ats: oracle, url: https://hccz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2, sector: education}

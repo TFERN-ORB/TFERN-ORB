@@ -32,7 +32,8 @@ Friday 12:00 UK digest (★ first), each role sent once. Recipient
 
 1. ✅ Skeleton: repo, config files, SQLite store, Job model, CLI, `--dry-run`.
 2. ✅ ATS sources: Greenhouse, Lever, Ashby + brand discovery (`radar discover`).
-3. Workday and SmartRecruiters.
+3. ✅ Workday and SmartRecruiters, plus Workable, Teamtailor, Personio, Recruitee,
+   SuccessFactors (partial feed) and Oracle readers. 48/139 brands wired up.
 4. Job-board APIs: Adzuna, Reed (+ agency filter).
 5. X-ray search source.
 6. Sector feeds.
@@ -61,9 +62,14 @@ Friday 12:00 UK digest (★ first), each role sent once. Recipient
 - Run: `pip install -e .[dev]` then `radar --help` (or `python -m radar`).
 
 ## Dev environment
-- This session's cloud environment is "tfern-orb" (personal). Its network allows only the job
-  APIs: boards-api(.eu).greenhouse.io, api(.eu).lever.co, api.ashbyhq.com,
-  api.smartrecruiters.com, apply.workable.com. Later phases need more hosts (Adzuna, Reed,
-  search API, Anthropic, email). GitHub Actions has open network, so only dev is affected.
+- Cloud environment "tfern-orb" (personal). Its network was created limited to the job APIs and
+  has since been set to unrestricted by Tom. GitHub Actions has open network anyway.
 - Tests must never touch the network: `tests/conftest.py` blocks sockets and empties the
   source registry. Use saved fixtures in `tests/fixtures/`.
+
+## Sources notes
+- Every reader in `src/radar/sources/` offers fetch/to_job and optionally list_fields (cheap
+  pre-check) and detail (extra call only for kept jobs). `brands.FETCHERS` maps ats -> reader.
+- A reader marked `PARTIAL = True` (SuccessFactors) never closes jobs for being absent.
+- Where the unresolved brands are is noted at the top of `config/target_brands.yaml`.
+  Jubel posts on Welcome to the Jungle / Escape the City (phase 6 feeds).

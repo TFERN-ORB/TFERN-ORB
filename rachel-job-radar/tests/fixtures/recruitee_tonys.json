@@ -1,0 +1,538 @@
+{
+ "offers": [
+  {
+   "position": 776,
+   "locations_question": "What is your preferred work location?",
+   "category_code": "manufacturing",
+   "min_hours_per_week": null,
+   "min_hours": null,
+   "max_hours_per_week": "40",
+   "locations_question_type": "multiple_choice",
+   "requirements": "<p><strong><span style=\"color:#121317\">Our new flavour</span></strong></p><ul class=\"ql-rendered-list-container\"><li><p><span style=\"color:#121317\">You\u2019ve managed technical projects in a manufacturing environment and know how to get an equipment investment from business case to production.</span></p></li><li><p><span style=\"color:#121317\">You have proven experience with chocolate, food, or similar production machinery. You know your way around complex equipment and love making it run at its best.</span></p></li><li><p><span style=\"color:#121317\">You\u2019ve worked in product innovation, FMCG manufacturing, or both, and you know what it takes to turn a good idea into something a factory can make consistently.</span></p></li><li><p><span style=\"color:#121317\">You explain technical trade-offs plainly, whether you\u2019re talking to a machine supplier, a factory team, or a Product colleague. You stay organized and keep people aligned when deadlines are tight. You use data to uncover opportunities, improve processes, and make informed, objective decisions.</span></p></li><li><p><span style=\"color:#121317\">You\u2019re curious about the economics of making chocolate. Experience with production costs, investment cases, or manufacturing margins is a plus.</span></p></li><li><p><span style=\"color:#121317\">You believe in Tony\u2019s mission. You speak up, jump in when a teammate needs a hand, and raise the bar without forgetting to make people smile.</span></p></li></ul><p style=\"min-height: 1.7em;\"></p><p><strong><span style=\"color:#121317\">Our benefits (the icing on the cake)</span></strong></p><p><span style=\"color:#000000\">At Tony's you will get the opportunity to be part of something extraordinary: first and foremost, by making real impact in the world but also enjoying the nice benefits we provide as you help us succeed. We are dedicated to enabling all Tonys to grow and develop their careers and therefore we offer training programs, regular feedback cycles, coaching and a generous L&amp;D budget. We also offer a wide range of additional benefits, including a luxurious vega-lunch, company bonus, minimum of 28 holidays, inspirational team updates, unforgettable events and unlimited chocolate. But we also know chocolate will not cover the bills, so we have made sure your salary is just as rewarding. For this role that means a salary between </span><strong><span style=\"color:#121317\">68k - 85k</span></strong><span style=\"color:#000000\"> on a yearly basis, including holiday pay.</span><span style=\"color:#121317\">.&nbsp;</span></p><p style=\"min-height: 1.7em;\"></p><p class=\"MsoNormal\" style=\"text-align:start;\"><strong><span style=\"color:#121317\">Sounds like you?</span></strong></p><p class=\"MsoNormal\" style=\"text-align:start;\"><span style=\"color:#121317\">Are you passionate about making a difference in the world? Look no further! If you are ready to take the chocolate industry to new heights with us, we would love to hear from you! Please send your direct application, no agencies. We cannot wait to hear from you!</span></p><p class=\"MsoNormal\" style=\"text-align:start;min-height: 1.7em;\"></p><p class=\"MsoNormal\" style=\"text-align:start;\"><em><span style=\"color:#121317\">At Tony's we are convinced that diversity of thought, background and perspectives will make us stronger (...just like the different flavors of our chocolate assortment). Our mission is founded on principles of equity and justice, and we are actively seeking candidates who bring new perspectives and life experiences, especially from underrepresented groups. We look forward to your application!</span></em></p><p class=\"MsoNormal\" style=\"text-align:start;min-height: 1.7em;\"></p><p class=\"MsoNormal\" style=\"text-align:start;\"><strong><span style=\"color:#121317\">A note on AI \ud83e\udd16 \u2013</span></strong><span style=\"color:#121317\"> AI is great at many things. But capturing what makes you </span><em><span style=\"color:#121317\">you</span></em><span style=\"color:#121317\">? Not so much. So when you are applying, we would love to hear </span><em><span style=\"color:#121317\">your</span></em><span style=\"color:#121317\"> voice. The things that excite you, the way you think, and a glimpse of your personality help us understand who you are far better than a perfectly crafted AI answer.</span></p><p style=\"min-height: 1.7em;\"></p>",
+   "careers_url": "https://jobs.tonyschocolonely.com/o/chocolate-technology-engineer-1",
+   "salary": {
+    "max": "85000",
+    "min": "68000",
+    "period": "year",
+    "currency": "EUR"
+   },
+   "sharing_image": null,
+   "city": "Amsterdam",
+   "location": "Amsterdam, Noord-Holland, Netherlands",
+   "on_site": false,
+   "options_cover_letter": "optional",
+   "locations_question_required": true,
+   "state_code": "NH",
+   "options_photo": "off",
+   "translations": {
+    "en": {
+     "description": "<p><strong><span style=\"color:#121317\">Why we are here</span></strong></p><p><span style=\"color:#121317\">Together, we can fight exploitation in cocoa. Full stop. Tony\u2019s is an impact company that makes chocolate, not a chocolate company that makes an impact. With incredibly tasty chocolate, we lead by example and show that doing business differently works. Through Tony\u2019s Open Chain, we work with other companies to make the cocoa supply chain fairer and more transparent.</span></p><p class=\"ql-linebreak\" style=\"min-height: 1.7em;\"></p><p><strong><span style=\"color:#121317\">What you will do</span></strong></p><p><span style=\"color:#121317\">A great chocolate idea is one thing. Making it work on a production line, at the right cost and at scale, is where you come in. We\u2019re looking for a Chocolate Technology Engineer to own the machinery side of new product development and lead capital investment (CAPEX) projects for Operations. When a new bar needs a different molding technique or a line needs more capacity, you\u2019ll figure out what the equipment needs to do, what it will cost, and how to get it running. Your projects will span chocolate production, from couverture to processing equipment, at our own factory and with our manufacturing partners.</span></p><p class=\"ql-linebreak\" style=\"min-height: 1.7em;\"></p><p><span style=\"color:#121317\">Based in Amsterdam, you\u2019ll join our four-person Operations team and work closely with New Product Development, factory teams, Planning, Procurement, Finance, and equipment suppliers. This is a global role with up to 50% travel. You\u2019ll spend time where the chocolate actually gets made.</span></p><p class=\"ql-linebreak\" style=\"min-height: 1.7em;\"></p><p><strong><span style=\"color:#121317\">All wrapped up</span></strong></p><ul class=\"ql-rendered-list-container\"><li><p><strong><span style=\"color:#121317\">Take new chocolate ideas from concept to line.</span></strong><span style=\"color:#121317\"> Own the engineering side of new product development. Turn product ideas into equipment requirements and production methods that work reliably, scale economically, and help us meet the deadlines we\u2019ve committed to with customers.</span></p></li><li><p><strong><span style=\"color:#121317\">Lead CAPEX projects that deliver.</span></strong><span style=\"color:#121317\"> Define what equipment we need, work with suppliers, and own implementation on the line. Deliver the capacity or efficiency gains the project was approved for.</span></p></li><li><p><strong><span style=\"color:#121317\">Know what our production network can do.</span></strong><span style=\"color:#121317\"> Keep an accurate view of molding techniques, equipment, and capabilities across our sites and our partners\u2019 sites.</span></p></li><li><p><strong><span style=\"color:#121317\">Build capacity for growth.</span></strong><span style=\"color:#121317\"> Deliver capacity improvements and new manufacturing projects on time and in full. Develop external production options that keep supply running and help us meet our long-term capacity plan.</span></p></li><li><p><strong><span style=\"color:#121317\">Help us make more chocolate locally in the US.</span></strong><span style=\"color:#121317\"> Support the transfer of existing products and successful new launches to US production, making sure local lines can run them reliably.</span></p></li><li><p><strong><span style=\"color:#121317\">Make the numbers work.</span></strong><span style=\"color:#121317\"> Understand what drives our production fees and how product and equipment choices affect them. Build business cases for better ways to make chocolate or better places to make it, ensuring that these options meet our contribution margin targets.</span></p></li><li><p><strong><span style=\"color:#121317\">Supplier relationships:</span></strong><span style=\"color:#121317\"> Build and manage direct relationships with equipment suppliers, both existing and new, to secure the best technical solutions.</span></p></li></ul><p style=\"min-height: 1.7em;\"></p>",
+     "title": "Chocolate Technology Engineer",
+     "highlight": null,
+     "requirements": "<p><strong><span style=\"color:#121317\">Our new flavour</span></strong></p><ul class=\"ql-rendered-list-container\"><li><p><span style=\"color:#121317\">You\u2019ve managed technical projects in a manufacturing environment and know how to get an equipment investment from business case to production.</span></p></li><li><p><span style=\"color:#121317\">You have proven experience with chocolate, food, or similar production machinery. You know your way around complex equipment and love making it run at its best.</span></p></li><li><p><span style=\"color:#121317\">You\u2019ve worked in product innovation, FMCG manufacturing, or both, and you know what it takes to turn a good idea into something a factory can make consistently.</span></p></li><li><p><span style=\"color:#121317\">You explain technical trade-offs plainly, whether you\u2019re talking to a machine supplier, a factory team, or a Product colleague. You stay organized and keep people aligned when deadlines are tight. You use data to uncover opportunities, improve processes, and make informed, objective decisions.</span></p></li><li><p><span style=\"color:#121317\">You\u2019re curious about the economics of making chocolate. Experience with production costs, investment cases, or manufacturing margins is a plus.</span></p></li><li><p><span style=\"color:#121317\">You believe in Tony\u2019s mission. You speak up, jump in when a teammate needs a hand, and raise the bar without forgetting to make people smile.</span></p></li></ul><p style=\"min-height: 1.7em;\"></p><p><strong><span style=\"color:#121317\">Our benefits (the icing on the cake)</span></strong></p><p><span style=\"color:#000000\">At Tony's you will get the opportunity to be part of something extraordinary: first and foremost, by making real impact in the world but also enjoying the nice benefits we provide as you help us succeed. We are dedicated to enabling all Tonys to grow and develop their careers and therefore we offer training programs, regular feedback cycles, coaching and a generous L&amp;D budget. We also offer a wide range of additional benefits, including a luxurious vega-lunch, company bonus, minimum of 28 holidays, inspirational team updates, unforgettable events and unlimited chocolate. But we also know chocolate will not cover the bills, so we have made sure your salary is just as rewarding. For this role that means a salary between </span><strong><span style=\"color:#121317\">68k - 85k</span></strong><span style=\"color:#000000\"> on a yearly basis, including holiday pay.</span><span style=\"color:#121317\">.&nbsp;</span></p><p style=\"min-height: 1.7em;\"></p><p class=\"MsoNormal\" style=\"text-align:start;\"><strong><span style=\"color:#121317\">Sounds like you?</span></strong></p><p class=\"MsoNormal\" style=\"text-align:start;\"><span style=\"color:#121317\">Are you passionate about making a difference in the world? Look no further! If you are ready to take the chocolate industry to new heights with us, we would love to hear from you! Please send your direct application, no agencies. We cannot wait to hear from you!</span></p><p class=\"MsoNormal\" style=\"text-align:start;min-height: 1.7em;\"></p><p class=\"MsoNormal\" style=\"text-align:start;\"><em><span style=\"color:#121317\">At Tony's we are convinced that diversity of thought, background and perspectives will make us stronger (...just like the different flavors of our chocolate assortment). Our mission is founded on principles of equity and justice, and we are actively seeking candidates who bring new perspectives and life experiences, especially from underrepresented groups. We look forward to your application!</span></em></p><p class=\"MsoNormal\" style=\"text-align:start;min-height: 1.7em;\"></p><p class=\"MsoNormal\" style=\"text-align:start;\"><strong><span style=\"color:#121317\">A note on AI \ud83e\udd16 \u2013</span></strong><span style=\"color:#121317\"> AI is great at many things. But capturing what makes you </span><em><span style=\"color:#121317\">you</span></em><span style=\"color:#121317\">? Not so much. So when you are applying, we would love to hear </span><em><span style=\"color:#121317\">your</span></em><span style=\"color:#121317\"> voice. The things that excite you, the way you think, and a glimpse of your personality help us understand who you are far better than a perfectly crafted AI answer.</span></p><p style=\"min-height: 1.7em;\"></p>",
+     "sharing_image": null,
+     "sharing_title": "Chocolate Technology Engineer",
+     "sharing_description": "Why we are here Together, we can fight exploitation in cocoa. Full stop. Tony\u2019s is an impact company that makes chocolate, not a chocolate company that makes an impact. With incredibly tasty chocolate",
+     "locations_question": "What is your preferred work location?"
+    }
+   },
+   "max_hours": 40,
+   "locations": [
+    {
+     "id": 246739,
+     "name": "Amsterdam, Netherlands",
+     "state": "Noord-Holland",
+     "country": "Netherlands",
+     "city": "Amsterdam",
+     "translations": {
+      "en": {
+       "name": "Amsterdam, Netherlands",
+       "city": "Amsterdam",
+       "postal_code": null,
+       "street": null,
+       "note": null
+      }
+     },
+     "country_code": "NL",
+     "state_code": "NH",
+     "postal_code": null,
+     "street": null,
+     "note": null
+    }
+   ],
+   "employment_type_code": "fulltime_fixed_term",
+   "education_code": "professional",
+   "country": "Netherlands",
+   "highlight": null,
+   "country_code": "NL",
+   "open_questions": [
+    {
+     "id": 4555681,
+     "position": 1,
+     "options": {},
+     "required": true,
+     "body": "Which chocolate production processes or types of equipment have you worked with hands-on?",
+     "kind": "text",
+     "translations": {
+      "en": {
+       "body": "Which chocolate production processes or types of equipment have you worked with hands-on?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4555683,
+     "position": 2,
+     "options": {},
+     "required": true,
+     "body": "In a few sentences, please share what makes you a great candidate for this position:",
+     "kind": "text",
+     "translations": {
+      "en": {
+       "body": "In a few sentences, please share what makes you a great candidate for this position:"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4555682,
+     "position": 3,
+     "options": {},
+     "required": true,
+     "body": "Where you currently based? ",
+     "kind": "string",
+     "translations": {
+      "en": {
+       "body": "Where you currently based? "
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4555684,
+     "position": 4,
+     "options": {},
+     "required": true,
+     "body": "Will you now or in the future need employer sponsorship for a work visa to be eligible to work in the location of this role?",
+     "kind": "boolean",
+     "translations": {
+      "en": {
+       "body": "Will you now or in the future need employer sponsorship for a work visa to be eligible to work in the location of this role?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4555685,
+     "position": 5,
+     "options": {},
+     "required": true,
+     "body": "Are you okay with weekly travel to Belgium",
+     "kind": "boolean",
+     "translations": {
+      "en": {
+       "body": "Are you okay with weekly travel to Belgium"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4555686,
+     "position": 6,
+     "options": {},
+     "required": true,
+     "body": "Our salary range for this role is 65k - 85k, what is your salary expectation?",
+     "kind": "string",
+     "translations": {
+      "en": {
+       "body": "Our salary range for this role is 65k - 85k, what is your salary expectation?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4555687,
+     "position": 7,
+     "options": {},
+     "required": true,
+     "body": "How did you hear about this opportunity?",
+     "kind": "single_choice",
+     "translations": {
+      "en": {
+       "body": "How did you hear about this opportunity?"
+      }
+     },
+     "open_question_options": [
+      {
+       "id": 7022094,
+       "position": 0,
+       "body": "Linkedin",
+       "translations": {
+        "en": {
+         "body": "Linkedin"
+        }
+       }
+      },
+      {
+       "id": 7022095,
+       "position": 1,
+       "body": "Tony's Careers Page / Job alert",
+       "translations": {
+        "en": {
+         "body": "Tony's Careers Page / Job alert"
+        }
+       }
+      },
+      {
+       "id": 7022096,
+       "position": 2,
+       "body": "Omek",
+       "translations": {
+        "en": {
+         "body": "Omek"
+        }
+       }
+      },
+      {
+       "id": 7022097,
+       "position": 3,
+       "body": "Word of mouth",
+       "translations": {
+        "en": {
+         "body": "Word of mouth"
+        }
+       }
+      },
+      {
+       "id": 7022098,
+       "position": 4,
+       "body": "Other",
+       "translations": {
+        "en": {
+         "body": "Other"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "careers_apply_url": "https://jobs.tonyschocolonely.com/o/chocolate-technology-engineer-1/c/new",
+   "company_name": "Tony's Chocolonely",
+   "options_phone": "required",
+   "description": "<p><strong><span style=\"color:#121317\">Why we are here</span></strong></p><p><span style=\"color:#121317\">Together, we can fight exploitation in cocoa. Full stop. Tony\u2019s is an impact company that makes chocolate, not a chocolate company that makes an impact. With incredibly tasty chocolate, we lead by example and show that doing business differently works. Through Tony\u2019s Open Chain, we work with other companies to make the cocoa supply chain fairer and more transparent.</span></p><p class=\"ql-linebreak\" style=\"min-height: 1.7em;\"></p><p><strong><span style=\"color:#121317\">What you will do</span></strong></p><p><span style=\"color:#121317\">A great chocolate idea is one thing. Making it work on a production line, at the right cost and at scale, is where you come in. We\u2019re looking for a Chocolate Technology Engineer to own the machinery side of new product development and lead capital investment (CAPEX) projects for Operations. When a new bar needs a different molding technique or a line needs more capacity, you\u2019ll figure out what the equipment needs to do, what it will cost, and how to get it running. Your projects will span chocolate production, from couverture to processing equipment, at our own factory and with our manufacturing partners.</span></p><p class=\"ql-linebreak\" style=\"min-height: 1.7em;\"></p><p><span style=\"color:#121317\">Based in Amsterdam, you\u2019ll join our four-person Operations team and work closely with New Product Development, factory teams, Planning, Procurement, Finance, and equipment suppliers. This is a global role with up to 50% travel. You\u2019ll spend time where the chocolate actually gets made.</span></p><p class=\"ql-linebreak\" style=\"min-height: 1.7em;\"></p><p><strong><span style=\"color:#121317\">All wrapped up</span></strong></p><ul class=\"ql-rendered-list-container\"><li><p><strong><span style=\"color:#121317\">Take new chocolate ideas from concept to line.</span></strong><span style=\"color:#121317\"> Own the engineering side of new product development. Turn product ideas into equipment requirements and production methods that work reliably, scale economically, and help us meet the deadlines we\u2019ve committed to with customers.</span></p></li><li><p><strong><span style=\"color:#121317\">Lead CAPEX projects that deliver.</span></strong><span style=\"color:#121317\"> Define what equipment we need, work with suppliers, and own implementation on the line. Deliver the capacity or efficiency gains the project was approved for.</span></p></li><li><p><strong><span style=\"color:#121317\">Know what our production network can do.</span></strong><span style=\"color:#121317\"> Keep an accurate view of molding techniques, equipment, and capabilities across our sites and our partners\u2019 sites.</span></p></li><li><p><strong><span style=\"color:#121317\">Build capacity for growth.</span></strong><span style=\"color:#121317\"> Deliver capacity improvements and new manufacturing projects on time and in full. Develop external production options that keep supply running and help us meet our long-term capacity plan.</span></p></li><li><p><strong><span style=\"color:#121317\">Help us make more chocolate locally in the US.</span></strong><span style=\"color:#121317\"> Support the transfer of existing products and successful new launches to US production, making sure local lines can run them reliably.</span></p></li><li><p><strong><span style=\"color:#121317\">Make the numbers work.</span></strong><span style=\"color:#121317\"> Understand what drives our production fees and how product and equipment choices affect them. Build business cases for better ways to make chocolate or better places to make it, ensuring that these options meet our contribution margin targets.</span></p></li><li><p><strong><span style=\"color:#121317\">Supplier relationships:</span></strong><span style=\"color:#121317\"> Build and manage direct relationships with equipment suppliers, both existing and new, to secure the best technical solutions.</span></p></li></ul><p style=\"min-height: 1.7em;\"></p>",
+   "state_name": "Noord-Holland",
+   "sharing_description": "Why we are here Together, we can fight exploitation in cocoa. Full stop. Tony\u2019s is an impact company that makes chocolate, not a chocolate company that makes an impact. With incredibly tasty chocolate",
+   "hybrid": true,
+   "sharing_title": "Chocolate Technology Engineer",
+   "postal_code": null,
+   "options_salutation": "off",
+   "experience_code": "experienced",
+   "remote": false,
+   "tags": [],
+   "updated_at": "2026-12-07 15:21:35 UTC",
+   "guid": "87tlw",
+   "cover_image": null,
+   "id": 2858448,
+   "department": "Operations & Supply Chain",
+   "created_at": "2026-12-07 08:56:05 UTC",
+   "mailbox_email": "job.87tlw@wannabeatonytoo.recruitee.com",
+   "published_at": "2026-12-07 13:39:35 UTC",
+   "title": "Chocolate Technology Engineer",
+   "close_at": null,
+   "status": "published",
+   "slug": "chocolate-technology-engineer-1",
+   "options_title": "off",
+   "options_cv": "required",
+   "location_question_visible": false,
+   "dynamic_fields": []
+  },
+  {
+   "position": 772,
+   "locations_question": "What is your preferred work location?",
+   "category_code": "sales",
+   "min_hours_per_week": null,
+   "min_hours": null,
+   "max_hours_per_week": null,
+   "locations_question_type": "multiple_choice",
+   "requirements": "<p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Our new flavor</span></strong></p><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You bring previous experience managing major grocery retailers, with a track record of growing customer accounts and delivering commercial results.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You are a confident negotiator who has led complex commercial discussions, including head office negotiations. You know how to secure a strong deal while building a lasting relationship.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You have experience analysing commercial, category and shopper data, using tools such as Nielsen or GfK to build persuasive, insight-led customer proposals.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You think beyond the next promotion. You connect long-term customer strategy with practical plans and take ownership of delivering them.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You bring an entrepreneurial mindset, sound commercial judgement and the resilience to find another route when things do not go to plan.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You build relationships across teams and turn competing priorities into clear decisions, working closely with Sales, Marketing, Finance and Logistics.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You lead by example and enjoy helping others succeed. Experience leading a field sales team is a plus.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You are comfortable navigating change in a growing business, balancing strategic thinking with a hands-on approach.</span></p></li><li><p><span style=\"color:#121317\">You are fluent in Dutch. This is a requirement for the role, as you will lead commercial negotiations with Dutch grocery retailers.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">We are all about being more in person than apart. We offer flexibility and see each other in the Amsterdam office on average three days a week. More is fine too! </span><span style=\"color:#202020\">You can also expect some occasional travel as part of the role.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You believe wholeheartedly in </span><u><a rel=\"noopener\" target=\"_blank\" href=\"https://nl.tonyschocolonely.com/en/pages/our-promise\"><span style=\"color:#121317\">Tony\u2019s purpose</span></a></u><span style=\"color:#121317\"> and live our core values: outspoken, in it together, entrepreneurial, raise the bar and makes you smile.</span></p></li></ul><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;min-height: 1.7em;\"></p><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Our benefits (the icing on the cake)</span></strong></p><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#000000\">At Tony's you will get the opportunity to be part of something extraordinary; first and foremost, by making real impact in the world but also enjoying the nice benefits we provide as you help us succeed. We\u2019re dedicated to enabling all Tonys to grow and develop their careers and therefore we offer training programs, regular feedback cycles, coaching and a generous L&amp;D budget. We also offer a wide range of additional benefits, including a luxurious vega-lunch, company bonus </span><span style=\"color:#121317\">8%,</span><span style=\"color:#000000\"> minimum of 28 holidays, monthly car allowance, inspirational team updates, unforgettable events and unlimited chocolate. But we also know chocolate won\u2019t cover the bills, so we\u2019ve made sure your salary is just as rewarding, for this role that means a salary between </span><strong><span style=\"color:#121317\">58k - 72k</span></strong><span style=\"color:#FF0000\"> </span><span style=\"color:#000000\">on a yearly basis, including holiday pay.&nbsp;&nbsp;</span></p><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;min-height: 1.7em;\"></p><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Sounds like you?</span></strong></p><p class=\"Paragraph SCXW233883308 BCX8\"><span style=\"color:#121317\">Are you passionate about making a difference in the world? Look no further! If you're ready to take the chocolate industry to new heights with us, we'd love to hear from you! Please send your direct application, no agencies. We can't wait to hear from you!&nbsp;&nbsp;</span></p><p class=\"Paragraph SCXW233883308 BCX8\" style=\"min-height: 1.7em;\"></p><p class=\"Paragraph SCXW233883308 BCX8\"><em><span style=\"color:#121317\">At Tony's we are convinced that diversity of thought, background and perspectives will make us stronger (...just like the different flavors of our chocolate assortment). Our mission is founded on principles of equity and justice, and we are actively seeking candidates who bring new perspectives and life experiences, especially from underrepresented groups. We look forward to your application!</span></em><span style=\"color:#121317\">&nbsp;</span></p><p class=\"Paragraph SCXW233883308 BCX8\"><span style=\"color:#121317\">&nbsp;</span></p><p class=\"Paragraph SCXW233883308 BCX8\"><strong><span style=\"color:#121317\">A note on AI \ud83e\udd16 - </span></strong><span style=\"color:#121317\">AI is great at many things. But capturing what makes you </span><em><span style=\"color:#121317\">you</span></em><span style=\"color:#121317\">? Not so much. So when you're applying, we'd love to hear </span><em><span style=\"color:#121317\">your</span></em><span style=\"color:#121317\"> voice. The things that excite you, the way you think, and a glimpse of your personality help us understand who you are far better than a perfectly crafted AI answer.</span></p>",
+   "careers_url": "https://jobs.tonyschocolonely.com/o/national-account-manager-retail",
+   "salary": {
+    "max": "72000",
+    "min": "58000",
+    "period": "year",
+    "currency": "EUR"
+   },
+   "sharing_image": null,
+   "city": "Amsterdam",
+   "location": "Amsterdam, Noord-Holland, Netherlands",
+   "on_site": false,
+   "options_cover_letter": "optional",
+   "locations_question_required": true,
+   "state_code": "NH",
+   "options_photo": "off",
+   "translations": {
+    "en": {
+     "description": "<p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Why we are here</span></strong></p><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><span style=\"color:#202020\">Together, we can fight exploitation in cocoa. Full stop. </span><span style=\"color:#000000\">Tony\u2019s is an impact company that makes chocolate, not a chocolate company that makes an impact. With incredibly tasty chocolate, we lead by example, demonstrating that ethical practices and success can go hand in hand. Through Tony's Open Chain (TOC), mission allies like Albert Heijn, Ben &amp; Jerry's, Jokolade, and Aldi have embraced a fairer, more transparent supply chain for their chocolate too. &nbsp;</span></p><p style=\"min-height: 1.7em;\"></p><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">What you will do</span></strong></p><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">Ready to bring a challenger mindset to the Dutch chocolate aisle? As our National Account Manager for the Netherlands, you will lead our relationships with Jumbo, Plus and Superunie HQ, turning shopper insights and bold ideas into sustainable growth.</span></p><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You will own customer plans, lead negotiations and find fresh opportunities to grow our presence, in store and online. Alongside managing these key accounts, you will guide our external field sales team to turn plans into results on the shop floor. More visibility, more chocolate fans, more impact.</span></p><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;min-height: 1.7em;\"></p><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">All wrapped up</span></strong></p><ul class=\"BulletListStyle1 SCXW78447695 BCX8\"><li><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Drive customer growth:</span></strong><span style=\"color:#121317\"> Develop and execute annual plans for Jumbo, Plus and Superunie HQ. Turn category, shopper and retailer insights into clear opportunities to grow sales, distribution and profitability.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW78447695 BCX8\"><li><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Build lasting partnerships:</span></strong><span style=\"color:#121317\"> Develop strong relationships with buyers, category managers and senior decision-makers. Bring fresh perspectives that help our customers grow the chocolate category, with Tony\u2019s leading the way.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW78447695 BCX8\"><li><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Lead commercial negotiations:</span></strong><span style=\"color:#121317\"> Own annual customer negotiations and secure agreements that balance ambitious growth with healthy margins and long-term partnerships.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW78447695 BCX8\"><li><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Win in store:</span></strong><span style=\"color:#121317\"> Collaborate with Marketing and commercial colleagues to deliver launches, campaigns and promotions that stand out. Improve availability, visibility and rate of sale to turn more shoppers into Tony\u2019s fans.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW78447695 BCX8\"><li><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Grow online:</span></strong><span style=\"color:#121317\"> Build and deliver plans for Jumbo Online and Plus Online, strengthening our assortment, visibility and activation across digital and physical shelves.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW78447695 BCX8\"><li><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Own commercial performance:</span></strong><span style=\"color:#121317\"> Monitor results, spot risks and act on opportunities. Deliver accurate forecasts and work closely with Finance and Logistics to keep customer plans, demand and supply aligned.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW78447695 BCX8\"><li><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Guide field sales execution:</span></strong><span style=\"color:#121317\"> Lead and coach our external field sales representatives. Set clear goals, review performance and optimise store coverage and priorities to make every visit count.</span></p></li></ul><p style=\"min-height: 1.7em;\"></p>",
+     "title": "National Account Manager (Retail)",
+     "highlight": null,
+     "requirements": "<p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Our new flavor</span></strong></p><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You bring previous experience managing major grocery retailers, with a track record of growing customer accounts and delivering commercial results.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You are a confident negotiator who has led complex commercial discussions, including head office negotiations. You know how to secure a strong deal while building a lasting relationship.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You have experience analysing commercial, category and shopper data, using tools such as Nielsen or GfK to build persuasive, insight-led customer proposals.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You think beyond the next promotion. You connect long-term customer strategy with practical plans and take ownership of delivering them.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You bring an entrepreneurial mindset, sound commercial judgement and the resilience to find another route when things do not go to plan.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You build relationships across teams and turn competing priorities into clear decisions, working closely with Sales, Marketing, Finance and Logistics.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You lead by example and enjoy helping others succeed. Experience leading a field sales team is a plus.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You are comfortable navigating change in a growing business, balancing strategic thinking with a hands-on approach.</span></p></li><li><p><span style=\"color:#121317\">You are fluent in Dutch. This is a requirement for the role, as you will lead commercial negotiations with Dutch grocery retailers.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">We are all about being more in person than apart. We offer flexibility and see each other in the Amsterdam office on average three days a week. More is fine too! </span><span style=\"color:#202020\">You can also expect some occasional travel as part of the role.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW73621937 BCX8\"><li><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You believe wholeheartedly in </span><u><a rel=\"noopener\" target=\"_blank\" href=\"https://nl.tonyschocolonely.com/en/pages/our-promise\"><span style=\"color:#121317\">Tony\u2019s purpose</span></a></u><span style=\"color:#121317\"> and live our core values: outspoken, in it together, entrepreneurial, raise the bar and makes you smile.</span></p></li></ul><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;min-height: 1.7em;\"></p><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Our benefits (the icing on the cake)</span></strong></p><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><span style=\"color:#000000\">At Tony's you will get the opportunity to be part of something extraordinary; first and foremost, by making real impact in the world but also enjoying the nice benefits we provide as you help us succeed. We\u2019re dedicated to enabling all Tonys to grow and develop their careers and therefore we offer training programs, regular feedback cycles, coaching and a generous L&amp;D budget. We also offer a wide range of additional benefits, including a luxurious vega-lunch, company bonus </span><span style=\"color:#121317\">8%,</span><span style=\"color:#000000\"> minimum of 28 holidays, monthly car allowance, inspirational team updates, unforgettable events and unlimited chocolate. But we also know chocolate won\u2019t cover the bills, so we\u2019ve made sure your salary is just as rewarding, for this role that means a salary between </span><strong><span style=\"color:#121317\">58k - 72k</span></strong><span style=\"color:#FF0000\"> </span><span style=\"color:#000000\">on a yearly basis, including holiday pay.&nbsp;&nbsp;</span></p><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;min-height: 1.7em;\"></p><p class=\"Paragraph SCXW73621937 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Sounds like you?</span></strong></p><p class=\"Paragraph SCXW233883308 BCX8\"><span style=\"color:#121317\">Are you passionate about making a difference in the world? Look no further! If you're ready to take the chocolate industry to new heights with us, we'd love to hear from you! Please send your direct application, no agencies. We can't wait to hear from you!&nbsp;&nbsp;</span></p><p class=\"Paragraph SCXW233883308 BCX8\" style=\"min-height: 1.7em;\"></p><p class=\"Paragraph SCXW233883308 BCX8\"><em><span style=\"color:#121317\">At Tony's we are convinced that diversity of thought, background and perspectives will make us stronger (...just like the different flavors of our chocolate assortment). Our mission is founded on principles of equity and justice, and we are actively seeking candidates who bring new perspectives and life experiences, especially from underrepresented groups. We look forward to your application!</span></em><span style=\"color:#121317\">&nbsp;</span></p><p class=\"Paragraph SCXW233883308 BCX8\"><span style=\"color:#121317\">&nbsp;</span></p><p class=\"Paragraph SCXW233883308 BCX8\"><strong><span style=\"color:#121317\">A note on AI \ud83e\udd16 - </span></strong><span style=\"color:#121317\">AI is great at many things. But capturing what makes you </span><em><span style=\"color:#121317\">you</span></em><span style=\"color:#121317\">? Not so much. So when you're applying, we'd love to hear </span><em><span style=\"color:#121317\">your</span></em><span style=\"color:#121317\"> voice. The things that excite you, the way you think, and a glimpse of your personality help us understand who you are far better than a perfectly crafted AI answer.</span></p>",
+     "sharing_image": null,
+     "sharing_title": "National Account Manager (Retail)",
+     "sharing_description": "Why we are here Together, we can fight exploitation in cocoa. Full stop. Tony\u2019s is an impact company that makes chocolate, not a chocolate company that makes an impact. With incredibly tasty chocolate",
+     "locations_question": "What is your preferred work location?"
+    }
+   },
+   "max_hours": null,
+   "locations": [
+    {
+     "id": 246739,
+     "name": "Amsterdam, Netherlands",
+     "state": "Noord-Holland",
+     "country": "Netherlands",
+     "city": "Amsterdam",
+     "translations": {
+      "en": {
+       "name": "Amsterdam, Netherlands",
+       "city": "Amsterdam",
+       "postal_code": null,
+       "street": null,
+       "note": null
+      }
+     },
+     "country_code": "NL",
+     "state_code": "NH",
+     "postal_code": null,
+     "street": null,
+     "note": null
+    }
+   ],
+   "employment_type_code": "fulltime_permanent",
+   "education_code": "high_school",
+   "country": "Netherlands",
+   "highlight": null,
+   "country_code": "NL",
+   "open_questions": [
+    {
+     "id": 4524961,
+     "position": 1,
+     "options": {},
+     "required": true,
+     "body": "In a few sentences, what attracts you to this role and Tony\u2019s?",
+     "kind": "text",
+     "translations": {
+      "en": {
+       "body": "In a few sentences, what attracts you to this role and Tony\u2019s?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4524972,
+     "position": 2,
+     "options": {},
+     "required": true,
+     "body": "Tell us about one example where you used customer or category data to grow an established retail account. What did you change, and what was the result?",
+     "kind": "text",
+     "translations": {
+      "en": {
+       "body": "Tell us about one example where you used customer or category data to grow an established retail account. What did you change, and what was the result?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4524974,
+     "position": 3,
+     "options": {},
+     "required": true,
+     "body": "Have you previously managed customer accounts in the FMCG industry?",
+     "kind": "boolean",
+     "translations": {
+      "en": {
+       "body": "Have you previously managed customer accounts in the FMCG industry?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4524975,
+     "position": 4,
+     "options": {},
+     "required": true,
+     "body": "Have you independently led commercial negotiations with grocery retailer?",
+     "kind": "boolean",
+     "translations": {
+      "en": {
+       "body": "Have you independently led commercial negotiations with grocery retailer?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4524973,
+     "position": 5,
+     "options": {},
+     "required": true,
+     "body": "Are you fluent in Dutch and comfortable independently leading commercial negotiations and customer presentations in Dutch?",
+     "kind": "boolean",
+     "translations": {
+      "en": {
+       "body": "Are you fluent in Dutch and comfortable independently leading commercial negotiations and customer presentations in Dutch?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4524962,
+     "position": 6,
+     "options": {},
+     "required": true,
+     "body": "Where are you currently based?",
+     "kind": "string",
+     "translations": {
+      "en": {
+       "body": "Where are you currently based?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4524964,
+     "position": 7,
+     "options": {},
+     "required": true,
+     "body": "Will you now or in the future need employer sponsorship for a work visa to be eligible to work in the location of this role?",
+     "kind": "boolean",
+     "translations": {
+      "en": {
+       "body": "Will you now or in the future need employer sponsorship for a work visa to be eligible to work in the location of this role?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4524965,
+     "position": 8,
+     "options": {},
+     "required": true,
+     "body": "We are all about being more in person than apart: Can you commit to working in our office for approximately 3 days per week?",
+     "kind": "boolean",
+     "translations": {
+      "en": {
+       "body": "We are all about being more in person than apart: Can you commit to working in our office for approximately 3 days per week?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4524966,
+     "position": 9,
+     "options": {},
+     "required": true,
+     "body": "Our gross annual salary range for this position is 58k -72k, including holiday allowance and based on full-time hours. What are your salary expectations?",
+     "kind": "string",
+     "translations": {
+      "en": {
+       "body": "Our gross annual salary range for this position is 58k -72k, including holiday allowance and based on full-time hours. What are your salary expectations?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4524967,
+     "position": 10,
+     "options": {},
+     "required": true,
+     "body": "How did you hear about this oppurtunity?",
+     "kind": "single_choice",
+     "translations": {
+      "en": {
+       "body": "How did you hear about this oppurtunity?"
+      }
+     },
+     "open_question_options": [
+      {
+       "id": 6973086,
+       "position": 0,
+       "body": "Linkedin",
+       "translations": {
+        "en": {
+         "body": "Linkedin"
+        }
+       }
+      },
+      {
+       "id": 6973087,
+       "position": 1,
+       "body": "Tony's Careers Page",
+       "translations": {
+        "en": {
+         "body": "Tony's Careers Page"
+        }
+       }
+      },
+      {
+       "id": 6973088,
+       "position": 2,
+       "body": "Omek",
+       "translations": {
+        "en": {
+         "body": "Omek"
+        }
+       }
+      },
+      {
+       "id": 6973089,
+       "position": 3,
+       "body": "Word of mouth",
+       "translations": {
+        "en": {
+         "body": "Word of mouth"
+        }
+       }
+      },
+      {
+       "id": 6973090,
+       "position": 4,
+       "body": "Other",
+       "translations": {
+        "en": {
+         "body": "Other"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "careers_apply_url": "https://jobs.tonyschocolonely.com/o/national-account-manager-retail/c/new",
+   "company_name": "Tony's Chocolonely",
+   "options_phone": "required",
+   "description": "<p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Why we are here</span></strong></p><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><span style=\"color:#202020\">Together, we can fight exploitation in cocoa. Full stop. </span><span style=\"color:#000000\">Tony\u2019s is an impact company that makes chocolate, not a chocolate company that makes an impact. With incredibly tasty chocolate, we lead by example, demonstrating that ethical practices and success can go hand in hand. Through Tony's Open Chain (TOC), mission allies like Albert Heijn, Ben &amp; Jerry's, Jokolade, and Aldi have embraced a fairer, more transparent supply chain for their chocolate too. &nbsp;</span></p><p style=\"min-height: 1.7em;\"></p><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">What you will do</span></strong></p><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">Ready to bring a challenger mindset to the Dutch chocolate aisle? As our National Account Manager for the Netherlands, you will lead our relationships with Jumbo, Plus and Superunie HQ, turning shopper insights and bold ideas into sustainable growth.</span></p><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><span style=\"color:#121317\">You will own customer plans, lead negotiations and find fresh opportunities to grow our presence, in store and online. Alongside managing these key accounts, you will guide our external field sales team to turn plans into results on the shop floor. More visibility, more chocolate fans, more impact.</span></p><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;min-height: 1.7em;\"></p><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">All wrapped up</span></strong></p><ul class=\"BulletListStyle1 SCXW78447695 BCX8\"><li><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Drive customer growth:</span></strong><span style=\"color:#121317\"> Develop and execute annual plans for Jumbo, Plus and Superunie HQ. Turn category, shopper and retailer insights into clear opportunities to grow sales, distribution and profitability.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW78447695 BCX8\"><li><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Build lasting partnerships:</span></strong><span style=\"color:#121317\"> Develop strong relationships with buyers, category managers and senior decision-makers. Bring fresh perspectives that help our customers grow the chocolate category, with Tony\u2019s leading the way.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW78447695 BCX8\"><li><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Lead commercial negotiations:</span></strong><span style=\"color:#121317\"> Own annual customer negotiations and secure agreements that balance ambitious growth with healthy margins and long-term partnerships.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW78447695 BCX8\"><li><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Win in store:</span></strong><span style=\"color:#121317\"> Collaborate with Marketing and commercial colleagues to deliver launches, campaigns and promotions that stand out. Improve availability, visibility and rate of sale to turn more shoppers into Tony\u2019s fans.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW78447695 BCX8\"><li><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Grow online:</span></strong><span style=\"color:#121317\"> Build and deliver plans for Jumbo Online and Plus Online, strengthening our assortment, visibility and activation across digital and physical shelves.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW78447695 BCX8\"><li><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Own commercial performance:</span></strong><span style=\"color:#121317\"> Monitor results, spot risks and act on opportunities. Deliver accurate forecasts and work closely with Finance and Logistics to keep customer plans, demand and supply aligned.</span></p></li></ul><ul class=\"BulletListStyle1 SCXW78447695 BCX8\"><li><p class=\"Paragraph SCXW78447695 BCX8\" style=\"text-align:justify;\"><strong><span style=\"color:#121317\">Guide field sales execution:</span></strong><span style=\"color:#121317\"> Lead and coach our external field sales representatives. Set clear goals, review performance and optimise store coverage and priorities to make every visit count.</span></p></li></ul><p style=\"min-height: 1.7em;\"></p>",
+   "state_name": "Noord-Holland",
+   "sharing_description": "Why we are here Together, we can fight exploitation in cocoa. Full stop. Tony\u2019s is an impact company that makes chocolate, not a chocolate company that makes an impact. With incredibly tasty chocolate",
+   "hybrid": true,
+   "sharing_title": "National Account Manager (Retail)",
+   "postal_code": null,
+   "options_salutation": "off",
+   "experience_code": "experienced",
+   "remote": false,
+   "tags": [],
+   "updated_at": "2026-12-03 13:53:05 UTC",
+   "guid": "b2nky",
+   "cover_image": null,
+   "id": 2838894,
+   "department": "Sales & Category Management",
+   "created_at": "2026-11-24 12:51:34 UTC",
+   "mailbox_email": "job.b2nky@wannabeatonytoo.recruitee.com",
+   "published_at": "2026-11-24 13:08:53 UTC",
+   "title": "National Account Manager (Retail)",
+   "close_at": null,
+   "status": "published",
+   "slug": "national-account-manager-retail",
+   "options_title": "off",
+   "options_cv": "required",
+   "location_question_visible": false,
+   "dynamic_fields": []
+  }
+ ]
+}

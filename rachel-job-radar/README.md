@@ -40,7 +40,8 @@ All rules live in `config/`: `criteria.yaml` (salary floors, keywords, sectors, 
 `target_brands.yaml`, `agency_blocklist.yaml`, `sources.yaml`.
 
 ## Sources so far
-- **Target brands** (`config/target_brands.yaml`): each brand with a known ATS is read through
-  its public API (Greenhouse, Lever, Ashby). Only UK roles whose title is in the role family
+- **Target brands** (`config/target_brands.yaml`): each brand with a known careers system is
+  read through its public feed: Greenhouse, Lever, Ashby, SmartRecruiters, Workday, Workable,
+  Teamtailor, Personio, Recruitee, SuccessFactors (newest-postings feeds only) and Oracle. Only UK roles whose title is in the role family
   (`title_family` in `criteria.yaml`) are stored. If a job disappears from a board that was read
   successfully, it is marked `closed`.

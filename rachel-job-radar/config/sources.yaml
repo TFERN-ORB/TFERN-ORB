@@ -6,8 +6,12 @@ lever: {enabled: true}
 ashby: {enabled: true}
 workday: {enabled: true}
 smartrecruiters: {enabled: true}
-workable: {enabled: false}
-teamtailor: {enabled: false}
+workable: {enabled: true}
+teamtailor: {enabled: true}
+personio: {enabled: true}
+recruitee: {enabled: true}
+successfactors: {enabled: true}
+oracle: {enabled: true}
 adzuna: {enabled: false, needs: [ADZUNA_APP_ID, ADZUNA_APP_KEY]}   # phase 4
 reed: {enabled: false, needs: [REED_API_KEY]}                      # phase 4
 search_xray:                            # phase 5

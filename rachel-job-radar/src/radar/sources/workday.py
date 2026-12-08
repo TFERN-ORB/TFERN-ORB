@@ -99,3 +99,9 @@ def to_job(raw: dict[str, Any], employer: str, sector: str,
         posted_at=parse_dt(info.get("startDate")),
         raw_json={"list": raw, "info": {k: v for k, v in info.items() if k != "jobDescription"}},
     )
+
+
+def list_fields(raw: dict[str, Any]) -> tuple[str, Optional[str]]:
+    """'2 Locations' is ambiguous, so it returns None and the detail call decides."""
+    loc = raw.get("locationsText") or ""
+    return raw.get("title", ""), None if (not loc or _MULTI.match(loc)) else loc

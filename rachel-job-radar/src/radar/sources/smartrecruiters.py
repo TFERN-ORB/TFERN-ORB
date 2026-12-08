@@ -63,3 +63,7 @@ def to_job(raw: dict[str, Any], employer: str, sector: str,
         posted_at=parse_dt(raw.get("releasedDate")),
         raw_json={k: v for k, v in raw.items() if k != "customField"},
     )
+
+
+def list_fields(raw: dict[str, Any]) -> tuple[str, Optional[str]]:
+    return raw.get("name", ""), location_text(raw) or None
