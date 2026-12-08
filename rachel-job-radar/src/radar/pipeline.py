@@ -84,11 +84,13 @@ def run_daily(store: Store, cfg: Config, sender: Sender, dry_run: bool, deep: bo
 
 
 def quiet_brands(store: Store, cfg: Config, since: datetime) -> list[str]:
-    """Target brands we actively check (known ATS) that produced nothing new since `since`."""
+    """Target brands we actually read (ATS with a reader) that produced nothing new since `since`."""
     active = {normalise_employer(e) for e in store.employers_seen_since(since)}
+    from radar.sources.brands import FETCHERS
+
     return [
         b["name"] for b in cfg.brands
-        if b.get("ats", "unknown") != "unknown" and normalise_employer(b["name"]) not in active
+        if b.get("ats") in FETCHERS and normalise_employer(b["name"]) not in active
     ]
 
 

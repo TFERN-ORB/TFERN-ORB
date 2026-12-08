@@ -22,7 +22,11 @@ def test_digest_order_and_exclusions(seeded, cfg):
     assert [j.employer for j in d.perfect] == ["Example Women's Health Co"]
     assert [j.employer for j in d.strong] == ["Example Running App", "Example Education Trust"]
     assert all("Bank" not in j.employer for j in d.perfect + d.strong)
-    assert d.quiet_brands == ["Strava", "Flo Health", "Peppy"]
+    # sample employers are fictional, so every brand we actively check is "quiet"
+    from radar.sources.brands import FETCHERS
+
+    known = [b["name"] for b in cfg.brands if b["ats"] in FETCHERS]
+    assert d.quiet_brands == known and {"Strava", "Flo Health", "Peppy"} <= set(known)
 
 
 def test_digest_marks_sent(seeded, cfg, tmp_path):

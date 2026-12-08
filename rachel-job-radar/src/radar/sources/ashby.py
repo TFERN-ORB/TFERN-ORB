@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from radar.models import Job
-from radar.sources.common import html_to_text, location_flags, parse_dt, work_pattern
+from radar.sources.common import annualise, html_to_text, location_flags, parse_dt, work_pattern
 from radar.sources.http import PoliteSession
 
 _PATTERN = {"hybrid": "hybrid", "remote": "remote", "onsite": "onsite", "on-site": "onsite"}
@@ -31,8 +31,8 @@ def _salary(raw: dict[str, Any]) -> dict[str, Any]:
             interval = (c.get("interval") or "").upper()
             period = "annual" if "YEAR" in interval else "monthly" if "MONTH" in interval else \
                 "daily" if "DAY" in interval else "hourly" if "HOUR" in interval else None
-            return dict(salary_min=int(c["minValue"]) if c.get("minValue") else None,
-                        salary_max=int(c["maxValue"]) if c.get("maxValue") else None,
+            return dict(salary_min=annualise(c.get("minValue"), period),
+                        salary_max=annualise(c.get("maxValue"), period),
                         salary_currency=c.get("currencyCode") or "GBP", salary_period=period,
                         salary_stated=True, salary_text=comp.get("compensationTierSummary"))
     return {}

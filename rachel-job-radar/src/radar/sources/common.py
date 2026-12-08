@@ -78,3 +78,14 @@ def parse_dt(value: Any) -> Optional[datetime]:
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
     return dt.astimezone(timezone.utc).replace(microsecond=0)
+
+
+# --- pay --------------------------------------------------------------------------
+ANNUAL_FACTOR = {"annual": 1, "monthly": 12, "daily": 220, "hourly": 1950}  # 1950 = 37.5h x 52
+
+
+def annualise(value: Any, period: Optional[str]) -> Optional[int]:
+    """Convert a pay figure to an annual whole number (spec 5.2)."""
+    if value in (None, ""):
+        return None
+    return int(round(float(value) * ANNUAL_FACTOR.get(period or "annual", 1)))

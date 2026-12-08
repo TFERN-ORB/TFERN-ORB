@@ -4,7 +4,7 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from radar.models import Job
-from radar.sources.common import html_to_text, location_flags, parse_dt, work_pattern
+from radar.sources.common import annualise, html_to_text, location_flags, parse_dt, work_pattern
 from radar.sources.http import PoliteSession
 
 HOSTS = {None: "https://api.lever.co", "eu": "https://api.eu.lever.co"}
@@ -32,7 +32,7 @@ def _salary(raw: dict[str, Any]) -> dict[str, Any]:
         return {}
     period = {"per-year-salary": "annual", "per-month-salary": "monthly",
               "per-day-wage": "daily", "per-hour-wage": "hourly"}.get(sr.get("interval"), None)
-    return dict(salary_min=sr.get("min"), salary_max=sr.get("max"),
+    return dict(salary_min=annualise(sr.get("min"), period), salary_max=annualise(sr.get("max"), period),
                 salary_currency=sr.get("currency") or "GBP", salary_period=period,
                 salary_stated=True, salary_text=raw.get("salaryDescriptionPlain"))
 

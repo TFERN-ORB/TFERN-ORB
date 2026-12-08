@@ -102,3 +102,18 @@ def test_location(loc, ok):
 
 def test_html_to_text_double_escaped():
     assert html_to_text("&lt;p&gt;Hello &amp;amp; bye&lt;/p&gt;") == "Hello & bye"
+
+
+def test_hourly_pay_is_annualised():
+    raw = load("lever_peppy.json")[1]
+    raw = {**raw, "salaryRange": {"min": 13.45, "max": 13.45, "currency": "GBP", "interval": "per-hour-wage"}}
+    j = lever.to_job(raw, "Mulberry", "fashion")
+    assert (j.salary_min, j.salary_period) == (26228, "hourly")
+
+
+def test_bad_job_does_not_sink_board(family):
+    good = load("lever_peppy.json")
+    s = FakeSession(good + [{"id": "x"}])  # malformed posting
+    bad = []
+    _, jobs, total = brands.fetch_brand(s, {"name": "Peppy", "ats": "lever_eu", "slug": "peppy"}, family, bad)
+    assert total == 3 and len(jobs) == 1 and len(bad) == 1
