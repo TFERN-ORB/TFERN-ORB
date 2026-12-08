@@ -7,7 +7,7 @@ def test_dry_run_alert_does_not_mark(seeded, cfg, tmp_path):
     res = run_daily(seeded, cfg, DryRunSender(tmp_path), dry_run=True)
     assert len(res["alerts"]) == 1
     html = (tmp_path / [p.name for p in tmp_path.iterdir()][0]).read_text()
-    assert "Perfect match: Senior Partnerships Manager at Flo Health" in html
+    assert "Perfect match: [SAMPLE] Senior Partnerships Manager at Example Women's Health Co" in html
     assert seeded.pending_alerts()  # still pending: dry run marks nothing
 
 
@@ -19,10 +19,10 @@ def test_live_alert_marks_once(seeded, cfg, tmp_path):
 
 def test_digest_order_and_exclusions(seeded, cfg):
     d = build_digest(seeded, cfg)
-    assert [j.employer for j in d.perfect] == ["Flo Health"]
-    assert [j.employer for j in d.strong] == ["Strava", "Oak National Academy"]
+    assert [j.employer for j in d.perfect] == ["Example Women's Health Co"]
+    assert [j.employer for j in d.strong] == ["Example Running App", "Example Education Trust"]
     assert all("Bank" not in j.employer for j in d.perfect + d.strong)
-    assert d.quiet_brands == ["Peppy"]
+    assert d.quiet_brands == ["Strava", "Flo Health", "Peppy"]
 
 
 def test_digest_marks_sent(seeded, cfg, tmp_path):
