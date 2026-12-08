@@ -191,6 +191,8 @@ class Store:
                 v = getattr(job, k)
                 if v not in (None, "", False):
                     setattr(merged, k, v)
+        if job.status == "live":  # seen on a live board again (re-opened roles too)
+            merged.status = "live"
         merged.last_seen_at = now
         self.save(merged)
         self._mark_url(job, now)
@@ -234,6 +236,19 @@ class Store:
             (today.isoformat(), (today + timedelta(days=days)).isoformat()),
             order="closing_date ASC",
         )
+
+    def close_missing(self, source: str, employer: str, seen_ids: set[str],
+                      now: Optional[datetime] = None) -> int:
+        """A board fetched fine but no longer lists these jobs: they are closed (spec 5.6)."""
+        now = now or utcnow()
+        live = self.conn.execute(
+            "SELECT id FROM jobs WHERE source = ? AND employer = ? AND status = 'live'",
+            (source, employer)).fetchall()
+        gone = [r[0] for r in live if r[0] not in seen_ids]
+        with self.tx() as c:
+            c.executemany("UPDATE jobs SET status = 'closed', last_checked_at = ? WHERE id = ?",
+                          [(now.isoformat(), i) for i in gone])
+        return len(gone)
 
     def mark(self, job_ids: Iterable[str], field: str, when: Optional[datetime] = None) -> None:
         assert field in {"alert_sent_at", "digest_sent_at"}

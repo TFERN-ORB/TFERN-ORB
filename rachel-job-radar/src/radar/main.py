@@ -1,4 +1,4 @@
-"""CLI: radar run-daily | send-digest | recheck | backfill | seed-sample | status."""
+"""CLI: radar run-daily | send-digest | recheck | backfill | discover | seed-sample | status."""
 from __future__ import annotations
 
 import argparse
@@ -38,6 +38,10 @@ def _parser() -> argparse.ArgumentParser:
     add("backfill", "deep backfill with a wider window")
     sub.add_parser("seed-sample", help="load sample jobs into --db (for demos; refuses the real DB)")
     sub.add_parser("status", help="print DB counts and recent runs")
+    d = sub.add_parser("discover", help="probe public ATS APIs to find each brand's job board")
+    d.add_argument("--all", action="store_true", help="include brands whose ATS is already known")
+    d.add_argument("--brand", action="append", help="only this brand (repeatable)")
+    d.add_argument("--json", type=Path, help="also write raw results here")
     return p
 
 
@@ -60,6 +64,19 @@ def cli(argv: list[str] | None = None) -> int:
             store.upsert_seen(job)
         refresh_perfect_flags(store, cfg)
         print(f"Seeded {store.count()} sample jobs into {args.db}")
+        return 0
+
+    if args.cmd == "discover":
+        from radar.discover import discover, format_report
+
+        brands = [b for b in cfg.brands
+                  if (args.all or b.get("ats", "unknown") == "unknown")
+                  and (not args.brand or b["name"] in args.brand)]
+        print(f"Probing {len(brands)} brands…", file=sys.stderr)
+        results = discover(brands)
+        print(format_report(results))
+        if args.json:
+            args.json.write_text(json.dumps(results, indent=1))
         return 0
 
     store = Store(args.db)

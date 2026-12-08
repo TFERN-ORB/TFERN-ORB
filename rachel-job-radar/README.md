@@ -21,6 +21,7 @@ Global options (`--db`, `--out`, `--config`, `-v`) go **before** the command.
 | `radar backfill [--dry-run]` | deep run with the wider window (`deep_backfill_days`). |
 | `radar recheck` | liveness re-check (phase 9). |
 | `radar status` | DB counts and recent runs. |
+| `radar discover [--all] [--brand NAME]` | probe Greenhouse, Lever, Ashby, SmartRecruiters and Workable for each brand's job board. Review hits before adding them to `target_brands.yaml`, because slugs collide. |
 | `radar --db /tmp/demo.db seed-sample` | load 4 sample jobs into a throwaway DB for a demo. |
 
 `--dry-run` writes emails to `out/*.html` and marks nothing as sent. Live sending stays off
@@ -37,3 +38,9 @@ open out/*.html
 ## Config
 All rules live in `config/`: `criteria.yaml` (salary floors, keywords, sectors, caps),
 `target_brands.yaml`, `agency_blocklist.yaml`, `sources.yaml`.
+
+## Sources so far
+- **Target brands** (`config/target_brands.yaml`): each brand with a known ATS is read through
+  its public API (Greenhouse, Lever, Ashby). Only UK roles whose title is in the role family
+  (`title_family` in `criteria.yaml`) are stored. If a job disappears from a board that was read
+  successfully, it is marked `closed`.

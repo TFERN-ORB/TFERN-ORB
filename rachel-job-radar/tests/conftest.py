@@ -27,3 +27,17 @@ def seeded(store, cfg):
         store.upsert_seen(j)
     refresh_perfect_flags(store, cfg)
     return store
+
+
+@pytest.fixture(autouse=True)
+def no_live_sources(monkeypatch):
+    """Tests never hit the network: start every test with an empty source registry."""
+    from radar import sources
+
+    monkeypatch.setattr(sources, "REGISTRY", {})
+    import socket
+
+    def guard(*a, **k):
+        raise RuntimeError("network access in tests")
+
+    monkeypatch.setattr(socket.socket, "connect", guard)

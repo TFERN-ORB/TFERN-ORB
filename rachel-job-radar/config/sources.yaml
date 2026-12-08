@@ -1,6 +1,6 @@
 # Which sources run. Each phase switches its sources on.
 # needs: env vars the source requires (it is skipped, with a log line, if missing).
-target_brands: {enabled: true}          # phase 2/3: drives the ATS sources below
+target_brands: {enabled: true}          # reads every brand in target_brands.yaml with a known ATS
 greenhouse: {enabled: true}
 lever: {enabled: true}
 ashby: {enabled: true}

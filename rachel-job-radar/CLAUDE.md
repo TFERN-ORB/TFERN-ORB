@@ -31,7 +31,7 @@ Friday 12:00 UK digest (★ first), each role sent once. Recipient
 ## Build phases (spec §9) — do in order
 
 1. ✅ Skeleton: repo, config files, SQLite store, Job model, CLI, `--dry-run`.
-2. ATS sources: Greenhouse, Lever, Ashby + brand discovery (start: Strava, Flo Health, Peppy).
+2. ✅ ATS sources: Greenhouse, Lever, Ashby + brand discovery (`radar discover`).
 3. Workday and SmartRecruiters.
 4. Job-board APIs: Adzuna, Reed (+ agency filter).
 5. X-ray search source.
@@ -59,3 +59,11 @@ Friday 12:00 UK digest (★ first), each role sent once. Recipient
 - `data/radar.db` is committed on purpose (the root `.gitignore` ignores `data/`; the local
   `.gitignore` re-includes it).
 - Run: `pip install -e .[dev]` then `radar --help` (or `python -m radar`).
+
+## Dev environment
+- This session's cloud environment is "tfern-orb" (personal). Its network allows only the job
+  APIs: boards-api(.eu).greenhouse.io, api(.eu).lever.co, api.ashbyhq.com,
+  api.smartrecruiters.com, apply.workable.com. Later phases need more hosts (Adzuna, Reed,
+  search API, Anthropic, email). GitHub Actions has open network, so only dev is affected.
+- Tests must never touch the network: `tests/conftest.py` blocks sockets and empties the
+  source registry. Use saved fixtures in `tests/fixtures/`.

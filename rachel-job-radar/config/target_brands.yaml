@@ -47,3 +47,118 @@
 - {name: Coursera UK, ats: unknown, sector: education}
 - {name: FutureLearn, ats: unknown, sector: education}
 - {name: Multiverse, ats: unknown, sector: education}
+
+# --- Added in phase 2: more brands in the same spirit -------------------------------
+# group: tags why a brand is here. Sector stays within the spec's list, so food/drink and
+# experiences brands are `other`: they can be strong matches but never "perfect".
+# slug_hints: board slugs to try first during discovery.
+
+# Challenger food & drink brands — Jubel's world
+- {name: Lucky Saint, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Beavertown, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Camden Town Brewery, ats: unknown, sector: other, group: challenger_consumer}
+- {name: BrewDog, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Days Brewing, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Small Beer, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Athletic Brewing, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Fever-Tree, ats: unknown, sector: other, group: challenger_consumer, slug_hints: [fevertree]}
+- {name: Dash Water, ats: unknown, sector: other, group: challenger_consumer}
+- {name: TRIP Drinks, ats: unknown, sector: other, group: challenger_consumer, slug_hints: [trip, drinktrip]}
+- {name: MOJU, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Minor Figures, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Oatly, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Huel, ats: unknown, sector: fitness_sport, group: challenger_consumer}
+- {name: Grind, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Tony's Chocolonely, ats: unknown, sector: other, group: challenger_consumer, slug_hints: [tonyschocolonely]}
+- {name: Pip & Nut, ats: unknown, sector: other, group: challenger_consumer, slug_hints: [pipandnut]}
+- {name: Gousto, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Mindful Chef, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Oddbox, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Allplants, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Deliciously Ella, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Who Gives A Crap, ats: unknown, sector: other, group: challenger_consumer, slug_hints: [whogivesacrap]}
+
+# Fun experiences, events and entertainment
+- {name: DICE, ats: unknown, sector: other, group: experiences, slug_hints: [dice, dicefm]}
+- {name: Fever, ats: unknown, sector: other, group: experiences, slug_hints: [feverup, fever]}
+- {name: Secret Cinema, ats: unknown, sector: other, group: experiences}
+- {name: Puttshack, ats: unknown, sector: other, group: experiences}
+- {name: Flight Club, ats: unknown, sector: other, group: experiences, slug_hints: [flightclubdarts, flightclub]}
+- {name: Swingers, ats: unknown, sector: other, group: experiences, slug_hints: [swingers, swingersgolf]}
+
+# Fitness, sport and wellbeing
+- {name: Fiit, ats: unknown, sector: fitness_sport}
+- {name: Zwift, ats: unknown, sector: fitness_sport}
+- {name: Wahoo Fitness, ats: unknown, sector: fitness_sport, slug_hints: [wahoofitness, wahoo]}
+- {name: Komoot, ats: unknown, sector: fitness_sport}
+- {name: Ultrahuman, ats: unknown, sector: fitness_sport}
+- {name: Oura, ats: unknown, sector: fitness_sport}
+- {name: ClassPass, ats: unknown, sector: fitness_sport}
+- {name: Hussle, ats: unknown, sector: fitness_sport}
+- {name: Barry's, ats: unknown, sector: fitness_sport, slug_hints: [barrys, barrysbootcamp]}
+- {name: 1Rebel, ats: unknown, sector: fitness_sport, slug_hints: [1rebel, onerebel]}
+- {name: Psycle, ats: unknown, sector: fitness_sport}
+- {name: Frame, ats: unknown, sector: fitness_sport, slug_hints: [moveyourframe, frame]}
+- {name: Gymbox, ats: unknown, sector: fitness_sport}
+- {name: PureGym, ats: unknown, sector: fitness_sport}
+- {name: Sweatcoin, ats: unknown, sector: fitness_sport}
+- {name: Freeletics, ats: unknown, sector: fitness_sport}
+- {name: Hudl, ats: unknown, sector: fitness_sport}
+- {name: Tracksmith, ats: unknown, sector: fitness_sport}
+- {name: Castore, ats: unknown, sector: fitness_sport}
+- {name: Adanola, ats: unknown, sector: fitness_sport}
+- {name: Playtomic, ats: unknown, sector: fitness_sport}
+- {name: Parkrun, ats: unknown, sector: fitness_sport}
+- {name: Premier League, ats: unknown, sector: fitness_sport}
+- {name: Formula E, ats: unknown, sector: fitness_sport}
+- {name: Matchroom, ats: unknown, sector: fitness_sport}
+- {name: Lawn Tennis Association, ats: unknown, sector: fitness_sport, slug_hints: [lta]}
+
+# Fashion and resale
+- {name: Vinted, ats: unknown, sector: fashion}
+- {name: Depop, ats: unknown, sector: fashion}
+- {name: Vestiaire Collective, ats: unknown, sector: fashion}
+- {name: Lyst, ats: unknown, sector: fashion}
+- {name: Farfetch, ats: unknown, sector: fashion}
+- {name: HURR, ats: unknown, sector: fashion}
+- {name: By Rotation, ats: unknown, sector: fashion}
+- {name: Rixo, ats: unknown, sector: fashion}
+- {name: Ganni, ats: unknown, sector: fashion}
+- {name: Reformation, ats: unknown, sector: fashion}
+- {name: Allbirds, ats: unknown, sector: fashion}
+- {name: Veja, ats: unknown, sector: fashion}
+- {name: ME+EM, ats: unknown, sector: fashion, slug_hints: [meandem, me-em]}
+- {name: Sezane, ats: unknown, sector: fashion}
+- {name: Mulberry, ats: unknown, sector: fashion}
+- {name: Burberry, ats: unknown, sector: fashion}
+- {name: Net-a-Porter, ats: unknown, sector: fashion, slug_hints: [ynap, netaporter]}
+- {name: Selfridges, ats: unknown, sector: fashion}
+
+# Women's health
+- {name: Natural Cycles, ats: unknown, sector: womens_health}
+- {name: Clue, ats: unknown, sector: womens_health, slug_hints: [clue, helloclue, biowink]}
+- {name: Daye, ats: unknown, sector: womens_health}
+- {name: Fertifa, ats: unknown, sector: womens_health}
+- {name: Apryl, ats: unknown, sector: womens_health}
+- {name: Carrot Fertility, ats: unknown, sector: womens_health, slug_hints: [carrot, carrotfertility]}
+- {name: Kindbody, ats: unknown, sector: womens_health}
+- {name: Stella, ats: unknown, sector: womens_health, slug_hints: [stella, onlystella]}
+- {name: Balance Menopause, ats: unknown, sector: womens_health, slug_hints: [newsonhealth, balance]}
+- {name: Bloody Good Period, ats: unknown, sector: womens_health}
+
+# Education
+- {name: Kahoot, ats: unknown, sector: education}
+- {name: Duolingo, ats: unknown, sector: education}
+- {name: GoStudent, ats: unknown, sector: education}
+- {name: Seneca Learning, ats: unknown, sector: education, slug_hints: [senecalearning, seneca]}
+- {name: Atom Learning, ats: unknown, sector: education}
+- {name: Third Space Learning, ats: unknown, sector: education}
+- {name: Sparx, ats: unknown, sector: education, slug_hints: [sparx, sparxlearning]}
+- {name: Century Tech, ats: unknown, sector: education, slug_hints: [centurytech, century]}
+- {name: Bright Network, ats: unknown, sector: education}
+- {name: Unibuddy, ats: unknown, sector: education}
+- {name: MyTutor, ats: unknown, sector: education}
+- {name: Up Learn, ats: unknown, sector: education, slug_hints: [uplearn]}
+- {name: Springpod, ats: unknown, sector: education}
+- {name: Cambridge University Press & Assessment, ats: unknown, sector: education, slug_hints: [cambridge]}
+- {name: Pearson, ats: unknown, sector: education}

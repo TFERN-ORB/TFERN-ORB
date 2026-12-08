@@ -9,7 +9,9 @@ from radar.config import Config
 from radar.emailer import Digest, Sender, render_alert, render_digest
 from radar.filters import is_perfect_match
 from radar.models import normalise_employer
-from radar.sources import SourceContext, enabled_sources
+from radar.sources import SourceContext, enabled_sources, load_all
+
+load_all()
 from radar.store import Store, utcnow
 
 log = logging.getLogger(__name__)
@@ -19,17 +21,23 @@ def collect(store: Store, cfg: Config, ctx: SourceContext) -> tuple[dict, dict]:
     """5.1: run every enabled source; upsert what they return. Errors are per source."""
     counts: dict[str, dict[str, int]] = {}
     errors: dict[str, str] = {}
+    seen_ids: set[str] = set()
     for name, fn in enabled_sources(cfg).items():
         seen = new = 0
         try:
             for job in fn(cfg, ctx):
-                _, is_new = store.upsert_seen(job)
+                stored, is_new = store.upsert_seen(job)
+                seen_ids.add(stored.id)
                 seen += 1
                 new += int(is_new)
         except Exception as exc:  # one source must never kill the run
             log.exception("source %s failed", name)
             errors[name] = f"{type(exc).__name__}: {exc}"[:500]
         counts[name] = {"seen": seen, "new": new}
+    errors.update(ctx.errors)
+    closed = sum(store.close_missing(src, emp, seen_ids) for src, emp in ctx.boards_ok)
+    counts["_closed_on_boards"] = {"closed": closed}
+    counts["_stats"] = dict(ctx.stats)
     return counts, errors
 
 
@@ -65,7 +73,7 @@ def run_daily(store: Store, cfg: Config, sender: Sender, dry_run: bool, deep: bo
     # Phases 7–9 slot in here: normalise -> dedupe -> rule filter -> classify -> liveness.
     perfect = refresh_perfect_flags(store, cfg)
     sent = send_alerts(store, sender, dry_run)
-    total_seen = sum(c["seen"] for c in counts.values())
+    total_seen = sum(c.get("seen", 0) for c in counts.values())
     summary = {
         "sources": counts, "total_seen": total_seen, "perfect_live": perfect,
         "alerts": sent, "jobs_in_db": store.count(),

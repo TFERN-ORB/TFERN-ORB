@@ -28,6 +28,42 @@ title_include:
   - member relations
   - partner relations
 
+# Stems used when collecting: a job is only stored if its title starts a word with one of
+# these. Broader than title_include so "Head of Partnerships" or "Client Success Lead" survive.
+title_family:
+  - client service
+  - client success
+  - client partner
+  - client director
+  - client relationship
+  - client manag
+  - client lead
+  - customer success
+  - customer relationship
+  - account manag
+  - account director
+  - account lead
+  - key account
+  - global account
+  - strategic account
+  - partnership
+  - partner manag
+  - partner relations
+  - partner success
+  - partner lead
+  - brand partner
+  - relationship manag
+  - relationship director
+  - member relations
+  - member experience
+  - membership manag
+  - community partner
+  - commercial partner
+  - school partner
+  - university partner
+  - employer partner
+  - stakeholder manag
+
 title_exclude:
   - sales
   - business development

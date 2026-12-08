@@ -6,7 +6,7 @@ one failing source must never kill the run (spec §8).
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Callable, Iterable
 
 from radar.config import Config
@@ -19,6 +19,10 @@ log = logging.getLogger(__name__)
 class SourceContext:
     lookback_days: int
     deep: bool = False
+    # Filled in by sources as they run:
+    errors: dict[str, str] = field(default_factory=dict)        # per-brand/per-feed errors
+    boards_ok: list[tuple[str, str]] = field(default_factory=list)  # (source, employer) fetched OK
+    stats: dict[str, int] = field(default_factory=dict)
 
 
 SourceFn = Callable[[Config, SourceContext], Iterable[Job]]
@@ -46,3 +50,8 @@ def enabled_sources(cfg: Config) -> dict[str, SourceFn]:
             continue
         out[name] = fn
     return out
+
+
+def load_all() -> None:
+    """Import every source module so its @register runs."""
+    from radar.sources import brands  # noqa: F401

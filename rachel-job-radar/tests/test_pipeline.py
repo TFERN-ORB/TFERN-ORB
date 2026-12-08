@@ -1,6 +1,6 @@
 from radar.emailer import DryRunSender
 from radar.pipeline import build_digest, run_daily, send_digest
-from radar.sources import REGISTRY
+from radar import sources
 
 
 def test_dry_run_alert_does_not_mark(seeded, cfg, tmp_path):
@@ -35,7 +35,7 @@ def test_failing_source_does_not_kill_run(store, cfg, tmp_path, monkeypatch):
         raise RuntimeError("down")
         yield
 
-    monkeypatch.setitem(REGISTRY, "greenhouse", boom)
+    monkeypatch.setitem(sources.REGISTRY, "greenhouse", boom)
     res = run_daily(store, cfg, DryRunSender(tmp_path), dry_run=True)
     assert "greenhouse" in res["errors"]
     assert store.recent_runs("daily")[0]["ok"] == 0
