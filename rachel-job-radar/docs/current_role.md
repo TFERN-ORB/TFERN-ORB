@@ -26,6 +26,12 @@ Notes for the classifier (updated after Tom's review of the first shortlist, 202
   revenue targets) interested Tom; Bright Network ("track record of hitting commercial
   targets") did not. Organic growth as part of client care is fine; being measured on
   commercial targets is not.
+- Delivery and project roles are in scope too (Tom, 2026-12-09): Delivery Manager, Project
+  Manager, Client Delivery Manager — but only in line with her interests. Out: anything asking
+  for PRINCE2 or similar PM qualifications, anything too technical (IT, software, data,
+  construction, engineering…), and anything needing a specialism outside her area.
+  The cheap rules (criteria.yaml: technical_title_markers, excluded_qualifications) catch the
+  obvious ones; phase 8 must judge specialism and interest fit from the responsibilities.
 - Liked: Reddit Agency Partner Manager (relationship management with the big ad agency groups);
   Fever Head of Client Services ("sounds good").
 - Her current employer is a communications agency. Agencies as employers stay excluded

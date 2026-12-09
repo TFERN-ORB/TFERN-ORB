@@ -5,7 +5,8 @@ Full brief: `SPEC.md`. This file repeats the rules (spec §1) and the build plan
 ## Rules (spec §1)
 
 **Relevant role:** client services, account management, client/customer success,
-partnerships / partner management, member or partner relations.
+partnerships / partner management, member or partner relations; also delivery / project
+manager roles in her area (no PRINCE2-type qualifications, nothing technical or specialist).
 **Location:** London, or remote within the UK (hybrid London fine).
 **Pay:** base ≥ £52,000. No salary stated → keep only if level + employer make £52k+
 likely, and flag `salary_unknown`.
@@ -43,7 +44,8 @@ Friday 12:00 UK digest (★ first), each role sent once. Recipient
 6. ✅ Sector feeds: Escape the City, jobs.ac.uk, Global Sports Jobs (sitemap/listing ->
    job page only for role-family titles; known URLs skipped). Boards left out, and why,
    are listed at the top of `sources/sector_feeds.py`.
-7. Normalise, dedupe, rule filter (+ unit tests).
+7. Normalise, dedupe, rule filter (+ unit tests). Started: `filters.rule_reason` (title
+   exclusions, too-technical titles, PM qualifications) runs on every job in `collect`.
 8. LLM classifier (prompt, JSON validation, caching, golden set).
 9. Liveness checker.
 10. Emails via Gmail API or Resend (test to Tom first).

@@ -86,3 +86,26 @@ def apply_agency_filter(job: Job, blocklist: dict[str, list[str]]) -> Job:
         job.employer_type = etype
         job.rejected_reason = job.rejected_reason or reason
     return job
+
+
+# --- title and qualification rules (spec 5.4; slice of phase 7) ------------------------------
+def rule_reason(job: Job, criteria: dict[str, Any]) -> str | None:
+    """Why the cheap rules reject this job, or None. Whole-word matches, case-insensitive."""
+    title = job.title.lower()
+    for word in criteria.get("title_exclude", []):
+        if _word_in(word.lower(), title):
+            return f"title: '{word}'"
+    for word in criteria.get("technical_title_markers", []):
+        if _word_in(word.lower(), title):
+            return f"too technical: '{word}'"
+    text = f"{title}\n{job.description_text.lower()}"
+    for q in criteria.get("excluded_qualifications", []):
+        if _word_in(q.lower(), text):
+            return f"asks for a PM qualification: '{q}'"
+    return None
+
+
+def apply_rule_filter(job: Job, criteria: dict[str, Any]) -> Job:
+    if not job.rejected_reason:
+        job.rejected_reason = rule_reason(job, criteria)
+    return job

@@ -23,6 +23,9 @@ title_include:
   - client success
   - customer success
   - client development
+  - client delivery manager
+  - marketing project manager
+  - creative project manager
   - partnerships manager
   - partnerships lead
   - head of partnerships
@@ -73,6 +76,12 @@ title_family:
   - university partner
   - employer partner
   - stakeholder manag
+  # Delivery and project roles (Tom, 2026-12-09): in her area only. Technical ones and those
+  # asking for PM qualifications are rejected by technical_title_markers and
+  # excluded_qualifications below; specialism and interest fit is judged in phase 8.
+  - delivery manag
+  - delivery lead
+  - project manag
 
 title_exclude:
   - sales
@@ -85,6 +94,51 @@ title_exclude:
   - assistant
   - graduate
   - intern
+
+# Too technical or a specialism outside hers (Tom, 2026-12-09). Whole words in the title.
+technical_title_markers:
+  - technical
+  - engineer
+  - engineering
+  - software
+  - developer
+  - it
+  - ict
+  - infrastructure
+  - cloud
+  - data
+  - cyber
+  - security
+  - salesforce
+  - sap
+  - erp
+  - construction
+  - civil
+  - mechanical
+  - electrical
+  - m&e
+  - fit-out
+  - rail
+  - highways
+  - utilities
+  - clinical
+  - pharmaceutical
+  - scrum master
+
+# Roles that ask for project-management qualifications are out (Tom, 2026-12-09), wherever
+# the advert mentions them. Whole words in the title and description.
+excluded_qualifications:
+  - prince2
+  - prince 2
+  - pmp
+  - apm pmq
+  - apm pfq
+  - apmp
+  - msp
+  - agilepm
+  - safe agilist
+  - certified scrummaster
+  - pmi-acp
 
 perfect_sectors: [fashion, fitness_sport, education, womens_health]
 perfect_pattern: hybrid

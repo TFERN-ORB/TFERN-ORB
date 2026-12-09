@@ -7,7 +7,7 @@ from datetime import date, datetime, timedelta
 from radar.clock import london_now
 from radar.config import Config
 from radar.emailer import Digest, Sender, render_alert, render_digest
-from radar.filters import is_perfect_match
+from radar.filters import apply_rule_filter, is_perfect_match
 from radar.models import normalise_employer
 from radar.sources import SourceContext, enabled_sources, load_all
 
@@ -26,7 +26,7 @@ def collect(store: Store, cfg: Config, ctx: SourceContext) -> tuple[dict, dict]:
         seen = new = 0
         try:
             for job in fn(cfg, ctx):
-                stored, is_new = store.upsert_seen(job)
+                stored, is_new = store.upsert_seen(apply_rule_filter(job, cfg.criteria))
                 seen_ids.add(stored.id)
                 seen += 1
                 new += int(is_new)

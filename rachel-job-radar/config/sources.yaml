@@ -40,7 +40,7 @@ search_xray:                            # phase 5 (SerpApi Google search; see so
   reread_board_days: 45                 # boards found are re-read free for this long
   max_boards_per_run: 80
   places: [London]
-  # One query per site x term group x place (7 x 7 x 1 = 49), about a week per full rotation.
+  # One query per site x term group x place (7 x 8 x 1 = 56), about 8 days per full rotation.
   # Keep groups to ~3 terms: with 4 long terms Google dropped the site: filter (Dec 2026).
   # Client services and partnerships come first; order also interleaves sites and groups so
   # each day covers a mix. boards.greenhouse.io (old domain) dropped: 4 hits from 3 searches.
@@ -54,6 +54,7 @@ search_xray:                            # phase 5 (SerpApi Google search; see so
     - [client success, customer success, client development]
     - [account manager, account director, account lead]
     - [relationship manager, member relations, partner relations]
+    - [client delivery manager, delivery manager, project manager]
 sector_feeds:                           # phase 6 (see sources/sector_feeds.py for boards left out)
   enabled: true
   feeds: [escape_the_city, jobs_ac_uk, global_sports_jobs]
