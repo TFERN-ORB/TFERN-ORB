@@ -12,8 +12,22 @@ personio: {enabled: true}
 recruitee: {enabled: true}
 successfactors: {enabled: true}
 oracle: {enabled: true}
-adzuna: {enabled: false, needs: [ADZUNA_APP_ID, ADZUNA_APP_KEY]}   # phase 4
-reed: {enabled: false, needs: [REED_API_KEY]}                      # phase 4
+adzuna:                                 # phase 4 (keys in query params; never logged)
+  enabled: true
+  needs: [ADZUNA_APP_ID, ADZUNA_APP_KEY]
+  locations: [London, null]             # null = UK-wide search for "<term> remote"
+  salary_min: 52000
+  what_exclude: "sales recruitment recruiter"
+  pages: 2                              # 50 results a page; deep backfill uses deep_pages
+  deep_pages: 5
+reed:                                   # phase 4 (basic auth: key as username)
+  enabled: true
+  needs: [REED_API_KEY]
+  locations: [London, null]
+  distance_miles: 15
+  minimum_salary: 52000
+  pages: 1                              # 100 results a page
+  deep_pages: 3
 search_xray:                            # phase 5
   enabled: false
   needs: [SERPAPI_KEY]

@@ -34,7 +34,8 @@ Friday 12:00 UK digest (★ first), each role sent once. Recipient
 2. ✅ ATS sources: Greenhouse, Lever, Ashby + brand discovery (`radar discover`).
 3. ✅ Workday and SmartRecruiters, plus Workable, Teamtailor, Personio, Recruitee,
    SuccessFactors (partial feed) and Oracle readers. 48/139 brands wired up.
-4. Job-board APIs: Adzuna, Reed (+ agency filter).
+4. ✅ Job-board APIs: Adzuna, Reed (+ agency filter). Built and tested on SYNTHETIC fixtures;
+   not yet run live (no keys in dev). Replace the *_synthetic.json fixtures with real responses.
 5. X-ray search source.
 6. Sector feeds.
 7. Normalise, dedupe, rule filter (+ unit tests).
@@ -73,3 +74,7 @@ Friday 12:00 UK digest (★ first), each role sent once. Recipient
 - A reader marked `PARTIAL = True` (SuccessFactors) never closes jobs for being absent.
 - Where the unresolved brands are is noted at the top of `config/target_brands.yaml`.
   Jubel posts on Welcome to the Jungle / Escape the City (phase 6 feeds).
+- Secrets: never put a key in a URL string. Pass it via `params=`/`auth=`: PoliteSession error
+  messages drop the query string, because errors are saved to the committed runs table.
+- Keys: REED_API_KEY (basic auth username), ADZUNA_APP_ID + ADZUNA_APP_KEY (query params).
+  A source whose keys are missing is skipped with a warning, not an error.

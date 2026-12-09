@@ -45,3 +45,7 @@ All rules live in `config/`: `criteria.yaml` (salary floors, keywords, sectors, 
   Teamtailor, Personio, Recruitee, SuccessFactors (newest-postings feeds only) and Oracle. Only UK roles whose title is in the role family
   (`title_family` in `criteria.yaml`) are stored. If a job disappears from a board that was read
   successfully, it is marked `closed`.
+- **Job boards**: Adzuna and Reed, searched for each `title_include` term in London and as
+  UK-remote, salary floor £52k, last 30 days. Reed is asked for direct-employer posts only;
+  the agency filter (`filters.py`) catches the rest. Needs `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`,
+  `REED_API_KEY`; skipped without them.

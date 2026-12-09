@@ -54,4 +54,4 @@ def enabled_sources(cfg: Config) -> dict[str, SourceFn]:
 
 def load_all() -> None:
     """Import every source module so its @register runs."""
-    from radar.sources import brands  # noqa: F401
+    from radar.sources import brands, jobboards  # noqa: F401

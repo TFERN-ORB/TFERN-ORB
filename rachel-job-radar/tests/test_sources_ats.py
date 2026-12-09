@@ -145,3 +145,27 @@ def test_smartrecruiters_fetches_detail_only_for_kept_jobs(family):
     j = jobs[0]
     assert j.is_london and j.url.startswith("https://jobs.smartrecruiters.com/ASOS/")
     assert len(j.description_text) > 500 and "<" not in j.description_text
+
+
+def test_errors_never_show_query_or_params(monkeypatch):
+    """Keys passed as params must not appear in exception text (runs table is committed)."""
+    import requests as rq
+
+    from radar.sources.http import PoliteSession
+
+    class R:
+        status_code = 401
+
+    s = PoliteSession(delay=0, retries=0)
+    monkeypatch.setattr(s.s, "request", lambda *a, **k: R())
+    with pytest.raises(rq.HTTPError) as e:
+        s.request("GET", "https://api.example.com/search?app_key=SECRET", params={"app_id": "SECRET2"})
+    assert "SECRET" not in str(e.value) and "api.example.com/search" in str(e.value)
+
+    def boom(*a, **k):
+        raise rq.ConnectionError("failed https://api.example.com/search?app_key=SECRET")
+
+    monkeypatch.setattr(s.s, "request", boom)
+    with pytest.raises(rq.ConnectionError) as e:
+        s.request("GET", "https://api.example.com/search", params={"app_key": "SECRET"})
+    assert "SECRET" not in str(e.value)

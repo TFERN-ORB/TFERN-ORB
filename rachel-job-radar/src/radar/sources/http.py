@@ -40,7 +40,12 @@ class PoliteSession:
         return lock
 
     def request(self, method: str, url: str, **kw: Any) -> requests.Response:
+        """Send a request politely. Pass secrets via `params`/`auth`, never inside `url`:
+        error messages carry only the URL without its query string, so keys never reach
+        logs or the runs table (which is committed to git)."""
         host = urlparse(url).netloc
+        shown = url.split("?", 1)[0]
+        err: Exception = RuntimeError(f"no attempt made: {shown}")
         for attempt in range(self.retries + 1):
             with self._wait(host):
                 gap = self.delay - (time.monotonic() - self._last.get(host, 0))
@@ -49,21 +54,22 @@ class PoliteSession:
                 try:
                     r = self.s.request(method, url, timeout=self.timeout, **kw)
                 except requests.RequestException as exc:
-                    r, err = None, exc
+                    r, err = None, requests.ConnectionError(f"{type(exc).__name__} {shown}")
                 finally:
                     self._last[host] = time.monotonic()
             if r is not None:
                 if r.status_code in (404, 410):
-                    raise NotFound(f"{r.status_code} {url}")
+                    raise NotFound(f"{r.status_code} {shown}")
                 if r.status_code < 500 and r.status_code != 429:
-                    r.raise_for_status()
+                    if r.status_code >= 400:
+                        raise requests.HTTPError(f"{r.status_code} {shown}")
                     return r
-                err = requests.HTTPError(f"{r.status_code} {url}")
+                err = requests.HTTPError(f"{r.status_code} {shown}")
             if attempt < self.retries:
                 back = 2 ** attempt * max(self.delay, 0.5)
-                log.debug("retry %s in %.1fs (%s)", url, back, err)
+                log.debug("retry %s in %.1fs (%s)", shown, back, err)
                 time.sleep(back)
-        raise err  # type: ignore[misc]
+        raise err
 
     def get_json(self, url: str, **kw: Any) -> Any:
         return self.request("GET", url, **kw).json()
