@@ -43,3 +43,20 @@ def test_failing_source_does_not_kill_run(store, cfg, tmp_path, monkeypatch):
     res = run_daily(store, cfg, DryRunSender(tmp_path), dry_run=True)
     assert "greenhouse" in res["errors"]
     assert store.recent_runs("daily")[0]["ok"] == 0
+
+
+def test_email_links_go_straight_to_each_role(seeded):
+    """Tom, 2026-12-09: results must link directly to the role."""
+    import re
+
+    from radar.emailer import render_alert
+
+    jobs = seeded.query("1=1")
+    jobs[0].apply_url = jobs[0].url.rstrip("/") + "/apply"   # a separate application form
+    jobs[1].apply_url = None
+    html = render_alert(jobs[:2]).html
+    hrefs = re.findall(r'href="([^"]+)"', html)
+    for j in jobs[:2]:
+        assert hrefs.count(j.url) >= 2              # title and "View the role"
+    assert jobs[0].apply_url in hrefs and "View the role" in html
+    assert html.count(">Apply</a>") == 1           # only where it differs from the role page

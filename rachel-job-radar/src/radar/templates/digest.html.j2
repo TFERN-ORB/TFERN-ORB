@@ -23,7 +23,7 @@
   {% if closing %}
   <tr><td style="padding:8px 0 8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#57534e;">Still open, closing soon</td></tr>
   <tr><td style="font-size:14px;color:#1f1d1a;padding-bottom:12px;">
-    {% for job in closing %}<div style="margin-bottom:6px;"><a href="{{ job.apply_url or job.url }}" style="color:#2f5d8a;">{{ job.title }}</a> – {{ job.employer }} · closes {{ job.closing_date|nice_date }}</div>{% endfor %}
+    {% for job in closing %}<div style="margin-bottom:6px;"><a href="{{ job.url }}" style="color:#2f5d8a;">{{ job.title }}</a> – {{ job.employer }} · closes {{ job.closing_date|nice_date }}</div>{% endfor %}
   </td></tr>
   {% endif %}
 

@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
 from typing import Protocol
+from urllib.parse import urlparse
 
 from jinja2 import Environment, PackageLoader, select_autoescape
 
@@ -24,6 +25,22 @@ _env = Environment(
 _PATTERNS = {"hybrid": "Hybrid", "remote": "Remote", "onsite": "Office-based", "unknown": "Pattern n/k"}
 _env.filters["pattern_label"] = lambda p: _PATTERNS.get(p, p)
 _env.filters["nice_date"] = lambda d: f"{d:%a} {d.day} {d:%b %Y}" if d else ""
+
+
+def site_name(url: str | None) -> str:
+    """'https://jobs.lever.co/peppy/…' -> 'jobs.lever.co', shown so the reader knows where a
+    link goes."""
+    host = urlparse(url or "").hostname or ""
+    return host[4:] if host.startswith("www.") else host
+
+
+def separate_apply(job: Job) -> bool:
+    """True when the apply link is a different page from the role's own page."""
+    return bool(job.apply_url) and job.apply_url.rstrip("/") != (job.url or "").rstrip("/")
+
+
+_env.filters["site_name"] = site_name
+_env.tests["separate_apply"] = separate_apply
 
 
 @dataclass
