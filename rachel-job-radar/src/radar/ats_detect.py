@@ -713,10 +713,15 @@ def run_detection(brands: list[dict[str, Any]], table: dict[str, Any], session: 
                   workers: int = 8) -> list[Row]:
     fetch = Fetcher(session)
 
+    done = [0]
+
     def one(b: dict[str, Any]) -> Row:
         url, src = careers_url_for(b, table)
         try:
-            return detect_brand(fetch, b, url, src)
+            row = detect_brand(fetch, b, url, src)
+            done[0] += 1
+            log.info("[%d/%d] %s: %s (%s)", done[0], len(brands), b["name"], row.detected_ats, row.confidence)
+            return row
         except Exception as e:  # one brand must never sink the run
             log.exception("ats-detect %s", b["name"])
             return Row(b["name"], b.get("sector", ""), url or "", src, notes=f"error: {type(e).__name__}: {e}"[:120],

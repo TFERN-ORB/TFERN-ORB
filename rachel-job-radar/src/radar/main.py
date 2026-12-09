@@ -47,7 +47,7 @@ def _parser() -> argparse.ArgumentParser:
     a.add_argument("--brand", action="append", help="only this brand (repeatable)")
     a.add_argument("--lookup", type=int, default=0, metavar="N",
                    help="first spend up to N SerpApi searches finding careers URLs for brands without one")
-    a.add_argument("--workers", type=int, default=8)
+    a.add_argument("--workers", type=int, default=16)
     return p
 
 
