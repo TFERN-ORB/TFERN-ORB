@@ -90,4 +90,5 @@ Friday 12:00 UK digest (★ first), each role sent once. Recipient
   is (left - reserve) / days to renewal, minus searches already made that London day, so
   forced re-runs spend nothing extra. `--dry-run` only stops email: a dry run still spends
   searches. Every search is logged in `xray_searches`; found boards in `xray_boards`.
-  Google drops `site:` if the ORs are bracketed with a past-week filter: keep bare ORs, qdr:m.
+  Google drops `site:` with bracketed ORs + past-week filter, or with 4 long terms: keep bare
+  ORs, ~3 terms per group, qdr:m. Rachel's current role is in `docs/current_role.md`.

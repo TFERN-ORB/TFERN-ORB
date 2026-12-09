@@ -12,18 +12,24 @@ max_llm_calls_per_run: 300
 
 locations: [London, Greater London, Remote UK, United Kingdom (Remote)]
 
+# Search terms for the job-board APIs (Adzuna, Reed): one call per term per place.
 title_include:
   - client services
-  - client service
+  - head of client services
+  - client manager
+  - client lead
+  - client director
+  - client partner
   - client success
   - customer success
-  - account manager
-  - senior account manager
-  - account director
-  - client partner
+  - client development
   - partnerships manager
-  - partnership manager
+  - partnerships lead
+  - head of partnerships
+  - brand partnerships
   - partner manager
+  - account manager
+  - account director
   - relationship manager
   - member relations
   - partner relations
@@ -38,6 +44,10 @@ title_family:
   - client relationship
   - client manag
   - client lead
+  - client development
+  - client delivery
+  - client engagement
+  - client experience
   - customer success
   - customer relationship
   - account manag

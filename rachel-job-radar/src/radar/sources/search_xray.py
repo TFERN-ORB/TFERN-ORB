@@ -155,11 +155,14 @@ def board_employer(session: PoliteSession, ats: str, board: str) -> str:
 
 # --- queries and budget ---------------------------------------------------------------------
 def build_queries(sc: dict[str, Any]) -> list[str]:
+    """Every site x term group x place, interleaved so that consecutive queries differ in both
+    site and group: a day's run covers several job titles on several job sites."""
+    sites, groups = sc["sites"], sc["term_groups"]
     places = sc.get("places") or ["London"]
     out = []
-    for site in sc["sites"]:
-        for group in sc["term_groups"]:
-            terms = " OR ".join(f'"{t}"' for t in group)
+    for shift in range(len(groups)):
+        for i, site in enumerate(sites):
+            terms = " OR ".join(f'"{t}"' for t in groups[(i + shift) % len(groups)])
             for place in places:
                 out.append(f"site:{site} {terms} {place}")
     return out

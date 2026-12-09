@@ -195,3 +195,24 @@ def test_new_south_wales_is_not_uk():
 
     assert not is_relevant_location("Sydney, New South Wales, Australia")
     assert is_relevant_location("Cardiff, Wales")
+
+
+def test_query_rotation_covers_every_site_and_title_group(cfg):
+    sc = cfg.sources["search_xray"]
+    qs = xr.build_queries(sc)
+    assert len(qs) == len(set(qs)) == len(sc["sites"]) * len(sc["term_groups"]) * len(sc["places"])
+    # client services and partnerships lead the first day's searches
+    day1 = " ".join(qs[: sc["max_searches_per_run"]])
+    assert '"client services"' in day1 and '"partnerships manager"' in day1
+    # a day's searches use different sites
+    assert len({q.split()[0] for q in qs[:7]}) == 7
+
+
+def test_title_family_covers_client_and_partnership_titles(cfg):
+    from radar.sources.common import title_in_family
+
+    fam = cfg.criteria["title_family"]
+    for t in ["Client Services Manager", "Senior Client Manager", "Client Lead", "Associate Client Director",
+              "Head of Partnerships", "Brand Partnerships Lead", "Client Development Manager",
+              "Strategic Partnerships Manager", "Head of Client Services"]:
+        assert title_in_family(t, fam), t
