@@ -514,6 +514,12 @@ def detect_brand(fetch: Fetcher, brand: dict[str, Any], careers_url: Optional[st
     if first is None:
         row.notes = why
         row.json_ld = row.sitemap = "not checked"
+        # The URL alone can still name the system (e.g. a Workday board that answered 429).
+        det = fingerprint([Page(careers_url, "")])
+        if det.ats != "unknown":
+            row.detected_ats, row.confidence, row.evidence = det.ats, det.confidence_name, det.evidence
+            row.reader = "yes" if det.ats in SUPPORTED else "no"
+            row.notes += "; page not fetched, system read from the URL"
         return row
     row.final_url = first.url
     pages = [first]

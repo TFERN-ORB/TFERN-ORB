@@ -190,6 +190,14 @@ def test_blocked_page_and_missing_url_are_reported_not_raised():
     assert row.notes == "no careers URL"
 
 
+def test_ats_url_identified_even_when_page_refuses():
+    routes = {"https://acme.wd1.myworkdayjobs.com/robots.txt": "",
+              "https://acme.wd1.myworkdayjobs.com/Careers": (429, "", {})}
+    row, _ = detect(routes, "https://acme.wd1.myworkdayjobs.com/Careers")
+    assert (row.detected_ats, row.confidence, row.reader) == ("workday", "high", "yes")
+    assert "429" in row.notes and "read from the URL" in row.notes
+
+
 def test_language_variants_fetched_once():
     page = ad.Page.parse("https://dice.fm/jobs", '<a href="/jobs?lng=fr">FR</a><a href="/jobs?lng=es">ES</a>'
                                                  '<a href="/careers/search?lng=fr">Search jobs</a>'

@@ -1,0 +1,92 @@
+brand,careers_url,detected_ats,confidence,json_ld,sitemap,notes,sector,url_source,reader,final_url,evidence,configured_ats
+BBC,https://careers.bbc.co.uk/,successfactors,medium,no job page found,yes (51 job URLs),,media,manual,yes,https://careers.bbc.co.uk/,script: https://performancemanager.successfactors.eu/verp/vmod_v1/ui/extlib/j…,unknown
+BBC Studios,https://www.bbcstudios.com/working-with-us,unknown,-,no job page found,no sitemap,no ATS seen (page may build its job list in JavaScript),media,manual,no,https://www.bbcstudios.com/working-with-us,,unknown
+ITV,https://careers.itv.com/,oracle,high,no job page found,no job URLs,,media,manual,yes,https://careers.itv.com/,link: https://fa-euup-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExp…,unknown
+Lululemon,https://careers.lululemon.com/,avature,medium,no,no job URLs,,fitness_sport,manual,no,https://careers.lululemon.com/en_US/careers,markup: avature,unknown
+Adidas,https://careers.adidas-group.com/,unknown,-,not checked,not checked,robots.txt unreachable (ReadTimeout https://careers.adidas-group.com/robot); treated as disallowed,fitness_sport,manual,no,,,unknown
+New Balance,https://newbalance.wd1.myworkdayjobs.com/Careers-UK,workday,high,not checked,not checked,"HTTPError: 429 https://newbalance.wd1.myworkdayjobs.com/Careers-UK; page not fetched, system read from the URL",fitness_sport,search,yes,,page URL: https://newbalance.wd1.myworkdayjobs.com/Careers-UK,unknown
+Jubel,https://www.jubelbeer.com/,teamtailor,high,yes,no job URLs,,other,manual,yes,https://jubelbeer.com/,link: https://app.teamtailor.com/companies/n9FmdFJWn8E@eu/dashboard,unknown
+Sainsbury's,https://www.sainsburys.jobs/,oracle,high,no job page found,no job URLs,also: taleo (medium),retail,manual,yes,https://www.sainsburys.jobs/,link: https://hdhe.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/site…,unknown
+TALA,https://wearetala.com/,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),fitness_sport,manual,no,https://www.wearetala.com/,,unknown
+Saucony,https://www.saucony.com/UK/en_GB/resources/footer-careers.html,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),fitness_sport,search,no,https://www.saucony.com/UK/en_GB/content?caid=footer-careers,,unknown
+Nike,https://careers.nike.com/,livehire,high,no job page found,no job URLs,"blocked by robots.txt: https://nikeats.avature.net/niketalentcommunity; also: avature (high), workday (medium)",fitness_sport,manual,no,https://careers.nike.com/,link: https://www.livehire.com/careers/nikeinc/jobs,unknown
+Le Creuset,https://careers.lecreuset.com/fi,teamdash,high,no job page found,no sitemap,,retail,search,no,https://careers.lecreuset.com/fi,link: https://lecreuset.teamdash.com/p/job/Xhyei7Rz/le-creuset-privacy-noti…,unknown
+Third Space,https://www.thirdspace.london/careers/,eploy,medium,no,no job URLs,,fitness_sport,search,no,https://www.thirdspace.london/careers/,link: https://www.eploy.co.uk,unknown
+Hyrox,,unknown,-,not checked,not checked,no careers URL,fitness_sport,none,no,,,unknown
+Sweaty Betty,https://www.sweatybetty.com/content/our-people,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),fitness_sport,search,no,https://www.sweatybetty.com/content/our-people,,unknown
+Maven,https://www.mavenclinic.com/,greenhouse,medium,no job page found,no job URLs,,womens_health,manual,yes,https://www.mavenclinic.com/,markup: boards-api.greenhouse.io,unknown
+Hertility,https://hertility.teamtailor.com/,teamtailor,high,yes,yes (5 job URLs),,womens_health,search,yes,https://hertility.teamtailor.com/,page URL: https://hertility.teamtailor.com/,unknown
+Juniper,,unknown,-,not checked,not checked,no careers URL,womens_health,none,no,,,unknown
+Teach First,https://www.teachfirst.org.uk/working-teach-first/vacancies,unknown,-,no job page found,yes (28 job URLs),no ATS seen (page may build its job list in JavaScript),education,search,no,https://www.teachfirst.org.uk/working-teach-first/vacancies,,unknown
+Ark,https://arkonline.org/careers/,eploy,medium,yes,no job URLs,,education,search,no,https://arkonline.org/careers/,markup: eploy,unknown
+Oak National Academy,https://jobs.thenational.academy/,applied,high,no job page found,no sitemap,,education,search,no,https://app.beapplied.com/org/1574/oak-national-academy,page URL: https://app.beapplied.com/org/1574/oak-national-academy,unknown
+FutureLearn,https://www.futurelearn.com/,unknown,-,not checked,not checked,HTTPError: 403 https://www.futurelearn.com/,education,manual,no,,,unknown
+Lucky Saint,https://www.luckysaint.co/,bamboohr,high,no job page found,no job URLs,,other,manual,no,https://luckysaint.co/,link: https://luckysaint.bamboohr.com/jobs/,unknown
+Beavertown,https://beavertownbrewery.co.uk/,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),other,manual,no,https://beavertownbrewery.co.uk/,,unknown
+Camden Town Brewery,https://www.camdentownbrewery.com/,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),other,manual,no,https://camdentownbrewery.com/,,unknown
+BrewDog,https://jobs.brewdog.com/,eploy,medium,yes,no job URLs,,other,search,no,https://jobs.brewdog.com/,markup: Eploy,unknown
+Days Brewing,https://daysbrewing.com/,unknown,-,no job page found,no job URLs,no careers link found on the homepage,other,manual,no,https://daysbrewing.com/,,unknown
+Small Beer,,unknown,-,not checked,not checked,no careers URL,other,none,no,,,unknown
+Athletic Brewing,https://athleticbrewing.com/,workday,high,no job page found,no job URLs,,other,manual,yes,https://athleticbrewing.com/,link: https://athleticbrewing.wd108.myworkdayjobs.com/NABREW,unknown
+Fever-Tree,https://fever-tree.com/en-gb/careers,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),other,search,no,https://fever-tree.com/en-gb/careers,,unknown
+Dash Water,https://www.dashwater.com/,unknown,-,not checked,not checked,blocked by robots.txt: https://www.dashwater.com/,other,manual,no,,,unknown
+TRIP Drinks,https://careers.drink-trip.com/jobs,teamtailor,high,yes,yes (14 job URLs),,other,search,yes,https://careers.drink-trip.com/jobs,link: https://app.teamtailor.com/companies/IesABSWfUKE@eu/dashboard,unknown
+MOJU,https://www.mojudrinks.com/,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),other,manual,no,https://mojudrinks.com/,,unknown
+Grind,https://grind.co.uk/pages/careers-at-grind,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),other,search,no,https://grind.co.uk/pages/careers-at-grind,,unknown
+Pip & Nut,https://pipandnut.com/,charliehr,high,yes,no job URLs,,other,manual,no,https://www.pipandnut.com/,link: https://jobs.recruit.charliehr.com/pipandnut/speculative-applications…,unknown
+Mindful Chef,https://www.mindfulchef.com/,unknown,-,not checked,not checked,HTTPError: 403 https://www.mindfulchef.com/,other,manual,no,,,unknown
+Allplants,https://allplants.com/,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),other,manual,no,https://allplants.com/,,unknown
+DICE,https://dice.fm/,greenhouse,medium,no job page found,no job URLs,,other,manual,yes,https://dice.fm/,markup: greenhouse_jobs,unknown
+Secret Cinema,https://www.secretcinema.com/,unknown,-,no job page found,no sitemap,no careers link found on the homepage,other,manual,no,https://www.secretcinema.com/,,unknown
+Puttshack,https://www.puttshack.com/careers/,hirebridge,high,no job page found,no job URLs,also: successfactors (medium),other,search,no,https://www.puttshack.com/careers/,link: https://recruit.hirebridge.com/v3/CareerCenter/v2/,unknown
+Flight Club,https://careers.flightclubdarts.com/,unknown,-,no job page found,no sitemap,no ATS seen (page may build its job list in JavaScript),other,manual,no,https://careers.flightclubdarts.com/,,unknown
+Swingers,https://harri.com/swingerscareer,harri,high,yes,no job URLs,,other,search,no,https://harri.com/swingerscareer,page URL: https://harri.com/swingerscareer,unknown
+Fiit,https://fiit.tv/,unknown,-,no job page found,no job URLs,no careers link found on the homepage,fitness_sport,manual,no,https://fiit.tv/,,unknown
+Wahoo Fitness,https://www.wahoofitness.com/,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),fitness_sport,manual,no,https://www.wahoofitness.com/,,unknown
+Komoot,https://www.komoot.com/,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),fitness_sport,manual,no,https://www.komoot.com/,,unknown
+Ultrahuman,https://www.ultrahuman.com/,zoho_recruit,high,no job page found,no job URLs,,fitness_sport,manual,no,https://www.ultrahuman.com/us/,link: https://ultrahuman.zohorecruit.in/jobs/Careers,unknown
+Hussle,https://www.hussle.com/,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),fitness_sport,manual,no,https://www.hussle.com/,,unknown
+Barry's,https://www.barrys.com/careers,rippling,medium,no job page found,no job URLs,,fitness_sport,search,no,https://www.barrys.com/careers,markup: ats.rippling.com,unknown
+1Rebel,https://www.1rebel.com/,unknown,-,no job page found,no sitemap,no careers link found on the homepage,fitness_sport,manual,no,https://www.1rebel.com/,,unknown
+Psycle,https://psyclelondon.com/,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),fitness_sport,manual,no,https://psyclelondon.com/,,unknown
+Frame,https://moveyourframe.com/work-at-frame,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),fitness_sport,search,no,https://moveyourframe.com/work-at-frame,,unknown
+Gymbox,https://gymbox.com/careers/,harri,high,no job page found,no job URLs,,fitness_sport,manual,no,https://gymbox.com/careers/,link: https://harri.com/gymbox,unknown
+PureGym,https://www.puregym.com/,inploi,high,no job page found,no job URLs,"also: smartrecruiters (medium), personio (medium), eploy (medium)",fitness_sport,manual,no,https://www.puregym.com/,page URL: https://www.inploi.com/,unknown
+Sweatcoin,https://sweatco.in/,teamtailor,high,yes,no sitemap,,fitness_sport,manual,yes,https://sweatco.in/,link: https://sweatcoin.teamtailor.com/,unknown
+Freeletics,https://www.freeletics.com/,unknown,-,no job page found,no job URLs,no careers link found on the homepage,fitness_sport,manual,no,https://www.freeletics.com/en/,,unknown
+Tracksmith,https://www.tracksmith.com/,unknown,-,no job page found,no job URLs,no careers link found on the homepage,fitness_sport,manual,no,https://www.tracksmith.com/,,unknown
+Castore,https://careers.castore.com/,teamtailor,high,yes,yes (21 job URLs),,fitness_sport,search,yes,https://careers.castore.com/,link: https://app.teamtailor.com/companies/sHhok-VY2I8@eu/dashboard,unknown
+Adanola,https://adanola.com/,pinpoint,high,no job page found,no job URLs,blocked by robots.txt: https://adanola.pinpointhq.com/,fitness_sport,manual,no,https://adanola.com/,link: https://adanola.pinpointhq.com/#js-careers-jobs-block,unknown
+Playtomic,https://join.com/companies/playtomic,join,high,no job page found,no job URLs,,fitness_sport,search,no,https://join.com/companies/playtomic,page URL: https://join.com/companies/playtomic,unknown
+Parkrun,https://www.parkrun.org.uk/,unknown,-,not checked,not checked,HTTPError: 403 https://www.parkrun.org.uk/,fitness_sport,manual,no,,,unknown
+Premier League,https://premierleague.pinpointhq.com/,pinpoint,high,no job page found,no job URLs,,fitness_sport,search,no,https://premierleague.pinpointhq.com/,page URL: https://premierleague.pinpointhq.com/,unknown
+Matchroom,https://matchroom.com/,unknown,-,no job page found,no job URLs,no careers link found on the homepage,fitness_sport,search,no,https://matchroom.com/,,unknown
+Lawn Tennis Association,https://www.lta.org.uk/about-us/careers/,eploy,medium,no,no job URLs,,fitness_sport,search,no,https://www.lta.org.uk/about-us/careers/,markup: Eploy,unknown
+Vinted,https://careers.vinted.com/,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),fashion,manual,no,https://careers.vinted.com/,,unknown
+Depop,https://www.depop.com/,unknown,-,not checked,not checked,HTTPError: 403 https://www.depop.com/,fashion,manual,no,,,unknown
+HURR,https://www.hurrcollective.com/,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),fashion,manual,no,https://www.hurrcollective.com/,,unknown
+By Rotation,https://www.byrotation.com/,unknown,-,no job page found,no job URLs,no careers link found on the homepage,fashion,manual,no,https://byrotation.com/,,unknown
+Rixo,https://rixo.co.uk/,teamtailor,high,yes,no job URLs,,fashion,manual,yes,https://rixolondon.com/,link: https://rixo.teamtailor.com/,unknown
+Ganni,https://www.ganni.com/,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),fashion,manual,no,https://www.ganni.com/us/home,,unknown
+Allbirds,https://www.allbirds.co.uk/,unknown,-,no job page found,no job URLs,no careers link found on the homepage,fashion,manual,no,https://www.allbirds.co.uk/,,unknown
+Veja,https://www.veja-store.com/,unknown,-,no job page found,no sitemap,no careers link found on the homepage,fashion,manual,no,https://www.veja-store.com/fr_fr/,,unknown
+ME+EM,https://www.meandem.com/,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),fashion,manual,no,https://www.meandem.com/us,,unknown
+Sezane,https://www.sezane.com/,unknown,-,not checked,not checked,HTTPError: 403 https://www.sezane.com/,fashion,manual,no,,,unknown
+Net-a-Porter,https://career.net-a-porter.com/,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),fashion,search,no,https://career.net-a-porter.com/,,unknown
+Selfridges,https://jobsearch.selfridges.com/,tribepad,high,no job page found,no job URLs,,fashion,search,no,https://jobsearch.selfridges.com/,page URL: https://tribepad.com/,unknown
+Natural Cycles,https://www.naturalcycles.com/,unknown,-,no job page found,no job URLs,no careers link found on the homepage,womens_health,manual,no,https://www.naturalcycles.com/,,unknown
+Clue,https://helloclue.com/careers,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),womens_health,search,no,https://helloclue.com/careers,,unknown
+Daye,https://www.careers-page.com/daye,manatal,high,no job page found,no sitemap,,womens_health,search,no,https://www.careers-page.com/daye,page URL: https://www.careers-page.com/daye,unknown
+Fertifa,https://www.fertifa.com/,bamboohr,high,no job page found,no job URLs,,womens_health,manual,no,https://www.fertifa.com/,link: https://fertifa.bamboohr.com/careers/59,unknown
+Apryl,,unknown,-,not checked,not checked,no careers URL,womens_health,none,no,,,unknown
+Kindbody,https://kindbody.com/careers/,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),womens_health,search,no,https://kindbody.com/careers/,,unknown
+Stella,https://www.onstella.com/about/,workable,high,no job page found,no job URLs,,womens_health,search,yes,https://www.onstella.com/about/,link: https://apply.workable.com/vira-health/,unknown
+Balance Menopause,https://www.balance-menopause.com/,unknown,-,no job page found,no sitemap,no careers link found on the homepage,womens_health,manual,no,https://balance-app.com/,,unknown
+Bloody Good Period,https://www.bloodygoodperiod.com/,unknown,-,not checked,not checked,blocked by robots.txt: https://www.bloodygoodperiod.com/,womens_health,manual,no,,,unknown
+Seneca Learning,https://senecalearning.com/,unknown,-,no job page found,no job URLs,no careers link found on the homepage,education,manual,no,https://senecalearning.com/en-gb/,,unknown
+Century Tech,https://www.century.tech/,unknown,-,no job page found,no job URLs,no ATS seen (page may build its job list in JavaScript),education,manual,no,https://www.century.tech/,,unknown
+Unibuddy,https://unibuddy.com/,unknown,-,no job page found,yes (3 job URLs),no ATS seen (page may build its job list in JavaScript),education,manual,no,https://unibuddy.com/,,unknown
+MyTutor,https://www.mytutor.co.uk/,unknown,-,no job page found,no job URLs,no careers link found on the homepage,education,manual,no,https://www.mytutor.co.uk/,,unknown
+Up Learn,https://uplearn.co.uk/,workable,high,no,no job URLs,,education,manual,yes,https://uplearn.co.uk/,link: https://apply.workable.com/uplearn/j/E59EE2339F/,unknown
+Springpod,https://www.springpod.com/,unknown,-,no job page found,no job URLs,no careers link found on the homepage,education,manual,no,https://www.springpod.com/,,unknown
+Cambridge University Press & Assessment,https://www.cambridge.org/gb/careers,unknown,-,not checked,not checked,HTTPError: 403 https://www.cambridge.org/gb/careers,education,search,no,,,unknown
