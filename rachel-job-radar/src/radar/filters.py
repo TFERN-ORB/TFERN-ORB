@@ -34,3 +34,55 @@ def perfect_match_failures(job: Job, criteria: dict[str, Any]) -> list[str]:
 
 def is_perfect_match(job: Job, criteria: dict[str, Any]) -> bool:
     return not perfect_match_failures(job, criteria)
+
+
+# --- agency filter (spec §1 hard exclusions, applied to job-board sources in phase 4) ---------
+import re as _re
+
+from radar.models import normalise_employer
+
+
+def _word_in(needle: str, hay: str) -> bool:
+    return bool(_re.search(r"(?<![a-z0-9])" + _re.escape(needle) + r"(?![a-z0-9])", hay))
+
+
+_AGENCY_SUFFIX = {"recruitment", "recruiting", "specialist", "talent", "search", "people", "personnel",
+                  "resourcing", "consulting", "consultancy", "staffing", "solutions", "partners",
+                  "global", "international", "and", "selection", "executive", "digital", "creative"}
+
+
+def _is_agency_name(agency: str, employer: str) -> bool:
+    """'Hays' matches 'Hays', 'Hays Specialist Recruitment'; not 'Hays Travel'."""
+    a, e = normalise_employer(agency), normalise_employer(employer)
+    if e == a:
+        return True
+    if not e.startswith(a + " "):
+        return False
+    return all(w in _AGENCY_SUFFIX for w in e[len(a) + 1:].split())
+
+
+def agency_reason(job: Job, blocklist: dict[str, list[str]]) -> tuple[str | None, str | None]:
+    """Return (employer_type, reason) if the posting is from a recruitment agency or a
+    non-sports/fashion creative agency, else (None, None)."""
+    for name in blocklist.get("recruitment_agencies", []):
+        if _is_agency_name(name, job.employer):
+            return "recruitment_agency", f"recruitment agency: {name}"
+    text = f"{job.title}\n{job.description_text}".lower()
+    for phrase in blocklist.get("recruitment_phrases", []):
+        if _word_in(phrase.lower(), text):
+            return "recruitment_agency", f"agency phrase: '{phrase}'"
+    emp_text = f"{job.employer} {job.description_text[:600]}".lower()
+    for marker in blocklist.get("creative_agency_markers", []):
+        if marker in emp_text:
+            if any(_word_in(x, emp_text) for x in blocklist.get("agency_exception_markers", [])):
+                return None, None  # sports- or fashion-focused agencies are allowed
+            return "creative_agency", f"agency employer: '{marker}'"
+    return None, None
+
+
+def apply_agency_filter(job: Job, blocklist: dict[str, list[str]]) -> Job:
+    etype, reason = agency_reason(job, blocklist)
+    if etype:
+        job.employer_type = etype
+        job.rejected_reason = job.rejected_reason or reason
+    return job
