@@ -45,7 +45,7 @@ search_xray:                            # phase 5 (SerpApi Google search; see so
   # Client services and partnerships come first; order also interleaves sites and groups so
   # each day covers a mix. boards.greenhouse.io (old domain) dropped: 4 hits from 3 searches.
   sites: [job-boards.greenhouse.io, jobs.lever.co, jobs.ashbyhq.com, apply.workable.com,
-          jobs.eu.lever.co, teamtailor.com, myworkdayjobs.com]
+          jobs.eu.lever.co, teamtailor.com, myworkdayjobs.com, job-boards.eu.greenhouse.io]
   term_groups:
     - [client services, client manager, client lead]
     - [partnerships manager, partnerships lead, head of partnerships]

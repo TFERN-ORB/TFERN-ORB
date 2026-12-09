@@ -35,7 +35,8 @@ Friday 12:00 UK digest (★ first), each role sent once. Recipient
 1. ✅ Skeleton: repo, config files, SQLite store, Job model, CLI, `--dry-run`.
 2. ✅ ATS sources: Greenhouse, Lever, Ashby + brand discovery (`radar discover`).
 3. ✅ Workday and SmartRecruiters, plus Workable, Teamtailor, Personio, Recruitee,
-   SuccessFactors (partial feed) and Oracle readers. 48/139 brands wired up.
+   SuccessFactors (partial feed) and Oracle readers. 62/139 brands wired up (14 added from
+   `radar ats-detect`, 2026-12-09).
 4. ✅ Job-board APIs: Adzuna, Reed (+ agency filter). Built and tested on SYNTHETIC fixtures;
    not yet run live (no keys in dev). Replace the *_synthetic.json fixtures with real responses.
 5. ✅ X-ray search source (SerpApi Google, free plan 250/month): `site:<ATS domain>` + title

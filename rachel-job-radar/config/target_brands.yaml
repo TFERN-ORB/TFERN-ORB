@@ -11,6 +11,10 @@
 #  - No vacancies / email only: TALA, Camden Town, Allplants, Fever-Tree, Frame, Teach First.
 #  - Couldn't load (503/403): Lululemon, Adidas, BBC, ITV, Selfridges, DICE, Flight Club,
 #    Lucky Saint, Gymbox, Castore, Depop, Sezane, FutureLearn, Parkrun, Playtomic.
+# 2026-12-09: `radar ats-detect` found 14 more on systems we read (marked found_by). DICE is on
+#   Greenhouse, but its page loads jobs through dice.fm/api, which robots.txt disallows, and no
+#   board name was found (tried dice, dicefm, dice-fm, dicefmltd, diceglobal on US + EU).
+#   The full report: docs/ats-coverage-2026-12-09.md.
 # Slug guesses that hit a DIFFERENT company (don't reuse): New Balance->greenhouse/new,
 # TALA->lever/tala, Ark->greenhouse/ark, Oak->ashby/oak, Mindful Chef->lever/mindful,
 # Formula E->ashby/formula (real board: Teamtailor), Seneca->ashby/seneca, Up Learn->ashby/up.
@@ -24,17 +28,17 @@
 - {name: Peppy, ats: lever_eu, slug: peppy, sector: womens_health}
 
 # To discover (spec list):
-- {name: BBC, ats: unknown, sector: media}
+- {name: BBC, ats: successfactors, url: https://careers.bbc.co.uk, sector: media, found_by: ats-detect 2026-12-09}
 - {name: BBC Studios, ats: unknown, sector: media}
-- {name: ITV, ats: unknown, sector: media}
+- {name: ITV, ats: oracle, url: https://fa-euup-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1, sector: media, found_by: ats-detect 2026-12-09}
 - {name: ASOS, ats: smartrecruiters, slug: asos, sector: fashion}
 - {name: Marks & Spencer, ats: oracle, url: https://fa-eqid-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1, sector: retail}
 - {name: Lululemon, ats: unknown, sector: fitness_sport}
 - {name: Adidas, ats: unknown, sector: fitness_sport}
-- {name: New Balance, ats: unknown, sector: fitness_sport}
+- {name: New Balance, ats: workday, url: https://newbalance.wd1.myworkdayjobs.com/Careers-UK, sector: fitness_sport, found_by: ats-detect 2026-12-09}
 - {name: Salomon, ats: smartrecruiters, slug: salomon, sector: fitness_sport}
-- {name: Jubel, ats: unknown, sector: other}
-- {name: Sainsbury's, ats: unknown, sector: retail}
+- {name: Jubel, ats: teamtailor, url: https://careeronthebeer.jubelbeer.com, sector: other, found_by: ats-detect 2026-12-09}
+- {name: Sainsbury's, ats: oracle, url: https://hdhe.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX, sector: retail, found_by: ats-detect 2026-12-09}
 - {name: TALA, ats: unknown, sector: fitness_sport}
 - {name: Saucony, ats: unknown, sector: fitness_sport}
 - {name: Nike, ats: unknown, sector: fitness_sport}
@@ -54,8 +58,8 @@
 - {name: Sweaty Betty, ats: unknown, sector: fitness_sport}
 - {name: Represent, ats: teamtailor, url: https://careers.representclo.com, sector: fashion}
 - {name: Elvie, ats: greenhouse, slug: willow-blossom, sector: womens_health}
-- {name: Maven, ats: unknown, sector: womens_health}
-- {name: Hertility, ats: unknown, sector: womens_health}
+- {name: Maven, ats: greenhouse, slug: mavenclinic, sector: womens_health, found_by: ats-detect 2026-12-09}
+- {name: Hertility, ats: teamtailor, url: https://hertility.teamtailor.com, sector: womens_health, found_by: ats-detect 2026-12-09}
 - {name: Juniper, ats: unknown, sector: womens_health}
 - {name: Teach First, ats: unknown, sector: education}
 - {name: Ark, ats: unknown, sector: education}
@@ -77,10 +81,10 @@
 - {name: BrewDog, ats: unknown, sector: other, group: challenger_consumer}
 - {name: Days Brewing, ats: unknown, sector: other, group: challenger_consumer}
 - {name: Small Beer, ats: unknown, sector: other, group: challenger_consumer}
-- {name: Athletic Brewing, ats: unknown, sector: other, group: challenger_consumer}
+- {name: Athletic Brewing, ats: workday, url: https://athleticbrewing.wd108.myworkdayjobs.com/NABREW, sector: other, group: challenger_consumer, found_by: ats-detect 2026-12-09}
 - {name: Fever-Tree, ats: unknown, sector: other, group: challenger_consumer, slug_hints: [fevertree]}
 - {name: Dash Water, ats: unknown, sector: other, group: challenger_consumer}
-- {name: TRIP Drinks, ats: unknown, sector: other, group: challenger_consumer, slug_hints: [trip, drinktrip]}
+- {name: TRIP Drinks, ats: teamtailor, url: https://careers.drink-trip.com, sector: other, group: challenger_consumer, found_by: ats-detect 2026-12-09}
 - {name: MOJU, ats: unknown, sector: other, group: challenger_consumer}
 - {name: Minor Figures, ats: personio, url: https://minor-figures.jobs.personio.com, sector: other, group: challenger_consumer}
 - {name: Oatly, ats: teamtailor, url: https://careers.oatly.com, sector: other, group: challenger_consumer}
@@ -118,11 +122,11 @@
 - {name: Frame, ats: unknown, sector: fitness_sport, slug_hints: [moveyourframe, frame]}
 - {name: Gymbox, ats: unknown, sector: fitness_sport}
 - {name: PureGym, ats: unknown, sector: fitness_sport}
-- {name: Sweatcoin, ats: unknown, sector: fitness_sport}
+- {name: Sweatcoin, ats: teamtailor, url: https://sweatcoin.teamtailor.com, sector: fitness_sport, found_by: ats-detect 2026-12-09}
 - {name: Freeletics, ats: unknown, sector: fitness_sport}
 - {name: Hudl, ats: greenhouse, slug: hudl, sector: fitness_sport}
 - {name: Tracksmith, ats: unknown, sector: fitness_sport}
-- {name: Castore, ats: unknown, sector: fitness_sport}
+- {name: Castore, ats: teamtailor, url: https://careers.castore.com, sector: fitness_sport, found_by: ats-detect 2026-12-09}
 - {name: Adanola, ats: unknown, sector: fitness_sport}
 - {name: Playtomic, ats: unknown, sector: fitness_sport}
 - {name: Parkrun, ats: unknown, sector: fitness_sport}
@@ -139,7 +143,7 @@
 - {name: Farfetch, ats: lever, slug: farfetch, sector: fashion}
 - {name: HURR, ats: unknown, sector: fashion}
 - {name: By Rotation, ats: unknown, sector: fashion}
-- {name: Rixo, ats: unknown, sector: fashion}
+- {name: Rixo, ats: teamtailor, url: https://rixo.teamtailor.com, sector: fashion, found_by: ats-detect 2026-12-09}
 - {name: Ganni, ats: unknown, sector: fashion}
 - {name: Reformation, ats: greenhouse, slug: reformation, sector: fashion}
 - {name: Allbirds, ats: unknown, sector: fashion}
@@ -159,7 +163,7 @@
 - {name: Apryl, ats: unknown, sector: womens_health}
 - {name: Carrot Fertility, ats: greenhouse, slug: carrotfertility, sector: womens_health, slug_hints: [carrot, carrotfertility]}
 - {name: Kindbody, ats: unknown, sector: womens_health}
-- {name: Stella, ats: unknown, sector: womens_health, slug_hints: [stella, onlystella]}
+- {name: Stella, ats: workable, slug: vira-health, sector: womens_health, found_by: ats-detect 2026-12-09}
 - {name: Balance Menopause, ats: unknown, sector: womens_health, slug_hints: [newsonhealth, balance]}
 - {name: Bloody Good Period, ats: unknown, sector: womens_health}
 
@@ -175,7 +179,7 @@
 - {name: Bright Network, ats: greenhouse, slug: brightnetwork, sector: education}
 - {name: Unibuddy, ats: unknown, sector: education}
 - {name: MyTutor, ats: unknown, sector: education}
-- {name: Up Learn, ats: unknown, sector: education, slug_hints: [uplearn]}
+- {name: Up Learn, ats: workable, slug: uplearn, sector: education, found_by: ats-detect 2026-12-09}
 - {name: Springpod, ats: unknown, sector: education}
 - {name: Cambridge University Press & Assessment, ats: unknown, sector: education, slug_hints: [cambridge]}
 - {name: Pearson, ats: oracle, url: https://hccz.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2, sector: education}

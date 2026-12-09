@@ -73,7 +73,7 @@ replace it.
 |---|---|---|---|
 | 1 | Skeleton: config, SQLite store, Job model, CLI, `--dry-run` | ✅ | Dry run writes `out/*.html` |
 | 2 | Greenhouse, Lever, Ashby readers + `radar discover` | ✅ | `discover` probes public ATS APIs to find each brand's board |
-| 3 | Workday, SmartRecruiters, Workable, Teamtailor, Personio, Recruitee, SuccessFactors, Oracle | ✅ | 48 of 139 Rachel brands wired up; the rest use custom systems |
+| 3 | Workday, SmartRecruiters, Workable, Teamtailor, Personio, Recruitee, SuccessFactors, Oracle | ✅ | 62 of 139 Rachel brands wired up (14 found by `radar ats-detect`); see `docs/ats-coverage-*.md` for the rest |
 | 4 | Adzuna + Reed APIs, agency filter | ✅ | Built on synthetic fixtures; needs keys and a live run |
 | 5 | X-ray search through SerpApi | ✅ | See §5 |
 | 6 | Sector feeds: Escape the City, jobs.ac.uk, Global Sports Jobs | ✅ | Pick feeds that suit the new person's sectors |
