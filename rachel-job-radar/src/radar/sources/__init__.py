@@ -23,6 +23,8 @@ class SourceContext:
     errors: dict[str, str] = field(default_factory=dict)        # per-brand/per-feed errors
     boards_ok: list[tuple[str, str]] = field(default_factory=list)  # (source, employer) fetched OK
     stats: dict[str, int] = field(default_factory=dict)
+    # Set by the pipeline to Store.url_seen, so feeds skip pages already in the DB.
+    known_url: Callable[[str], bool] = lambda url: False
 
 
 SourceFn = Callable[[Config, SourceContext], Iterable[Job]]
@@ -54,4 +56,4 @@ def enabled_sources(cfg: Config) -> dict[str, SourceFn]:
 
 def load_all() -> None:
     """Import every source module so its @register runs."""
-    from radar.sources import brands, jobboards  # noqa: F401
+    from radar.sources import brands, jobboards, sector_feeds  # noqa: F401

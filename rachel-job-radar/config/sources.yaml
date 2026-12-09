@@ -33,10 +33,14 @@ search_xray:                            # phase 5
   needs: [SERPAPI_KEY]
   domains: [boards.greenhouse.io, job-boards.greenhouse.io, jobs.lever.co, jobs.eu.lever.co,
             jobs.ashbyhq.com, apply.workable.com, teamtailor.com, myworkdayjobs.com]
-sector_feeds:                           # phase 6
-  enabled: false
-  feeds: [guardian_jobs, charityjob, jobs_ac_uk, welcome_to_the_jungle, work_in_startups,
-          bof_careers, drapers, global_sports_jobs, workinsport, escape_the_city]
+sector_feeds:                           # phase 6 (see sources/sector_feeds.py for boards left out)
+  enabled: true
+  feeds: [escape_the_city, jobs_ac_uk, global_sports_jobs]
+  max_pages_per_feed: 150               # job pages fetched per feed per run (new URLs only)
+  options:
+    jobs_ac_uk:
+      slug_exclude: [phd, studentship, lecturer, professor, fellow, doctoral, research associate,
+                     knowledge transfer]
 
 http:
   user_agent: "RachelJobRadar/0.1 (personal job search; contact via repo owner)"

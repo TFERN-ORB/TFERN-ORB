@@ -36,8 +36,10 @@ Friday 12:00 UK digest (★ first), each role sent once. Recipient
    SuccessFactors (partial feed) and Oracle readers. 48/139 brands wired up.
 4. ✅ Job-board APIs: Adzuna, Reed (+ agency filter). Built and tested on SYNTHETIC fixtures;
    not yet run live (no keys in dev). Replace the *_synthetic.json fixtures with real responses.
-5. X-ray search source.
-6. Sector feeds.
+5. X-ray search source. (Deferred until a SerpAPI/Brave key exists; phase 6 done first.)
+6. ✅ Sector feeds: Escape the City, jobs.ac.uk, Global Sports Jobs (sitemap/listing ->
+   job page only for role-family titles; known URLs skipped). Boards left out, and why,
+   are listed at the top of `sources/sector_feeds.py`.
 7. Normalise, dedupe, rule filter (+ unit tests).
 8. LLM classifier (prompt, JSON validation, caching, golden set).
 9. Liveness checker.
@@ -73,7 +75,9 @@ Friday 12:00 UK digest (★ first), each role sent once. Recipient
   pre-check) and detail (extra call only for kept jobs). `brands.FETCHERS` maps ats -> reader.
 - A reader marked `PARTIAL = True` (SuccessFactors) never closes jobs for being absent.
 - Where the unresolved brands are is noted at the top of `config/target_brands.yaml`.
-  Jubel posts on Welcome to the Jungle / Escape the City (phase 6 feeds).
+  Jubel posts on Welcome to the Jungle / Escape the City. Escape the City is read (phase 6);
+  Welcome to the Jungle blocks search in robots.txt and answers 403, so it is not.
+- Escape the City pay is stored as `salary_text` only; phase 7 parses it into numbers.
 - Secrets: never put a key in a URL string. Pass it via `params=`/`auth=`: PoliteSession error
   messages drop the query string, because errors are saved to the committed runs table.
 - Keys: REED_API_KEY (basic auth username), ADZUNA_APP_ID + ADZUNA_APP_KEY (query params).

@@ -69,7 +69,8 @@ def run_daily(store: Store, cfg: Config, sender: Sender, dry_run: bool, deep: bo
     kind = "backfill" if deep else "daily"
     run_id = store.start_run(kind, dry_run)
     days = cfg.criteria["deep_backfill_days" if deep else "lookback_days"]
-    counts, errors = collect(store, cfg, SourceContext(lookback_days=days, deep=deep))
+    counts, errors = collect(store, cfg, SourceContext(lookback_days=days, deep=deep,
+                                                          known_url=store.url_seen))
     # Phases 7–9 slot in here: normalise -> dedupe -> rule filter -> classify -> liveness.
     perfect = refresh_perfect_flags(store, cfg)
     sent = send_alerts(store, sender, dry_run)
