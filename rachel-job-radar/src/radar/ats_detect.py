@@ -229,7 +229,9 @@ def fingerprint(pages: list[Page]) -> Detection:
             for u in urls:
                 for ats, rx in _DOMAIN_RES:
                     if rx.search(u):
-                        note(ats, strength, f"{kind}: {_short(u)}")
+                        # A bare link to the vendor's own site is a "powered by" credit, not a board.
+                        s_ = MEDIUM if kind == "link" and _vendor_home(u) else strength
+                        note(ats, s_, f"{kind}: {_short(u)}")
         for ats, rx in _MARKUP_RES:
             m = rx.search(p.html)
             if m:
@@ -248,6 +250,12 @@ def fingerprint(pages: list[Page]) -> Detection:
     order = sorted(best, key=lambda a: (best[a], hits[a]), reverse=True)
     top = order[0]
     return Detection(top, best[top], why[top], {a: best[a] for a in order[1:]})
+
+
+def _vendor_home(u: str) -> bool:
+    p = urlparse(u)
+    host = (p.hostname or "").lower()
+    return (p.path or "/") in ("", "/") and (host.startswith("www.") or host.count(".") == 1)
 
 
 def _short(u: str, n: int = 70) -> str:
@@ -526,7 +534,8 @@ def detect_brand(fetch: Fetcher, brand: dict[str, Any], careers_url: Optional[st
         pages.append(p)
         seen.update([p.url, *p.redirects])
         # An iframe is part of the page it sits in, so open it even one level down.
-        queue = [u for u in p.iframes if not _SKIP_IFRAME.search(u) and u not in seen and u not in queue] + queue
+        queue = [u for u in p.iframes if u.startswith("http") and not _SKIP_IFRAME.search(u)
+                 and u not in seen and u not in queue] + queue
         # A homepage gets one extra hop: from its careers page, follow search-jobs links too.
         if home and not hopped_careers and (_CAREERS_HREF.search(u) or _CAREERS_HREF.search(p.url)):
             hopped_careers = True

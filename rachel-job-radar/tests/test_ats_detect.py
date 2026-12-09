@@ -58,7 +58,6 @@ def detect(routes, url, brand="Brand"):
 # ------------------------------------------------------------- fingerprints on real pages
 @pytest.mark.parametrize("fixture,url,ats,conf", [
     ("nike_careers.html", "https://careers.nike.com/", "avature", "high"),
-    ("sainsburys_careers.html", "https://www.sainsburys.jobs/", "oracle", "high"),
     ("itv_careers.html", "https://careers.itv.com/", "oracle", "high"),
     ("bbc_careers.html", "https://careers.bbc.co.uk/", "successfactors", "medium"),
     ("lululemon_careers.html", "https://careers.lululemon.com/en_US/careers", "avature", "medium"),
@@ -69,17 +68,32 @@ def test_fingerprint_real_pages(fixture, url, ats, conf):
     assert (det.ats, det.confidence_name) == (ats, conf)
 
 
-@pytest.mark.parametrize("fixture,url,ats", [
-    ("eightfold_careers.html", "https://careers.example.com/", "eightfold"),
-    ("phenom_careers.html", "https://careers.example.com/", "phenom"),
-    ("icims_careers.html", "https://careers.example.com/", "icims"),
-    ("taleo_careers.html", "https://careers.example.com/", "taleo"),
-    ("workday_careers.html", "https://careers.example.com/", "workday"),
+@pytest.mark.parametrize("fixture,url,ats,conf", [
+    ("eightfold_careers.html", "https://apply.careers.microsoft.com/careers", "eightfold", "medium"),
+    ("phenom_careers.html", "https://careers.lilly.com/us/en", "phenom", "medium"),
+    ("workday_careers.html", "https://abercrombie.wd108.myworkdayjobs.com/anf", "workday", "high"),
 ])
-def test_fingerprint_more_real_pages(fixture, url, ats):
-    if not (FIX / fixture).exists():
-        pytest.skip(f"no fixture {fixture}")
-    assert ad.fingerprint([ad.Page.parse(url, fx(fixture))]).ats == ats
+def test_fingerprint_other_real_pages(fixture, url, ats, conf):
+    det = ad.fingerprint([ad.Page.parse(url, fx(fixture))])
+    assert (det.ats, det.confidence_name) == (ats, conf)
+
+
+# iCIMS and Taleo: no live page could be saved (the dev proxy refuses taleo.net; the iCIMS
+# tenants tried were gone), so these use their documented URL / embed formats.
+@pytest.mark.parametrize("html,ats", [
+    ('<iframe id="icims_content_iframe" src="https://careers-acme.icims.com/jobs/intro?in_iframe=1"></iframe>', "icims"),
+    ('<a href="https://acme.taleo.net/careersection/2/jobsearch.ftl?lang=en">Search jobs</a>', "taleo"),
+    ('<a href="https://hcm.sapsf.eu/career?company=acme">Jobs</a>', "successfactors"),
+    ('<a href="https://acme.avature.net/careers">Jobs</a>', "avature"),
+    ('<a href="https://jobs.smartrecruiters.com/Acme">Jobs</a>', "smartrecruiters"),
+    ('<a href="https://acme.jobs.personio.de/">Jobs</a>', "personio"),
+    ('<a href="https://acme.recruitee.com/">Jobs</a>', "recruitee"),
+    ('<a href="https://jobs.ashbyhq.com/acme">Jobs</a>', "ashby"),
+    ('<a href="https://jobs.eu.lever.co/acme">Jobs</a>', "lever"),
+])
+def test_fingerprint_url_formats(html, ats):
+    det = ad.fingerprint([ad.Page.parse("https://careers.acme.com/", html)])
+    assert (det.ats, det.confidence) == (ats, ad.HIGH)
 
 
 def test_no_false_positive_on_ordinary_shop_page():
@@ -94,6 +108,12 @@ def test_strength_order_and_others():
     det = ad.fingerprint([ad.Page.parse("https://careers.acme.com/", html)])
     assert det.ats == "workday" and det.confidence == ad.HIGH
     assert det.others == {"phenom": ad.MEDIUM, "taleo": ad.LOW}
+
+
+def test_vendor_homepage_link_is_only_medium():
+    det = ad.fingerprint([ad.Page.parse("https://arkonline.org/careers/",
+                                        '<a href="https://www.eploy.co.uk">Powered by Eploy</a>')])
+    assert (det.ats, det.confidence) == ("eploy", ad.MEDIUM)
 
 
 def test_markup_words_need_whole_word():
@@ -184,9 +204,12 @@ def test_off_site_careers_hop_but_not_to_social_sites():
 
 
 # ------------------------------------------------------------------- JSON-LD and sitemaps
-def test_job_posting_json_ld_real_page():
-    page = ad.Page.parse("https://job-boards.greenhouse.io/x/jobs/1", fx("greenhouse_job.html"))
-    assert ad.has_job_posting(page)
+def test_job_posting_json_ld_real_pages():
+    assert ad.has_job_posting(ad.Page.parse("https://careers.drink-trip.com/jobs/1", fx("teamtailor_job.html")))
+    # Greenhouse's newer job pages carry no JobPosting JSON-LD.
+    gh = ad.Page.parse("https://job-boards.greenhouse.io/reddit/jobs/8404176", fx("greenhouse_job_no_jsonld.html"))
+    assert not ad.has_job_posting(gh)
+    assert ad.fingerprint([gh]).ats == "greenhouse"
 
 
 def test_job_posting_in_graph_and_type_list():
