@@ -82,6 +82,12 @@ Friday 12:00 UK digest (★ first), each role sent once. Recipient
 - Where the unresolved brands are is noted at the top of `config/target_brands.yaml`.
   Jubel posts on Welcome to the Jungle / Escape the City. Escape the City is read (phase 6);
   Welcome to the Jungle blocks search in robots.txt and answers 403, so it is not.
+- `radar ats-detect` (src/radar/ats_detect.py) fingerprints the job system behind each brand
+  without a reader, from careers URLs in `config/careers_urls.yaml` (46 by hand, 45 via one
+  SerpApi search each with `--lookup N`, which respects the X-ray reserve). It checks robots.txt
+  for every host, follows redirects/iframes/"search jobs" links one level (homepages get one hop
+  to Careers first), and writes `out/ats-coverage-<date>.{csv,md,json}`. Read-only: it changes
+  no brand settings and spends no searches unless `--lookup` is given.
 - Escape the City pay is stored as `salary_text` only; phase 7 parses it into numbers.
 - Secrets: never put a key in a URL string. Pass it via `params=`/`auth=`: PoliteSession error
   messages drop the query string, because errors are saved to the committed runs table.

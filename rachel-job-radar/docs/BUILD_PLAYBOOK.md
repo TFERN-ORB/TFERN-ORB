@@ -156,6 +156,9 @@ Keep keys in `.env` locally and in GitHub Actions secrets later. Never commit th
    > the 5 best roles **judged on their responsibilities**, each linked to its own page.
    > All email stays --dry-run.
 
+   Then run `radar ats-detect` to see which job system each unconnected brand uses, and build
+   readers for the most common ones first (put careers URLs in `config/careers_urls.yaml`;
+   `--lookup N` finds missing ones with N SerpApi searches).
 4. Go through that shortlist with the person. Turn every 👍/👎 and the reason into a rule
    or a classifier example.
 5. Then build phases 7–12, in order.
