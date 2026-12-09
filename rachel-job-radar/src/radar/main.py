@@ -42,6 +42,8 @@ def _parser() -> argparse.ArgumentParser:
     d.add_argument("--all", action="store_true", help="include brands whose ATS is already known")
     d.add_argument("--brand", action="append", help="only this brand (repeatable)")
     d.add_argument("--json", type=Path, help="also write raw results here")
+    t = sub.add_parser("test-email", help="send a sample digest to ADMIN_EMAIL only (phase 10 check)")
+    t.add_argument("--dry-run", action="store_true", help="write it to out/ instead of sending")
     a = sub.add_parser("ats-detect", help="fingerprint the job system behind each unconnected brand's careers site")
     a.add_argument("--all", action="store_true", help="also check brands that already have a reader (accuracy check)")
     a.add_argument("--brand", action="append", help="only this brand (repeatable)")
@@ -87,6 +89,9 @@ def cli(argv: list[str] | None = None) -> int:
 
     if args.cmd == "ats-detect":
         return _ats_detect(args, cfg)
+
+    if args.cmd == "test-email":
+        return _test_email(args, cfg, dry_run)
 
     store = Store(args.db)
     try:
@@ -169,4 +174,24 @@ def _ats_detect(args: argparse.Namespace, cfg: Config) -> int:
     paths = ad.write_report(rows, args.out, clock.london_now().date())
     print(ad.format_summary(rows))
     print("\nReport: " + ", ".join(str(p) for p in paths.values()))
+    return 0
+
+
+def _test_email(args: argparse.Namespace, cfg: Config, dry_run: bool) -> int:
+    """Render a digest from sample jobs in a throwaway DB and send it to ADMIN_EMAIL only.
+    Needs mail credentials but not the go-live switch: Rachel never receives it."""
+    import tempfile
+
+    from radar.emailer import DryRunSender, live_sender, render_digest, test_email
+    from radar.pipeline import build_digest
+
+    with tempfile.TemporaryDirectory() as tmp:
+        store = Store(Path(tmp) / "sample.db")
+        for job in sample_jobs(clock.london_now().date()):
+            store.upsert_seen(job)
+        refresh_perfect_flags(store, cfg)
+        email = test_email(render_digest(build_digest(store, cfg)))
+        store.close()
+    sender = DryRunSender(args.out) if dry_run else live_sender()
+    print(f"Test email to {', '.join(email.to)}: {sender.send(email)}")
     return 0

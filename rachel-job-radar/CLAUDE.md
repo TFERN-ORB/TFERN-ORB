@@ -49,7 +49,9 @@ Friday 12:00 UK digest (★ first), each role sent once. Recipient
    exclusions, too-technical titles, PM qualifications) runs on every job in `collect`.
 8. LLM classifier (prompt, JSON validation, caching, golden set).
 9. Liveness checker.
-10. Emails via Gmail API or Resend (test to Tom first).
+10. ✅ Emails via Gmail API (refresh token, gmail.send) or Resend (`emailer.live_sender`).
+    `radar test-email` sends a sample digest to ADMIN_EMAIL only. Anything to Rachel also
+    needs RADAR_GO_LIVE=1, set only after Tom says "go live". An empty digest is never sent.
 11. GitHub Actions (daily + Friday, timezone guard, commit DB back).
 12. Monitoring: run reports, failure emails.
 13. Optional: Google Sheet mirror, feedback loop.

@@ -116,6 +116,11 @@ def send_digest(store: Store, cfg: Config, sender: Sender, dry_run: bool) -> dic
     # Phase 9: re-check liveness of every candidate here before building.
     refresh_perfect_flags(store, cfg)
     digest = build_digest(store, cfg)
+    if digest.shown == 0 and not dry_run:
+        # Never send Rachel an empty email.
+        summary = {"perfect": 0, "strong": 0, "output": "nothing to send"}
+        store.finish_run(run_id, ok=True, counts=summary, errors={})
+        return summary
     where = sender.send(render_digest(digest))
     if not dry_run:
         store.mark(digest.job_ids, "digest_sent_at")
