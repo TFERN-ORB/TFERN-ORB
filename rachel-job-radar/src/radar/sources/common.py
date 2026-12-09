@@ -22,7 +22,7 @@ def html_to_text(raw: str | None) -> str:
 
 # --- location -----------------------------------------------------------------
 _UK = re.compile(
-    r"\b(london|united kingdom|u\.k\.|uk|england|great britain|gb|britain|scotland|wales|"
+    r"\b(london|united kingdom|u\.k\.|uk|england|great britain|gb|britain|scotland|(?<!new south )wales|"
     r"manchester|edinburgh|bristol|leeds|birmingham|glasgow|brighton|cambridge|oxford)\b", re.I)
 _LONDON = re.compile(r"\b(london|greater london)\b", re.I)
 _REMOTE = re.compile(r"\b(remote|home[- ]based|work from home|anywhere)\b", re.I)

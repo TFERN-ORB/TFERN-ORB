@@ -188,3 +188,10 @@ def test_account_failure_falls_back_to_local_log(xcfg, store, monkeypatch):
     s = FakeSession({"error": "boom"}, load("serpapi_greenhouse.json"))
     jobs, ctx = run(xcfg, store, s, monkeypatch)
     assert "xray:account" in ctx.errors and len(jobs) == 7
+
+
+def test_new_south_wales_is_not_uk():
+    from radar.sources.common import is_relevant_location
+
+    assert not is_relevant_location("Sydney, New South Wales, Australia")
+    assert is_relevant_location("Cardiff, Wales")
