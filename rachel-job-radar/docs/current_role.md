@@ -16,6 +16,16 @@ Notes for the classifier (updated after Tom's review of the first shortlist, 202
   upsell or cross-sell targets, or any new-business share, counts as sales.
 - Too senior is out: City St George's "Head of Partnerships" was "a step too far". Avoid
   Head of / Director / VP roles unless the level clearly matches hers.
+- Subject matter matters (Tom, 2026-12-09): her current clients' work is annual reporting and
+  sustainability, and she finds those conversations boring. Favour consumer, lifestyle and
+  culture subjects (hospitality, food and drink, travel, entertainment, plus her sectors:
+  fashion, fitness/sport, education, women's health). Down-weight corporate reporting,
+  ESG/sustainability reporting and internal comms.
+- Where the commercial line sits: Screen Pilot Senior Account Manager (hospitality digital
+  agency, "uncover organic upsell opportunities", "own account health, profitability", no
+  revenue targets) interested Tom; Bright Network ("track record of hitting commercial
+  targets") did not. Organic growth as part of client care is fine; being measured on
+  commercial targets is not.
 - Liked: Reddit Agency Partner Manager (relationship management with the big ad agency groups);
   Fever Head of Client Services ("sounds good").
 - Her current employer is a communications agency. Agencies as employers stay excluded
