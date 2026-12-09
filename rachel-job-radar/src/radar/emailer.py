@@ -64,23 +64,29 @@ class Email:
     html: str
     to: list[str]
     bcc: list[str] = field(default_factory=list)
+    cc: list[str] = field(default_factory=list)
     slug: str = "email"
 
 
-def recipients() -> tuple[list[str], list[str]]:
+def _addresses(var: str) -> list[str]:
+    """Comma-separated addresses from an environment variable (kept out of the repo)."""
+    return [a.strip() for a in os.environ.get(var, "").split(",") if a.strip()]
+
+
+def recipients() -> tuple[list[str], list[str], list[str]]:
+    """(to, cc, bcc). CC_EMAIL / BCC_EMAIL live in .env or GitHub secrets, never in code."""
     to = os.environ.get("RECIPIENT_EMAIL", "rachelbostock19@gmail.com")
-    bcc = os.environ.get("BCC_EMAIL", "")
-    return [to], [b for b in [bcc] if b]
+    return [to], _addresses("CC_EMAIL"), _addresses("BCC_EMAIL")
 
 
 def render_alert(jobs: list[Job]) -> Email:
-    to, bcc = recipients()
+    to, cc, bcc = recipients()
     if len(jobs) == 1:
         subject = f"🔥 Perfect match: {jobs[0].title} at {jobs[0].employer}"
     else:
         subject = f"🔥 {len(jobs)} perfect matches: {jobs[0].title} at {jobs[0].employer} + more"
     html = _env.get_template("alert.html.j2").render(jobs=jobs)
-    return Email(subject=subject, html=html, to=to, bcc=bcc, slug=f"alert-{jobs[0].id}")
+    return Email(subject=subject, html=html, to=to, cc=cc, bcc=bcc, slug=f"alert-{jobs[0].id}")
 
 
 @dataclass
@@ -102,13 +108,13 @@ class Digest:
 
 
 def render_digest(d: Digest) -> Email:
-    to, bcc = recipients()
+    to, cc, bcc = recipients()
     subject = f"🔥 Hot to trot: your roles for Fri {d.today.day} {d.today:%b}"
     html = _env.get_template("digest.html.j2").render(
         today=d.today, perfect=d.perfect, strong=d.strong, closing=d.closing,
         quiet_brands=d.quiet_brands, total=d.total, shown=d.shown, more=d.total - d.shown,
     )
-    return Email(subject=subject, html=html, to=to, bcc=bcc, slug=f"digest-{d.today.isoformat()}")
+    return Email(subject=subject, html=html, to=to, cc=cc, bcc=bcc, slug=f"digest-{d.today.isoformat()}")
 
 
 class Sender(Protocol):
@@ -127,7 +133,7 @@ class DryRunSender:
         header = (
             f"<!-- DRY RUN {datetime.now():%Y-%m-%d %H:%M}\n"
             f"Subject: {email.subject}\nTo: {', '.join(email.to)}\n"
-            f"Bcc: {', '.join(email.bcc) or '-'}\n-->\n"
+            f"Cc: {', '.join(email.cc) or '-'}\nBcc: {', '.join(email.bcc) or '-'}\n-->\n"
         )
         path.write_text(header + email.html, encoding="utf-8")
         return str(path)
