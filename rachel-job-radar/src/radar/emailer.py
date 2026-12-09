@@ -39,6 +39,21 @@ def separate_apply(job: Job) -> bool:
     return bool(job.apply_url) and job.apply_url.rstrip("/") != (job.url or "").rstrip("/")
 
 
+# Sector -> (emoji tag, accent colour) for the job cards.
+_SECTORS = {
+    "fashion": ("👗 Fashion", "#c2185b"),
+    "fitness_sport": ("🏃 Fitness & sport", "#0a8f5a"),
+    "education": ("🎓 Education", "#2f5d8a"),
+    "womens_health": ("🌸 Women's health", "#b0417a"),
+    "media": ("📺 Media & entertainment", "#6a3df0"),
+    "retail": ("🛍️ Retail", "#d97706"),
+    "other": ("✨ Worth a look", "#ff5a36"),
+    "unknown": ("✨ Worth a look", "#ff5a36"),
+}
+_PATTERN_EMOJI = {"hybrid": "🏠🏢", "remote": "💻", "onsite": "🏢", "unknown": "❔"}
+_env.filters["sector_tag"] = lambda s: _SECTORS.get(s, _SECTORS["other"])[0]
+_env.filters["sector_colour"] = lambda s: _SECTORS.get(s, _SECTORS["other"])[1]
+_env.filters["pattern_emoji"] = lambda p: _PATTERN_EMOJI.get(p, "❔")
 _env.filters["site_name"] = site_name
 _env.tests["separate_apply"] = separate_apply
 
@@ -88,7 +103,7 @@ class Digest:
 
 def render_digest(d: Digest) -> Email:
     to, bcc = recipients()
-    subject = f"Weekly roles digest – {d.today.day} {d.today:%B %Y}"
+    subject = f"🔥 Hot to trot: your roles for Fri {d.today.day} {d.today:%b}"
     html = _env.get_template("digest.html.j2").render(
         today=d.today, perfect=d.perfect, strong=d.strong, closing=d.closing,
         quiet_brands=d.quiet_brands, total=d.total, shown=d.shown, more=d.total - d.shown,

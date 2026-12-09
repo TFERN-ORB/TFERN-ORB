@@ -1,27 +1,28 @@
 {#- One job card. Expects `job` and optional `star`, `alerted`. -#}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 14px;border:1px solid #e6e1da;border-radius:8px;background:#ffffff;">
-  <tr><td style="padding:14px 16px;">
-    <div style="font-size:16px;font-weight:600;color:#1f1d1a;line-height:1.3;">
-      {% if star %}<span style="color:#c27c0e;">★</span> {% endif %}<a href="{{ job.url }}" style="color:#1f1d1a;text-decoration:underline;text-decoration-color:#c9c2b8;">{{ job.title }}</a>
+{% set accent = job.sector|sector_colour %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0;border:2px solid {{ '#ffd1c2' if star else '#f3dccd' }};border-radius:14px;background:#ffffff;">
+  <tr><td style="padding:18px 18px 16px;">
+    <div style="font-size:13px;font-weight:700;color:{{ accent }};text-transform:uppercase;">{% if star %}🥇 Perfect match · {% endif %}{{ job.sector|sector_tag }}</div>
+    <div style="font-size:21px;font-weight:800;margin-top:4px;line-height:1.25;"><a href="{{ job.url }}" style="color:#2b2118;text-decoration:none;">{{ job.title }}</a></div>
+    <div style="font-size:16px;color:#6b5a4d;margin-top:2px;">{{ job.employer }}{% if job.location_raw %} · 📍 {{ job.location_raw }}{% endif %} · {{ job.work_pattern|pattern_emoji }} {{ job.work_pattern|pattern_label }}</div>
+    <div style="font-size:14px;color:#6b5a4d;margin-top:6px;">
+      💷 {{ job.salary_display }}
+      {% if job.closing_date %}&nbsp;·&nbsp; ⏰ closes {{ job.closing_date|nice_date }}{% endif %}
+      {% if job.contract_type %}&nbsp;·&nbsp; 📝 {{ job.contract_type }}{% endif %}
     </div>
-    <div style="font-size:14px;color:#57534e;margin-top:2px;">{{ job.employer }}</div>
-    <div style="font-size:13px;color:#57534e;margin-top:8px;">
-      {{ job.salary_display }}
-      &nbsp;·&nbsp; {{ job.work_pattern|pattern_label }}{% if job.location_raw %} – {{ job.location_raw }}{% endif %}
-      {% if job.closing_date %}&nbsp;·&nbsp; closes {{ job.closing_date|nice_date }}{% endif %}
-      {% if job.contract_type %}&nbsp;·&nbsp; {{ job.contract_type }}{% endif %}
+    {% if job.fit_reason %}<div style="font-size:15px;line-height:1.5;margin-top:10px;color:#2b2118;">🤝 {{ job.fit_reason }}</div>{% endif %}
+    {% if job.watch_outs %}<div style="font-size:14px;line-height:1.5;margin-top:8px;color:#8a5a00;background:#fff7e0;border-radius:8px;padding:8px 10px;">👀 Heads up: {{ job.watch_outs }}</div>{% endif %}
+    {% if job.fit_score is not none or job.salary_unknown or alerted %}
+    <div style="font-size:12px;color:#9a8a7d;margin-top:8px;">
+      {% if job.fit_score is not none %}🎯 Fit {{ job.fit_score }}/100{% endif %}
+      {% if job.salary_unknown %} · 💷 pay not stated, ask early{% endif %}
+      {% if alerted %} · 📣 already sent as an alert{% endif %}
     </div>
-    {% if job.fit_reason %}<div style="font-size:14px;color:#1f1d1a;margin-top:8px;"><b>Why:</b> {{ job.fit_reason }}</div>{% endif %}
-    {% if job.watch_outs %}<div style="font-size:14px;color:#7a5c1a;margin-top:4px;"><b>Watch out:</b> {{ job.watch_outs }}</div>{% endif %}
-    <div style="font-size:12px;color:#8a847c;margin-top:8px;">
-      {% if job.fit_score is not none %}Fit {{ job.fit_score }}/100{% endif %}
-      {% if job.salary_unknown %} · salary_unknown{% endif %}
-      {% if alerted %} · already alerted{% endif %}
-    </div>
-    <div style="font-size:14px;margin-top:10px;">
-      <a href="{{ job.url }}" style="color:#2f5d8a;font-weight:600;">View the role ›</a>
-      <span style="font-size:12px;color:#8a847c;">{{ job.url|site_name }}</span>
-      {% if job is separate_apply %}&nbsp;·&nbsp; <a href="{{ job.apply_url }}" style="color:#2f5d8a;">Apply</a>{% endif %}
+    {% endif %}
+    <div style="margin-top:12px;">
+      <a href="{{ job.url }}" style="display:inline-block;background:{{ accent }};color:#ffffff;font-weight:700;font-size:15px;text-decoration:none;padding:10px 16px;border-radius:999px;">👉 View the role</a>
+      <span style="font-size:12px;color:#9a8a7d;">&nbsp;{{ job.url|site_name }}</span>
+      {% if job is separate_apply %}&nbsp;·&nbsp; <a href="{{ job.apply_url }}" style="color:{{ accent }};font-weight:700;">Apply</a>{% endif %}
     </div>
   </td></tr>
 </table>
