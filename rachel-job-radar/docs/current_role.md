@@ -16,6 +16,7 @@ Notes for the classifier (updated after Tom's review of the first shortlist, 202
   upsell or cross-sell targets, or any new-business share, counts as sales.
 - Too senior is out: City St George's "Head of Partnerships" was "a step too far". Avoid
   Head of / Director / VP roles unless the level clearly matches hers.
+- Senior Account Manager is fine (Tom, 2026-12-09): don't mark SAM titles down as too junior.
 - Subject matter matters (Tom, 2026-12-09): her current clients' work is annual reporting and
   sustainability, and she finds those conversations boring. Favour consumer, lifestyle and
   culture subjects (hospitality, food and drink, travel, entertainment, plus her sectors:
