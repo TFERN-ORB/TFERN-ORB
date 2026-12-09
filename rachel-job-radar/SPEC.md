@@ -16,7 +16,7 @@ A background job-hunting service that runs every day at 18:00 UK time. It finds 
 ### Hard exclusions
 - **Sales jobs:** quota-carrying, new business, "business development", "hunter", commission-led or OTE-led roles, SDR/BDR, Account Executive (where it means sales), and anything where the main KPI is new revenue.
 - **Recruitment agency postings:** Hays, Michael Page, Robert Walters, Reed agency ads, Prospectus, Harris Hill, Sphere, Peas, etc. Keep a blocklist and also detect phrases like "on behalf of our client" or "my client".
-- **Agencies as employers:** design, creative, PR, media, marketing and experiential agencies are out, **unless** the agency is sports- or fashion-focused.
+- **Agencies as employers:** design, creative, PR, media, marketing and experiential agencies are out, **unless** the agency is sports- or fashion-focused, or (added 2026-12-09) consumer/lifestyle-focused: hospitality, food and drink, travel, entertainment.
 - **Traditional corporate finance:** banks, law firms, insurance.
 
 ### Perfect match (triggers an instant alert)

@@ -67,7 +67,11 @@ creative_agency_markers:
   - comms agency
   - communications agency
 
-# Agencies stay IN if they are sports- or fashion-focused.
+# Agencies stay IN if they are sports-, fashion- or consumer/lifestyle-focused
+# (Tom, 2026-12-09: hospitality, food and drink, travel, entertainment allowed too).
+# Matched as whole words in the employer name + first 600 characters of the description.
+# Use specific phrases: bare "travel" or "culture" would match "travel to clients",
+# "company culture".
 agency_exception_markers:
   - sport
   - sports
@@ -75,6 +79,23 @@ agency_exception_markers:
   - athlete
   - football
   - fitness
+  - hospitality
+  - food and drink
+  - food & drink
+  - restaurant
+  - restaurants
+  - hotel
+  - hotels
+  - travel brands
+  - travel and lifestyle
+  - travel & lifestyle
+  - lifestyle brands
+  - consumer brands
+  - entertainment
+  - music
+  - gaming
+  - film and tv
+  - film & tv
 
 # Traditional corporate finance — out.
 excluded_employers:

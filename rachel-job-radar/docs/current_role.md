@@ -29,8 +29,8 @@ Notes for the classifier (updated after Tom's review of the first shortlist, 202
 - Liked: Reddit Agency Partner Manager (relationship management with the big ad agency groups);
   Fever Head of Client Services ("sounds good").
 - Her current employer is a communications agency. Agencies as employers stay excluded
-  unless sports- or fashion-focused (spec §1). Tom confirmed this on 2026-12-09 ("stay
-  excluded for now"), so it may be revisited.
+  unless sports-, fashion- or (since 2026-12-09, Tom: "Yes, allowed") consumer/lifestyle-
+  focused: hospitality, food and drink, travel, entertainment. Corporate/B2B agencies stay out.
 
 ---
 

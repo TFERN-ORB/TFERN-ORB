@@ -30,3 +30,17 @@ def test_creative_agency_unless_sport_or_fashion(cfg):
 def test_apply_sets_rejection(cfg):
     j = apply_agency_filter(job("Michael Page"), cfg.blocklist)
     assert j.employer_type == "recruitment_agency" and "Michael Page" in j.rejected_reason
+
+
+def test_consumer_lifestyle_agencies_allowed(cfg):
+    """Tom, 2026-12-09: hospitality / food and drink / travel / entertainment agencies are allowed."""
+    from radar.filters import agency_reason
+
+    ok = job("Screen Pilot", "We're an award-winning digital marketing agency. We live and breathe "
+                             "hospitality! Campaigns for hotel heavyweights and restaurant brands.")
+    assert agency_reason(ok, cfg.blocklist)[0] is None
+    assert agency_reason(job("Playtime", "An entertainment marketing agency for film and TV."), cfg.blocklist)[0] is None
+    # corporate/B2B agencies stay out, even if staff travel to clients
+    corp = job("Report Co", "A communications agency specialising in annual reports and sustainability "
+                            "reporting. Occasional travel to client offices.")
+    assert agency_reason(corp, cfg.blocklist)[0] == "creative_agency"

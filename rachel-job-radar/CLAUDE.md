@@ -16,7 +16,8 @@ likely, and flag `salary_unknown`.
   Account Executive (sales sense), main KPI = new revenue.
 - Recruitment-agency postings (blocklist + phrases like "on behalf of our client", "my client").
 - Agencies as employers (design, creative, PR, media, marketing, experiential) — unless
-  sports- or fashion-focused.
+  sports-, fashion- or consumer/lifestyle-focused (hospitality, food and drink, travel,
+  entertainment; Tom, 2026-12-09). Corporate/B2B agencies stay out.
 - Banks, law firms, insurers.
 
 **Perfect match** (instant alert) — all of:
