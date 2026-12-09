@@ -12,7 +12,8 @@ Notes for the classifier:
   development plan", "progress against targets") is client-services work, not sales.
   Sales means quota-carrying new business / hunting (spec §1).
 - Her current employer is a communications agency. Agencies as employers stay excluded
-  unless sports- or fashion-focused (spec §1), unless Tom says otherwise.
+  unless sports- or fashion-focused (spec §1). Tom confirmed this on 2026-12-09 ("stay
+  excluded for now"), so it may be revisited.
 
 ---
 
