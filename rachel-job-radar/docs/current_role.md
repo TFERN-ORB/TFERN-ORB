@@ -7,10 +7,17 @@ Search scope this implies: client services and partnerships roles as much as acc
 management (Client Manager, Client Lead, Client Director, Client Services Manager,
 Partnerships Manager / Lead, Head of Partnerships), not only "Account Manager".
 
-Notes for the classifier:
-- Growing existing clients ("identify opportunities to extend our relationship", "client
-  development plan", "progress against targets") is client-services work, not sales.
-  Sales means quota-carrying new business / hunting (spec §1).
+Notes for the classifier (updated after Tom's review of the first shortlist, 2026-12-09):
+- Judge on responsibilities and requirements, not the title.
+- Commercial targets are out, even on existing accounts. Tom rejected Bright Network Account
+  Director for "a strong track record of multiple years' hitting commercial targets & growing
+  client accounts" ("exactly what we want to avoid"), and Social Value Portal Strategic
+  Account Manager (renewals/upsell targets) as "too salesy". So owning revenue, renewal,
+  upsell or cross-sell targets, or any new-business share, counts as sales.
+- Too senior is out: City St George's "Head of Partnerships" was "a step too far". Avoid
+  Head of / Director / VP roles unless the level clearly matches hers.
+- Liked: Reddit Agency Partner Manager (relationship management with the big ad agency groups);
+  Fever Head of Client Services ("sounds good").
 - Her current employer is a communications agency. Agencies as employers stay excluded
   unless sports- or fashion-focused (spec §1). Tom confirmed this on 2026-12-09 ("stay
   excluded for now"), so it may be revisited.
