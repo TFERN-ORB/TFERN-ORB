@@ -42,6 +42,12 @@ def _parser() -> argparse.ArgumentParser:
     d.add_argument("--all", action="store_true", help="include brands whose ATS is already known")
     d.add_argument("--brand", action="append", help="only this brand (repeatable)")
     d.add_argument("--json", type=Path, help="also write raw results here")
+    a = sub.add_parser("ats-detect", help="fingerprint the job system behind each unconnected brand's careers site")
+    a.add_argument("--all", action="store_true", help="also check brands that already have a reader (accuracy check)")
+    a.add_argument("--brand", action="append", help="only this brand (repeatable)")
+    a.add_argument("--lookup", type=int, default=0, metavar="N",
+                   help="first spend up to N SerpApi searches finding careers URLs for brands without one")
+    a.add_argument("--workers", type=int, default=8)
     return p
 
 
@@ -78,6 +84,9 @@ def cli(argv: list[str] | None = None) -> int:
         if args.json:
             args.json.write_text(json.dumps(results, indent=1))
         return 0
+
+    if args.cmd == "ats-detect":
+        return _ats_detect(args, cfg)
 
     store = Store(args.db)
     try:
@@ -126,3 +135,38 @@ def cli(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(cli())
+
+
+def _ats_detect(args: argparse.Namespace, cfg: Config) -> int:
+    from radar import ats_detect as ad
+    from radar.sources.http import DEFAULT_UA, PoliteSession
+
+    path = cfg.config_dir / "careers_urls.yaml"
+    table = ad.load_careers_table(path)
+    brands = [b for b in cfg.brands
+              if (args.all or b.get("ats", "unknown") in ("unknown", "custom"))
+              and (not args.brand or b["name"] in args.brand)]
+    http = cfg.sources.get("http") or {}
+    session = PoliteSession(http.get("user_agent", DEFAULT_UA), max(1.0, http.get("per_domain_delay_seconds", 1.0)),
+                            http.get("timeout_seconds", 20), retries=1)
+
+    if args.lookup:
+        need = [b for b in brands if ad.careers_url_for(b, table)[1] == "none"
+                and not (table.get(b["name"]) or {}).get("source") == "search"]
+        reserve = int((cfg.sources.get("search_xray") or {}).get("reserve", 15))
+        can, acct = ad.spendable_searches(session, reserve)
+        n = min(args.lookup, can, len(need))
+        print(f"Careers URL lookup: {len(need)} brands need one; spending {n} searches "
+              f"({acct.get('total_searches_left')} left, {reserve} kept in reserve).", file=sys.stderr)
+        found = ad.lookup_careers_urls(session, need, {k: (v or {}).get("hint", "") for k, v in table.items()}, n)
+        for name, entry in found.items():
+            table[name] = {**(table.get(name) or {}), **entry}
+        ad.save_careers_table(path, table)
+        print(f"Saved {sum(1 for e in found.values() if e.get('url'))}/{len(found)} URLs to {path}", file=sys.stderr)
+
+    print(f"Detecting the job system for {len(brands)} brands…", file=sys.stderr)
+    rows = ad.run_detection(brands, table, session, workers=args.workers)
+    paths = ad.write_report(rows, args.out, clock.london_now().date())
+    print(ad.format_summary(rows))
+    print("\nReport: " + ", ".join(str(p) for p in paths.values()))
+    return 0
