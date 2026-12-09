@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass, field
-from typing import Callable, Iterable
+from typing import Any, Callable, Iterable
 
 from radar.config import Config
 from radar.models import Job
@@ -25,6 +25,8 @@ class SourceContext:
     stats: dict[str, int] = field(default_factory=dict)
     # Set by the pipeline to Store.url_seen, so feeds skip pages already in the DB.
     known_url: Callable[[str], bool] = lambda url: False
+    # Set by the pipeline to the Store, for sources that keep their own state (X-ray search).
+    store: Any = None
 
 
 SourceFn = Callable[[Config, SourceContext], Iterable[Job]]
@@ -56,4 +58,4 @@ def enabled_sources(cfg: Config) -> dict[str, SourceFn]:
 
 def load_all() -> None:
     """Import every source module so its @register runs."""
-    from radar.sources import brands, jobboards, sector_feeds  # noqa: F401
+    from radar.sources import brands, jobboards, search_xray, sector_feeds  # noqa: F401

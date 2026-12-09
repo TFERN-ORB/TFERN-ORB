@@ -98,6 +98,30 @@ MIGRATIONS: list[str] = [
         last_seen_at TEXT NOT NULL
     );
     """,
+    # 2: X-ray search (phase 5): every paid search, and the job boards it found
+    """
+    CREATE TABLE xray_searches (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        query TEXT NOT NULL,
+        ran_at TEXT NOT NULL,
+        deep INTEGER NOT NULL DEFAULT 0,
+        results INTEGER NOT NULL DEFAULT 0,
+        ats_hits INTEGER NOT NULL DEFAULT 0
+    );
+    CREATE INDEX idx_xray_searches_ran ON xray_searches(ran_at);
+
+    CREATE TABLE xray_boards (
+        ats TEXT NOT NULL,
+        board TEXT NOT NULL,
+        employer TEXT NOT NULL,
+        first_hit_at TEXT NOT NULL,
+        last_hit_at TEXT NOT NULL,
+        last_read_at TEXT,
+        last_jobs INTEGER,
+        last_error TEXT,
+        PRIMARY KEY (ats, board)
+    );
+    """,
 ]
 
 _BOOL_COLS = {
@@ -305,3 +329,46 @@ class Store:
             d["errors"] = json.loads(d.pop("errors_json") or "{}")
             out.append(d)
         return out
+
+    # ---- X-ray search (phase 5) -------------------------------------------------
+    def xray_record_search(self, query: str, deep: bool, results: int, ats_hits: int,
+                           now: Optional[datetime] = None) -> None:
+        with self.tx() as c:
+            c.execute("INSERT INTO xray_searches (query, ran_at, deep, results, ats_hits) "
+                      "VALUES (?, ?, ?, ?, ?)",
+                      (query, (now or utcnow()).isoformat(), int(deep), results, ats_hits))
+
+    def xray_searches_since(self, since: datetime) -> int:
+        return self.conn.execute("SELECT COUNT(*) FROM xray_searches WHERE ran_at >= ?",
+                                 (since.isoformat(),)).fetchone()[0]
+
+    def xray_last_ran(self) -> dict[str, str]:
+        """query -> when it last ran (ISO text, sorts correctly)."""
+        rows = self.conn.execute("SELECT query, MAX(ran_at) FROM xray_searches GROUP BY query")
+        return {r[0]: r[1] for r in rows}
+
+    def xray_board(self, ats: str, board: str) -> Optional[dict]:
+        row = self.conn.execute("SELECT * FROM xray_boards WHERE ats = ? AND board = ?",
+                                (ats, board)).fetchone()
+        return dict(row) if row else None
+
+    def xray_hit_board(self, ats: str, board: str, employer: str,
+                       now: Optional[datetime] = None) -> None:
+        t = (now or utcnow()).isoformat()
+        with self.tx() as c:
+            c.execute("""INSERT INTO xray_boards (ats, board, employer, first_hit_at, last_hit_at)
+                         VALUES (?, ?, ?, ?, ?)
+                         ON CONFLICT(ats, board) DO UPDATE SET last_hit_at = excluded.last_hit_at""",
+                      (ats, board, employer, t, t))
+
+    def xray_boards_hit_since(self, since: datetime) -> list[dict]:
+        rows = self.conn.execute("SELECT * FROM xray_boards WHERE last_hit_at >= ? "
+                                 "ORDER BY last_hit_at DESC", (since.isoformat(),))
+        return [dict(r) for r in rows]
+
+    def xray_read_board(self, ats: str, board: str, jobs: Optional[int], error: Optional[str],
+                        now: Optional[datetime] = None) -> None:
+        with self.tx() as c:
+            c.execute("UPDATE xray_boards SET last_read_at = ?, last_jobs = ?, last_error = ? "
+                      "WHERE ats = ? AND board = ?",
+                      ((now or utcnow()).isoformat(), jobs, error, ats, board))

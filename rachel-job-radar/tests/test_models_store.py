@@ -48,8 +48,8 @@ def test_ats_record_beats_job_board(store):
 
 
 def test_migrations_idempotent(tmp_path):
-    from radar.store import Store
+    from radar.store import MIGRATIONS, Store
 
     Store(tmp_path / "a.db").close()
     s = Store(tmp_path / "a.db")
-    assert s.conn.execute("PRAGMA user_version").fetchone()[0] == 1
+    assert s.conn.execute("PRAGMA user_version").fetchone()[0] == len(MIGRATIONS)

@@ -28,11 +28,25 @@ reed:                                   # phase 4 (basic auth: key as username)
   minimum_salary: 52000
   pages: 1                              # 100 results a page
   deep_pages: 3
-search_xray:                            # phase 5
-  enabled: false
+search_xray:                            # phase 5 (SerpApi Google search; see sources/search_xray.py)
+  enabled: true
   needs: [SERPAPI_KEY]
-  domains: [boards.greenhouse.io, job-boards.greenhouse.io, jobs.lever.co, jobs.eu.lever.co,
-            jobs.ashbyhq.com, apply.workable.com, teamtailor.com, myworkdayjobs.com]
+  monthly_budget: 250                   # free plan; also caps the local 30-day log
+  reserve: 15                           # never spent by runs (manual checks, retries)
+  max_searches_per_run: 8               # daily share is (left - reserve) / days to renewal
+  deep_max_searches: 24                 # backfill: one full rotation
+  time_filter: qdr:m                    # past month; past week drops the site: filter
+  deep_time_filter: null                # backfill: any date
+  reread_board_days: 45                 # boards found are re-read free for this long
+  max_boards_per_run: 80
+  places: [London]
+  # One query per site x term group x place (8 x 3 x 1 = 24), rotated oldest-first.
+  sites: [job-boards.greenhouse.io, boards.greenhouse.io, jobs.lever.co, jobs.eu.lever.co,
+          jobs.ashbyhq.com, apply.workable.com, teamtailor.com, myworkdayjobs.com]
+  term_groups:
+    - [account manager, account director, key account manager]
+    - [client services, client success, customer success, client partner]
+    - [partnerships manager, partner manager, relationship manager, member relations]
 sector_feeds:                           # phase 6 (see sources/sector_feeds.py for boards left out)
   enabled: true
   feeds: [escape_the_city, jobs_ac_uk, global_sports_jobs]
