@@ -9,144 +9,149 @@
 #             workday | teamtailor | personio | recruitee | successfactors | oracle | custom | unknown
 # sector: payments | fintech | financial_services | microsoft_partner | consultancy |
 #         public_sector | energy | health | other
+# Slug guesses that hit a DIFFERENT company (2026-12-11, don't reuse): Clear Junction->greenhouse/clear,
+# Smart Pension->smartrecruiters/smart, Baton Systems->greenhouse/baton + ashby/baton,
+# Nucleus Financial->greenhouse/nucleus + ashby/nucleus, ANS->lever/ans, Quorum Cyber->ashby/quorum,
+# Mesh-AI->greenhouse/mesh + ashby/mesh, The Access Group->ashby/access, Coeo->greenhouse/coeo (Hyderabad
+# roles; unconfirmed). Empty Workable boards not trusted: modulr, paysend, volt, atom, curve, iwoca.
 # 2026-12-11 ats-detect found systems we have no reader for: Kainos (phenom), Nasstar (pinpoint), Hippo Digital (eploy), Bytes (dayforce), Paysafe (hibob), Advanced (icims).
 
 # Payments (priority sector)
-- {name: "ClearBank", ats: "unknown", sector: "payments", employees: 500}
-- {name: "Modulr", ats: "unknown", sector: "payments", employees: 400}
-- {name: "Banking Circle", ats: "unknown", sector: "payments", employees: 700}
-- {name: "Paysend", ats: "unknown", sector: "payments", employees: 600}
-- {name: "Volt", ats: "unknown", sector: "payments", employees: 200}
-- {name: "Yapily", ats: "unknown", sector: "payments", employees: 200}
-- {name: "TrueLayer", ats: "unknown", sector: "payments", employees: 400}
-- {name: "Token.io", ats: "unknown", sector: "payments", employees: 150}
-- {name: "Ecommpay", ats: "unknown", sector: "payments", employees: 500}
-- {name: "PPRO", ats: "unknown", sector: "payments", employees: 500}
-- {name: "Dojo", ats: "unknown", sector: "payments", employees: 1000}
-- {name: "Railsr", ats: "unknown", sector: "payments", employees: 200}
-- {name: "Thredd", ats: "unknown", sector: "payments", employees: 450}
-- {name: "Vitesse", ats: "unknown", sector: "payments", employees: 200}
-- {name: "CAB Payments", ats: "unknown", sector: "payments", employees: 450}
-- {name: "Equals", ats: "unknown", sector: "payments", employees: 400}
-- {name: "Cashflows", ats: "unknown", sector: "payments", employees: 200}
-- {name: "Paymentology", ats: "unknown", sector: "payments", employees: 300}
-- {name: "Ryft", ats: "unknown", sector: "payments", employees: 50}
-- {name: "Banked", ats: "unknown", sector: "payments", employees: 100}
-- {name: "GoCardless", ats: "unknown", sector: "payments", employees: 800}
-- {name: "Clear Junction", ats: "unknown", sector: "payments", employees: 350}
-- {name: "Ebury", ats: "unknown", sector: "payments", employees: 1600}
+- {name: "ClearBank", ats: ashby, slug: "clearbank", sector: "payments", employees: 500, found_by: "discover 2026-12-11"}
+- {name: "Modulr", ats: unknown, sector: "payments", employees: 400}
+- {name: "Banking Circle", ats: unknown, sector: "payments", employees: 700}
+- {name: "Paysend", ats: unknown, sector: "payments", employees: 600}
+- {name: "Volt", ats: unknown, sector: "payments", employees: 200}
+- {name: "Yapily", ats: workable, slug: "yapily", sector: "payments", employees: 200, found_by: "discover 2026-12-11"}
+- {name: "TrueLayer", ats: ashby, slug: "truelayer", sector: "payments", employees: 400, found_by: "discover 2026-12-11"}
+- {name: "Token.io", ats: custom, sector: "payments", employees: 150, note: "bamboohr, no reader"}
+- {name: "Ecommpay", ats: unknown, sector: "payments", employees: 500}
+- {name: "PPRO", ats: ashby, slug: "ppro", sector: "payments", employees: 500, found_by: "discover 2026-12-11"}
+- {name: "Dojo", ats: greenhouse, slug: "dojo", sector: "payments", employees: 1000, found_by: "discover 2026-12-11"}
+- {name: "Railsr", ats: custom, sector: "payments", employees: 200, note: "bamboohr, no reader"}
+- {name: "Thredd", ats: unknown, sector: "payments", employees: 450}
+- {name: "Vitesse", ats: ashby, slug: "vitesse", sector: "payments", employees: 200, found_by: "discover 2026-12-11"}
+- {name: "CAB Payments", ats: unknown, sector: "payments", employees: 450}
+- {name: "Equals", ats: unknown, sector: "payments", employees: 400}
+- {name: "Cashflows", ats: unknown, sector: "payments", employees: 200}
+- {name: "Paymentology", ats: ashby, slug: "paymentology", sector: "payments", employees: 300, found_by: "discover 2026-12-11"}
+- {name: "Ryft", ats: unknown, sector: "payments", employees: 50}
+- {name: "Banked", ats: unknown, sector: "payments", employees: 100}
+- {name: "GoCardless", ats: greenhouse, slug: "gocardless", sector: "payments", employees: 800, found_by: "discover 2026-12-11"}
+- {name: "Clear Junction", ats: unknown, sector: "payments", employees: 350}
+- {name: "Ebury", ats: greenhouse, slug: "ebury", sector: "payments", employees: 1600, found_by: "discover 2026-12-11"}
 - {name: "Paysafe", ats: "custom", sector: "payments", employees: 3000, note: "hibob, no reader"}
-- {name: "Checkout.com", ats: "unknown", sector: "payments", employees: 2000}
-- {name: "Teya", ats: "unknown", sector: "payments", employees: 1500}
+- {name: "Checkout.com", ats: ashby, slug: "checkout.com", sector: "payments", employees: 2000, found_by: "ats-detect 2026-12-11"}
+- {name: "Teya", ats: ashby, slug: "teya", sector: "payments", employees: 1500, found_by: "discover 2026-12-11"}
 
 # Fintech (priority sector)
-- {name: "Allica Bank", ats: "unknown", sector: "fintech", employees: 600}
-- {name: "Atom bank", ats: "unknown", sector: "fintech", employees: 500}
+- {name: "Allica Bank", ats: ashby, slug: "allica-bank", sector: "fintech", employees: 600, found_by: "discover 2026-12-11"}
+- {name: "Atom bank", ats: unknown, sector: "fintech", employees: 500}
 - {name: "Kroo", ats: "workable", sector: "fintech", employees: 250, slug: "kroo", found_by: "ats-detect 2026-12-11"}
-- {name: "Moneybox", ats: "unknown", sector: "fintech", employees: 400}
-- {name: "Chip", ats: "unknown", sector: "fintech", employees: 150}
-- {name: "Zilch", ats: "unknown", sector: "fintech", employees: 500}
+- {name: "Moneybox", ats: ashby, slug: "moneybox", sector: "fintech", employees: 400, found_by: "discover 2026-12-11"}
+- {name: "Chip", ats: unknown, sector: "fintech", employees: 150}
+- {name: "Zilch", ats: ashby, slug: "zilch", sector: "fintech", employees: 500, found_by: "discover 2026-12-11"}
 - {name: "Flagstone", ats: "ashby", sector: "fintech", employees: 300, slug: "flagstone", found_by: "ats-detect 2026-12-11"}
-- {name: "Smart Pension", ats: "unknown", sector: "fintech", employees: 600}
+- {name: "Smart Pension", ats: unknown, sector: "fintech", employees: 600}
 - {name: "PensionBee", ats: "teamtailor", sector: "fintech", employees: 200, url: "https://pensionbeelimited-1750950714.teamtailor.com", found_by: "ats-detect 2026-12-11"}
-- {name: "Lendable", ats: "unknown", sector: "fintech", employees: 500}
-- {name: "Curve", ats: "unknown", sector: "fintech", employees: 200}
-- {name: "iwoca", ats: "unknown", sector: "fintech", employees: 600}
-- {name: "Funding Circle", ats: "unknown", sector: "fintech", employees: 700}
-- {name: "Zopa", ats: "unknown", sector: "fintech", employees: 900}
-- {name: "OakNorth", ats: "unknown", sector: "fintech", employees: 1000}
-- {name: "Monument", ats: "unknown", sector: "fintech", employees: 200}
-- {name: "The Bank of London", ats: "unknown", sector: "fintech", employees: 200}
-- {name: "10x Banking", ats: "unknown", sector: "fintech", employees: 700}
-- {name: "Thought Machine", ats: "unknown", sector: "fintech", employees: 600}
-- {name: "Griffin", ats: "unknown", sector: "fintech", employees: 100}
-- {name: "Bud Financial", ats: "unknown", sector: "fintech", employees: 100}
-- {name: "Codat", ats: "unknown", sector: "fintech", employees: 300}
-- {name: "Calastone", ats: "unknown", sector: "fintech", employees: 400}
-- {name: "Duco", ats: "unknown", sector: "fintech", employees: 300}
-- {name: "FINBOURNE", ats: "unknown", sector: "fintech", employees: 300}
-- {name: "LMAX Group", ats: "unknown", sector: "fintech", employees: 600}
-- {name: "Baton Systems", ats: "unknown", sector: "fintech", employees: 150}
-- {name: "Kaizen Reporting", ats: "unknown", sector: "fintech", employees: 250}
-- {name: "Seccl", ats: "unknown", sector: "fintech", employees: 200}
-- {name: "WealthKernel", ats: "unknown", sector: "fintech", employees: 80}
-- {name: "Nucleus Financial", ats: "unknown", sector: "fintech", employees: 500}
-- {name: "Wealthify", ats: "unknown", sector: "fintech", employees: 150}
-- {name: "Moneyfarm", ats: "unknown", sector: "fintech", employees: 300}
-- {name: "Freetrade", ats: "unknown", sector: "fintech", employees: 250}
-- {name: "Trading 212", ats: "unknown", sector: "fintech", employees: 600}
-- {name: "Capital.com", ats: "unknown", sector: "fintech", employees: 1000}
-- {name: "Marshmallow", ats: "unknown", sector: "fintech", employees: 500}
-- {name: "Zego", ats: "unknown", sector: "fintech", employees: 300}
-- {name: "Cytora", ats: "unknown", sector: "fintech", employees: 150}
-- {name: "Superscript", ats: "unknown", sector: "fintech", employees: 100}
-- {name: "ManyPets", ats: "unknown", sector: "fintech", employees: 400}
-- {name: "Tide", ats: "unknown", sector: "fintech", employees: 2000}
-- {name: "Starling Bank", ats: "unknown", sector: "fintech", employees: 3000}
-- {name: "CMC Markets", ats: "unknown", sector: "fintech", employees: 1100}
-- {name: "IG Group", ats: "unknown", sector: "fintech", employees: 2800}
+- {name: "Lendable", ats: unknown, sector: "fintech", employees: 500}
+- {name: "Curve", ats: unknown, sector: "fintech", employees: 200}
+- {name: "iwoca", ats: ashby, slug: "iwoca.co.uk", sector: "fintech", employees: 600, found_by: "ats-detect 2026-12-11"}
+- {name: "Funding Circle", ats: ashby, slug: "fundingcircle", sector: "fintech", employees: 700, found_by: "discover 2026-12-11"}
+- {name: "Zopa", ats: lever, slug: "zopa", sector: "fintech", employees: 900, found_by: "discover 2026-12-11"}
+- {name: "OakNorth", ats: ashby, slug: "oaknorth", sector: "fintech", employees: 1000, found_by: "discover 2026-12-11"}
+- {name: "Monument", ats: custom, sector: "fintech", employees: 200, note: "hibob, no reader"}
+- {name: "The Bank of London", ats: unknown, sector: "fintech", employees: 200}
+- {name: "10x Banking", ats: workable, slug: "10xbanking", sector: "fintech", employees: 700, found_by: "ats-detect 2026-12-11"}
+- {name: "Thought Machine", ats: ashby, slug: "thought-machine", sector: "fintech", employees: 600, found_by: "discover 2026-12-11"}
+- {name: "Griffin", ats: ashby, slug: "griffin", sector: "fintech", employees: 100, found_by: "discover 2026-12-11"}
+- {name: "Bud Financial", ats: workable, slug: "thisisbud1", sector: "fintech", employees: 100, found_by: "ats-detect 2026-12-11"}
+- {name: "Codat", ats: ashby, slug: "codat", sector: "fintech", employees: 300, found_by: "discover 2026-12-11"}
+- {name: "Calastone", ats: unknown, sector: "fintech", employees: 400}
+- {name: "Duco", ats: greenhouse, slug: "duco", sector: "fintech", employees: 300, found_by: "discover 2026-12-11"}
+- {name: "FINBOURNE", ats: unknown, sector: "fintech", employees: 300}
+- {name: "LMAX Group", ats: unknown, sector: "fintech", employees: 600}
+- {name: "Baton Systems", ats: unknown, sector: "fintech", employees: 150}
+- {name: "Kaizen Reporting", ats: unknown, sector: "fintech", employees: 250}
+- {name: "Seccl", ats: ashby, slug: "seccl", sector: "fintech", employees: 200, found_by: "discover 2026-12-11"}
+- {name: "WealthKernel", ats: unknown, sector: "fintech", employees: 80}
+- {name: "Nucleus Financial", ats: unknown, sector: "fintech", employees: 500}
+- {name: "Wealthify", ats: unknown, sector: "fintech", employees: 150}
+- {name: "Moneyfarm", ats: unknown, sector: "fintech", employees: 300}
+- {name: "Freetrade", ats: ashby, slug: "freetrade", sector: "fintech", employees: 250, found_by: "discover 2026-12-11"}
+- {name: "Trading 212", ats: ashby, slug: "trading212", sector: "fintech", employees: 600, found_by: "discover 2026-12-11"}
+- {name: "Capital.com", ats: lever, slug: "capital", sector: "fintech", employees: 1000, found_by: "discover 2026-12-11"}
+- {name: "Marshmallow", ats: ashby, slug: "marshmallow", sector: "fintech", employees: 500, found_by: "discover 2026-12-11"}
+- {name: "Zego", ats: ashby, slug: "zego", sector: "fintech", employees: 300, found_by: "discover 2026-12-11"}
+- {name: "Cytora", ats: ashby, slug: "cytora.com", sector: "fintech", employees: 150, found_by: "ats-detect 2026-12-11"}
+- {name: "Superscript", ats: teamtailor, url: "https://jobs.gosuperscript.com", sector: "fintech", employees: 100, found_by: "ats-detect 2026-12-11"}
+- {name: "ManyPets", ats: greenhouse, slug: "manygroup", sector: "fintech", employees: 400, found_by: "ats-detect 2026-12-11"}
+- {name: "Tide", ats: greenhouse, slug: "tide", sector: "fintech", employees: 2000, found_by: "discover 2026-12-11"}
+- {name: "Starling Bank", ats: unknown, sector: "fintech", employees: 3000}
+- {name: "CMC Markets", ats: workday, url: "https://cmcmarkets.wd3.myworkdayjobs.com/CMC_Markets_Careers", sector: "fintech", employees: 1100, found_by: "ats-detect 2026-12-11"}
+- {name: "IG Group", ats: workday, url: "https://ig.wd103.myworkdayjobs.com/EXT_IG", sector: "fintech", employees: 2800, found_by: "ats-detect 2026-12-11"}
 - {name: "Hargreaves Lansdown", ats: "ashby", sector: "fintech", employees: 2000, slug: "hargreaves-lansdown", found_by: "ats-detect 2026-12-11"}
 
 # Financial services (mid-size)
 - {name: "Man Group", ats: "greenhouse_eu", sector: "financial_services", employees: 1800, slug: "mangroup", found_by: "ats-detect 2026-12-11"}
-- {name: "Marshall Wace", ats: "unknown", sector: "financial_services", employees: 900}
-- {name: "Rathbones", ats: "unknown", sector: "financial_services", employees: 3500}
-- {name: "Hiscox", ats: "unknown", sector: "financial_services", employees: 3000}
-- {name: "Beazley", ats: "unknown", sector: "financial_services", employees: 2500}
+- {name: "Marshall Wace", ats: greenhouse, slug: "marshallwace", sector: "financial_services", employees: 900, found_by: "discover 2026-12-11"}
+- {name: "Rathbones", ats: unknown, sector: "financial_services", employees: 3500}
+- {name: "Hiscox", ats: unknown, sector: "financial_services", employees: 3000}
+- {name: "Beazley", ats: unknown, sector: "financial_services", employees: 2500}
 - {name: "Lloyd's of London", ats: "workday", sector: "financial_services", employees: 1300, url: "https://lloyds.wd3.myworkdayjobs.com/Lloyds-of-London", found_by: "ats-detect 2026-12-11"}
-- {name: "Coventry Building Society", ats: "unknown", sector: "financial_services", employees: 3500}
+- {name: "Coventry Building Society", ats: unknown, sector: "financial_services", employees: 3500}
 - {name: "Schroders", ats: "oracle", sector: "financial_services", employees: 6000, url: "https://ekbq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2", found_by: "ats-detect 2026-12-11"}
 - {name: "M&G", ats: "workday", sector: "financial_services", employees: 6000, url: "https://mgpru.wd3.myworkdayjobs.com/mandgprudential", found_by: "ats-detect 2026-12-11"}
 - {name: "abrdn", ats: "workday", sector: "financial_services", employees: 4500, url: "https://abrdn.wd3.myworkdayjobs.com/abrdn", found_by: "ats-detect 2026-12-11"}
 - {name: "Phoenix Group", ats: "oracle", sector: "financial_services", employees: 7000, url: "https://fa-enor-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX", found_by: "ats-detect 2026-12-11"}
-- {name: "Investec", ats: "unknown", sector: "financial_services", employees: 8000}
+- {name: "Investec", ats: unknown, sector: "financial_services", employees: 8000}
 
 # Microsoft partners and Azure consultancies
-- {name: "Cloud Direct", ats: "unknown", sector: "microsoft_partner", employees: 250}
-- {name: "Transparity", ats: "unknown", sector: "microsoft_partner", employees: 300}
-- {name: "Coeo", ats: "unknown", sector: "microsoft_partner", employees: 150}
-- {name: "Synextra", ats: "unknown", sector: "microsoft_partner", employees: 60}
-- {name: "Ultima", ats: "unknown", sector: "microsoft_partner", employees: 400}
-- {name: "ANS", ats: "unknown", sector: "microsoft_partner", employees: 800}
-- {name: "Content+Cloud", ats: "unknown", sector: "microsoft_partner", employees: 500}
+- {name: "Cloud Direct", ats: unknown, sector: "microsoft_partner", employees: 250}
+- {name: "Transparity", ats: unknown, sector: "microsoft_partner", employees: 300}
+- {name: "Coeo", ats: unknown, sector: "microsoft_partner", employees: 150}
+- {name: "Synextra", ats: unknown, sector: "microsoft_partner", employees: 60}
+- {name: "Ultima", ats: unknown, sector: "microsoft_partner", employees: 400}
+- {name: "ANS", ats: unknown, sector: "microsoft_partner", employees: 800}
+- {name: "Content+Cloud", ats: unknown, sector: "microsoft_partner", employees: 500}
 - {name: "Nasstar", ats: "custom", sector: "microsoft_partner", employees: 1000, note: "pinpoint, no reader"}
-- {name: "Quorum Cyber", ats: "unknown", sector: "microsoft_partner", employees: 400}
-- {name: "Advania", ats: "unknown", sector: "microsoft_partner", employees: 1500}
+- {name: "Quorum Cyber", ats: unknown, sector: "microsoft_partner", employees: 400}
+- {name: "Advania", ats: unknown, sector: "microsoft_partner", employees: 1500}
 - {name: "Bytes", ats: "custom", sector: "microsoft_partner", employees: 1100, note: "dayforce, no reader"}
-- {name: "Softcat", ats: "unknown", sector: "microsoft_partner", employees: 2500}
-- {name: "Crayon", ats: "unknown", sector: "microsoft_partner", employees: 4000}
+- {name: "Softcat", ats: unknown, sector: "microsoft_partner", employees: 2500}
+- {name: "Crayon", ats: unknown, sector: "microsoft_partner", employees: 4000}
 
 # Consultancies (small and mid-size)
-- {name: "Appvia", ats: "unknown", sector: "consultancy", employees: 50}
-- {name: "LiveWyer", ats: "unknown", sector: "consultancy", employees: 30}
-- {name: "Mesh-AI", ats: "unknown", sector: "consultancy", employees: 200}
-- {name: "Ten10", ats: "unknown", sector: "consultancy", employees: 500}
+- {name: "Appvia", ats: unknown, sector: "consultancy", employees: 50}
+- {name: "LiveWyer", ats: unknown, sector: "consultancy", employees: 30}
+- {name: "Mesh-AI", ats: unknown, sector: "consultancy", employees: 200}
+- {name: "Ten10", ats: unknown, sector: "consultancy", employees: 500}
 - {name: "Answer Digital", ats: "teamtailor", sector: "consultancy", employees: 300, url: "https://careers.answerdigital.com", found_by: "ats-detect 2026-12-11"}
 - {name: "Hippo Digital", ats: "custom", sector: "consultancy", employees: 400, note: "eploy, no reader"}
-- {name: "Equal Experts", ats: "unknown", sector: "consultancy", employees: 1000}
+- {name: "Equal Experts", ats: greenhouse, slug: "equalexperts", sector: "consultancy", employees: 1000, found_by: "discover 2026-12-11"}
 - {name: "Kubrick", ats: "teamtailor", sector: "consultancy", employees: 500, url: "https://kubrickcareers.kubrickgroup.com", found_by: "ats-detect 2026-12-11"}
 - {name: "Version 1", ats: "smartrecruiters", sector: "consultancy", employees: 3500, slug: "Version1", found_by: "ats-detect 2026-12-11"}
 - {name: "Kainos", ats: "custom", sector: "consultancy", employees: 3000, note: "phenom, no reader"}
-- {name: "Ensono", ats: "unknown", sector: "consultancy", employees: 3000}
-- {name: "BJSS", ats: "unknown", sector: "consultancy", employees: 2700}
+- {name: "Ensono", ats: greenhouse, slug: "ensono", sector: "consultancy", employees: 3000, found_by: "discover 2026-12-11"}
+- {name: "BJSS", ats: unknown, sector: "consultancy", employees: 2700}
 
 # Public bodies (mid-size)
 - {name: "Bank of England", ats: "oracle", sector: "public_sector", employees: 4500, url: "https://eoff.fa.em1.ukg.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001", found_by: "ats-detect 2026-12-11"}
 - {name: "Financial Conduct Authority", ats: "workday", sector: "public_sector", employees: 4500, url: "https://fca.wd3.myworkdayjobs.com/FCA_Careers", found_by: "ats-detect 2026-12-11"}
 - {name: "Ordnance Survey", ats: "workday", sector: "public_sector", employees: 1300, url: "https://ordnancesurvey.wd3.myworkdayjobs.com/OS_Careers", found_by: "ats-detect 2026-12-11"}
-- {name: "Met Office", ats: "unknown", sector: "public_sector", employees: 2300}
+- {name: "Met Office", ats: unknown, sector: "public_sector", employees: 2300}
 
 # Energy
-- {name: "Elexon", ats: "unknown", sector: "energy", employees: 400}
-- {name: "Kraken", ats: "unknown", sector: "energy", employees: 1500}
+- {name: "Elexon", ats: unknown, sector: "energy", employees: 400}
+- {name: "Kraken", ats: unknown, sector: "energy", employees: 1500}
 
 # Health
-- {name: "Huma", ats: "unknown", sector: "health", employees: 300}
-- {name: "Cera", ats: "unknown", sector: "health", employees: 1000}
+- {name: "Huma", ats: unknown, sector: "health", employees: 300}
+- {name: "Cera", ats: unknown, sector: "health", employees: 1000}
 
 # Software companies
 - {name: "IRIS Software Group", ats: "ashby", sector: "other", employees: 2500, slug: "irissoftwaregroup", found_by: "ats-detect 2026-12-11"}
-- {name: "The Access Group", ats: "unknown", sector: "other", employees: 7000}
+- {name: "The Access Group", ats: custom, sector: "other", employees: 7000, note: "workday, site name not found, no reader"}
 - {name: "Advanced", ats: "custom", sector: "other", employees: 2500, note: "icims, no reader"}
-- {name: "Civica", ats: "unknown", sector: "other", employees: 5000}
-- {name: "Zellis", ats: "unknown", sector: "other", employees: 2000}
+- {name: "Civica", ats: unknown, sector: "other", employees: 5000}
+- {name: "Zellis", ats: custom, sector: "other", employees: 2000, note: "eploy, no reader"}

@@ -65,7 +65,12 @@ is committed. Own go-live switch `DEVOPS_RADAR_GO_LIVE` (Rachel's `RADAR_GO_LIVE
    `pipeline.refresh_matches` re-judges every non-closed role each run. Tested on adverts
    written in the style of real ones (tests/test_matching.py); real saved adverts come with
    phase 3 (this session's network blocked the ATS APIs, 2026-12-11).
-3. Target employers: fintech/payments-first UK list (rebuilt for the priorities, 2026-12-11) → `discover` + `ats-detect` → coverage report.
+3. ✅ Target employers: fintech/payments-first UK list (rebuilt for the priorities, 2026-12-11),
+   `discover` + `ats-detect`: 56 of 122 connected (`docs/phase3-coverage-2026-12-11.md`). First real
+   dry run: 24 roles in the family, 2 qualify (Ensono). Real adverts pinned in
+   `tests/test_real_adverts.py`. Workday boards answer 429 from the cloud session (as in Rachel's radar).
+   **Open question for Tom:** the fintech/payments employers' platform roles are almost all AWS/GCP
+   and none named AKS on 2026-12-11; ask whether AKS stays a hard requirement for them.
 4. X-ray search with this radar's own budget (see below).
 5. Reed + Adzuna with DevOps fixtures (skipped with a warning if keys are missing).
 6. Liveness checker (fetch each role's own page) + sent record.
