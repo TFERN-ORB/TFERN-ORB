@@ -1,0 +1,8 @@
+# The repo root ignores data/; the DB is committed on purpose (spec §2).
+!data/
+!data/radar.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+out/
+.env

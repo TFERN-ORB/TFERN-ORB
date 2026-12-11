@@ -1,0 +1,35 @@
+{
+ "total": 3,
+ "jobPostings": [
+  {
+   "title": "Assistant Manager - Westfield London (Shepherd's Bush), A&F",
+   "externalPath": "/job/London-United-Kingdom/Assistant-Manager---Westfield-London--Shepherd-s-Bush---A-F_JR104303",
+   "timeType": "Full time",
+   "locationsText": "London, United Kingdom",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR104303"
+   ]
+  },
+  {
+   "title": "Assistant / Associate Marketplace Accounts Executive - A&F Co.",
+   "externalPath": "/job/London-United-Kingdom/Assistant---Associate-Marketplace-Accounts-Representative---A-F-Co_JR104226",
+   "timeType": "Full time",
+   "locationsText": "London, United Kingdom",
+   "postedOn": "Posted 12 Days Ago",
+   "bulletFields": [
+    "JR104226"
+   ]
+  },
+  {
+   "title": "Coordinator, Associate Engagement",
+   "externalPath": "/job/Columbus-Ohio/Coordinator--Associate-Engagement_JR104250",
+   "timeType": "Full time",
+   "locationsText": "Columbus, Ohio",
+   "postedOn": "Posted 13 Days Ago",
+   "bulletFields": [
+    "JR104250"
+   ]
+  }
+ ]
+}

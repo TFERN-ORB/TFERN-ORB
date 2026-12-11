@@ -1,0 +1,146 @@
+# Matching rules (SPEC.md §1). Edit here, not in code. Tom's answers of 2026-12-11 are marked.
+
+# --- pay (Tom, 2026-12-11: "Senior or above OR paying £70k+ / £500 p/d") -------------------
+salary_floor: 70000             # annual base; a range counts if its top reaches the floor
+day_rate_floor: 500             # £/day for contracts (stored annualised x220 internally)
+# Titles at or above this level pass the pay rule whatever pay they state.
+senior_levels: [senior, lead, principal, staff, head, manager]
+# No salary stated -> kept and flagged "salary not stated" (brief, 2026-12-11).
+
+# --- contract type (Tom, 2026-12-11: both perm and contract) --------------------------------
+employment_allowed: [perm, contract, ftc, unknown]
+
+# --- digest / alert ---------------------------------------------------------------------------
+digest_min_fit_score: 0         # every qualifying role goes in; fit only orders them
+digest_cap: 15
+closing_soon_days: 7
+lookback_days: 30               # daily run re-pulls this window ("old jobs it missed")
+deep_backfill_days: 90
+
+# --- location: London (on-site or hybrid) or remote within the UK ---------------------------
+locations: [London, Greater London, Remote UK, United Kingdom (Remote)]
+
+# Search terms for the job-board APIs (Adzuna, Reed): one call per term per place.
+title_include:
+  - devops engineer
+  - platform engineer
+  - site reliability engineer
+  - cloud engineer
+  - infrastructure engineer
+  - kubernetes engineer
+  - azure engineer
+  - cloud platform lead
+  - cloud infrastructure lead
+
+# Stems used when collecting: a job is only stored if its title starts a word run with one of
+# these ("platform engineer" matches "Senior Platform Engineering Lead").
+title_family:
+  - devops
+  - dev ops
+  - devsecops
+  - platform engineer
+  - platform lead
+  - platform architect
+  - site reliability
+  - sre
+  - reliability engineer
+  - cloud engineer
+  - cloud platform
+  - cloud infrastructure
+  - cloud operations engineer
+  - cloud lead
+  - infrastructure engineer
+  - infrastructure lead
+  - kubernetes
+  - azure engineer
+  - azure platform
+  - azure infrastructure
+  - azure cloud
+  - azure devops
+
+# Whole words in the title. Juniors can't reach the pay rule (my reading of "Senior or above OR
+# £70k+"; mid-level roles stay in), and these are not the job family even if a stem matches.
+title_exclude:
+  - junior
+  - graduate
+  - intern
+  - internship
+  - apprentice
+  - apprenticeship
+  - trainee
+  - placement
+  - sales
+  - presales
+  - pre-sales
+  - recruiter
+  - recruitment
+  - data platform engineer
+  - salesforce
+
+# --- the stack (Tom, 2026-12-11) ---------------------------------------------------------------
+# AKS must be named: "AKS" (whole word, capitals) or "Azure Kubernetes Service". Plain Kubernetes
+# counts only when the role is clearly Azure-only (no AWS/GCP term at all, and Azure named at
+# least `aks_inferred_min_azure` times); those are marked "AKS inferred".
+aks_inferred_min_azure: 3
+kubernetes_terms: [kubernetes, k8s]
+terraform_terms: [terraform]
+
+# Terms that show Azure (counted to judge whether the stack is predominantly Azure).
+azure_terms:
+  - azure
+  - aks
+  - entra
+  - azure ad
+  - bicep
+  - arm templates
+  - azure devops
+  - azure pipelines
+  - key vault
+  - cosmos db
+  - app service
+  - azure functions
+  - application gateway
+  - front door
+  - log analytics
+  - azure monitor
+  - sentinel
+
+# AWS / GCP terms. Whole words, case-insensitive except where noted in code ("S3", "EKS"...
+# are short, so they are matched in capitals only).
+other_cloud_terms:
+  - aws
+  - amazon web services
+  - eks
+  - ec2
+  - s3
+  - lambda
+  - cloudformation
+  - aws cdk
+  - ecs
+  - fargate
+  - route 53
+  - dynamodb
+  - redshift
+  - gcp
+  - google cloud
+  - gke
+  - bigquery
+  - cloud run
+  - anthos
+  - cloud spanner
+# Short terms matched case-sensitively, so "aws" in a URL or "eks" inside a word don't count.
+case_sensitive_terms: [AWS, EKS, EC2, S3, ECS, GCP, GKE]
+
+# Tom, 2026-12-11: a passing AWS/GCP mention is allowed if the stack is predominantly Azure.
+# Allowed when: no multi-cloud wording, at most `other_cloud_max_mentions` AWS/GCP mentions,
+# and Azure terms outnumber them at least `azure_to_other_ratio` to 1.
+multi_cloud_phrases: [multi-cloud, multicloud, multi cloud, cloud agnostic, cloud-agnostic,
+                      across aws and azure, across azure and aws, aws and azure, azure and aws,
+                      azure and gcp, gcp and azure]
+other_cloud_max_mentions: 2
+azure_to_other_ratio: 3
+
+# --- strong match (instant alert) -------------------------------------------------------------
+# All of: passes every rule; "AKS" named (not inferred); no AWS/GCP mention at all; pay stated
+# and at or above the floor (annual or day rate); in-house employer.
+strong_requires_pay_stated: true

@@ -1,0 +1,380 @@
+{
+ "items": [
+  {
+   "SearchId": 1,
+   "Keyword": "manager",
+   "CorrectedKeyword": null,
+   "UseExactKeywordFlag": false,
+   "SuggestedKeyword": null,
+   "ExecuteSpellCheckFlag": true,
+   "Location": null,
+   "LocationId": null,
+   "Radius": 0,
+   "RadiusUnit": "MI",
+   "SelectedTitlesFacet": null,
+   "SelectedCategoriesFacet": null,
+   "SelectedPostingDatesFacet": null,
+   "SelectedLocationsFacet": null,
+   "LastSelectedFacet": null,
+   "Facets": [],
+   "Offset": 0,
+   "Limit": 3,
+   "SortBy": "RELEVANCY",
+   "TotalJobsCount": 142,
+   "Latitude": null,
+   "Longitude": null,
+   "SiteNumber": "CX_1",
+   "JobFamilyId": null,
+   "PostingStartDate": null,
+   "PostingEndDate": null,
+   "SelectedWorkLocationsFacet": null,
+   "RequisitionId": null,
+   "CandidateNumber": null,
+   "WorkLocationZipCode": null,
+   "WorkLocationCountryCode": null,
+   "SelectedFlexFieldsFacets": null,
+   "OrganizationId": null,
+   "SelectedOrganizationsFacet": null,
+   "UserTargetFacetName": null,
+   "UserTargetFacetInputTerm": null,
+   "HotJobFlag": null,
+   "WorkplaceType": null,
+   "SelectedWorkplaceTypesFacet": null,
+   "BotQRShortCode": null,
+   "requisitionList": [
+    {
+     "Id": "127202",
+     "Title": "Team Manager - Cafe - Cardiff Area",
+     "PostedDate": "2026-12-08",
+     "PostingEndDate": null,
+     "Language": "US",
+     "PrimaryLocationCountry": "GB",
+     "GeographyId": 300000000425265,
+     "HotJobFlag": false,
+     "WorkplaceTypeCode": "ORA_ON_SITE",
+     "JobFamily": null,
+     "JobFunction": null,
+     "WorkerType": null,
+     "ContractType": null,
+     "ManagerLevel": null,
+     "JobSchedule": null,
+     "JobShift": null,
+     "JobType": null,
+     "StudyLevel": null,
+     "DomesticTravelRequired": null,
+     "InternationalTravelRequired": null,
+     "WorkDurationYears": null,
+     "WorkDurationMonths": null,
+     "WorkHours": null,
+     "WorkDays": null,
+     "LegalEmployer": null,
+     "BusinessUnit": null,
+     "Department": null,
+     "Organization": null,
+     "BusinessUnitId": 300000006076002,
+     "LegalEmployerId": 300000005798285,
+     "OrganizationId": 300000006076002,
+     "MediaThumbURL": null,
+     "ShortDescriptionStr": "",
+     "PrimaryLocation": "United Kingdom",
+     "Distance": 23.257057,
+     "TrendingFlag": false,
+     "BeFirstToApplyFlag": false,
+     "Relevancy": 23.257057189941406,
+     "WorkplaceType": "On-site",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "127275",
+     "Title": "Team Manager - Food - Bristol Area",
+     "PostedDate": "2026-12-08",
+     "PostingEndDate": null,
+     "Language": "US",
+     "PrimaryLocationCountry": "GB",
+     "GeographyId": 300000000425265,
+     "HotJobFlag": false,
+     "WorkplaceTypeCode": "ORA_ON_SITE",
+     "JobFamily": null,
+     "JobFunction": null,
+     "WorkerType": null,
+     "ContractType": null,
+     "ManagerLevel": null,
+     "JobSchedule": null,
+     "JobShift": null,
+     "JobType": null,
+     "StudyLevel": null,
+     "DomesticTravelRequired": null,
+     "InternationalTravelRequired": null,
+     "WorkDurationYears": null,
+     "WorkDurationMonths": null,
+     "WorkHours": null,
+     "WorkDays": null,
+     "LegalEmployer": null,
+     "BusinessUnit": null,
+     "Department": null,
+     "Organization": null,
+     "BusinessUnitId": 300000006076002,
+     "LegalEmployerId": 300000005798285,
+     "OrganizationId": 300000006076002,
+     "MediaThumbURL": null,
+     "ShortDescriptionStr": "",
+     "PrimaryLocation": "United Kingdom",
+     "Distance": 23.257057,
+     "TrendingFlag": false,
+     "BeFirstToApplyFlag": false,
+     "Relevancy": 23.257057189941406,
+     "WorkplaceType": "On-site",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    },
+    {
+     "Id": "124413",
+     "Title": "Team Manager- Fashion, Home & Beauty- Liverpool Area",
+     "PostedDate": "2026-12-08",
+     "PostingEndDate": null,
+     "Language": "US",
+     "PrimaryLocationCountry": "GB",
+     "GeographyId": 300000000425265,
+     "HotJobFlag": false,
+     "WorkplaceTypeCode": "ORA_ON_SITE",
+     "JobFamily": null,
+     "JobFunction": null,
+     "WorkerType": null,
+     "ContractType": null,
+     "ManagerLevel": null,
+     "JobSchedule": null,
+     "JobShift": null,
+     "JobType": null,
+     "StudyLevel": null,
+     "DomesticTravelRequired": null,
+     "InternationalTravelRequired": null,
+     "WorkDurationYears": null,
+     "WorkDurationMonths": null,
+     "WorkHours": null,
+     "WorkDays": null,
+     "LegalEmployer": null,
+     "BusinessUnit": null,
+     "Department": null,
+     "Organization": null,
+     "BusinessUnitId": 300000006076002,
+     "LegalEmployerId": 300000005798285,
+     "OrganizationId": 300000006076002,
+     "MediaThumbURL": null,
+     "ShortDescriptionStr": "Designate Team Manager - UK",
+     "PrimaryLocation": "United Kingdom",
+     "Distance": 22.903587,
+     "TrendingFlag": false,
+     "BeFirstToApplyFlag": true,
+     "Relevancy": 22.903587341308594,
+     "WorkplaceType": "On-site",
+     "ExternalQualificationsStr": null,
+     "ExternalResponsibilitiesStr": null
+    }
+   ],
+   "categoriesFacet": [
+    {
+     "Id": 300000049416735,
+     "Name": "Retail Management",
+     "TotalCount": 56
+    },
+    {
+     "Id": 300000049416723,
+     "Name": "Retail",
+     "TotalCount": 38
+    },
+    {
+     "Id": 300003034978272,
+     "Name": "Software Engineering",
+     "TotalCount": 21
+    },
+    {
+     "Id": 300002578055682,
+     "Name": "Marketing - Clothing & Home",
+     "TotalCount": 6
+    },
+    {
+     "Id": 300000049416786,
+     "Name": "Technology",
+     "TotalCount": 3
+    },
+    {
+     "Id": 300000049416702,
+     "Name": "Design",
+     "TotalCount": 2
+    },
+    {
+     "Id": 300000049416729,
+     "Name": "Food Technology",
+     "TotalCount": 2
+    },
+    {
+     "Id": 300000049416783,
+     "Name": "Supply Chain",
+     "TotalCount": 2
+    },
+    {
+     "Id": 300000529559216,
+     "Name": "Ecommerce",
+     "TotalCount": 2
+    },
+    {
+     "Id": 300000049416696,
+     "Name": "Customer Services",
+     "TotalCount": 1
+    }
+   ],
+   "locationsFacet": [
+    {
+     "Id": 300000000425265,
+     "Name": "United Kingdom",
+     "TotalCount": 129
+    },
+    {
+     "Id": 300000000425340,
+     "Name": "Ireland",
+     "TotalCount": 13
+    }
+   ],
+   "postingDatesFacet": [
+    {
+     "Id": 7,
+     "Name": "Less than 7 days",
+     "TotalCount": 41
+    },
+    {
+     "Id": 30,
+     "Name": "Less than 30 days",
+     "TotalCount": 103
+    },
+    {
+     "Id": 31,
+     "Name": "Greater than 30 days",
+     "TotalCount": 39
+    }
+   ],
+   "titlesFacet": [],
+   "workLocationsFacet": [
+    {
+     "Id": 300000049968806,
+     "Name": "Waterside Support Centre",
+     "TotalCount": 28
+    },
+    {
+     "Id": 300000049968793,
+     "Name": "Waterside Support Centre",
+     "TotalCount": 9
+    },
+    {
+     "Id": 300008060559896,
+     "Name": "Speke New Mersey",
+     "TotalCount": 7
+    },
+    {
+     "Id": 300000049407267,
+     "Name": "Worcester",
+     "TotalCount": 6
+    },
+    {
+     "Id": 300000049407374,
+     "Name": "Oxford",
+     "TotalCount": 6
+    },
+    {
+     "Id": 300000049404450,
+     "Name": "Longbridge",
+     "TotalCount": 4
+    },
+    {
+     "Id": 300000049404698,
+     "Name": "Eden High Wycombe",
+     "TotalCount": 4
+    },
+    {
+     "Id": 300000049408119,
+     "Name": "Carlisle",
+     "TotalCount": 4
+    },
+    {
+     "Id": 300000049954278,
+     "Name": "Reading",
+     "TotalCount": 4
+    },
+    {
+     "Id": 300000049968785,
+     "Name": "Waterside Support Centre",
+     "TotalCount": 4
+    }
+   ],
+   "flexFieldsFacet": [],
+   "organizationsFacet": [
+    {
+     "Id": 300000006076002,
+     "Name": "Retail",
+     "TotalCount": 83
+    },
+    {
+     "Id": 300000006076015,
+     "Name": "Support Functions",
+     "TotalCount": 26
+    },
+    {
+     "Id": 300000006076093,
+     "Name": "Retail-ROI",
+     "TotalCount": 12
+    },
+    {
+     "Id": 300000006076041,
+     "Name": "Clothing and Home",
+     "TotalCount": 11
+    },
+    {
+     "Id": 1,
+     "Name": "Marks & Spencer Plc",
+     "TotalCount": 5
+    },
+    {
+     "Id": 300000006076028,
+     "Name": "Food",
+     "TotalCount": 5
+    }
+   ],
+   "workplaceTypesFacet": [
+    {
+     "Id": "ORA_ON_SITE",
+     "Name": "On-site",
+     "TotalCount": 114
+    },
+    {
+     "Id": "ORA_HYBRID",
+     "Name": "Hybrid",
+     "TotalCount": 28
+    }
+   ]
+  }
+ ],
+ "count": 1,
+ "hasMore": false,
+ "limit": 200,
+ "offset": 0,
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://fa-eqid-saasfaprod1.fa.ocs.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions",
+   "name": "recruitingCEJobRequisitions",
+   "kind": "collection"
+  },
+  {
+   "rel": "action",
+   "href": "https://fa-eqid-saasfaprod1.fa.ocs.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions/action/getRequisitionsLocationCoordinates",
+   "name": "getRequisitionsLocationCoordinates",
+   "kind": "other"
+  },
+  {
+   "rel": "action",
+   "href": "https://fa-eqid-saasfaprod1.fa.ocs.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions/action/getRequisitionDetailsForMap",
+   "name": "getRequisitionDetailsForMap",
+   "kind": "other"
+  }
+ ]
+}

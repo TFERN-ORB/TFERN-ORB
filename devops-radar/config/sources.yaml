@@ -1,0 +1,52 @@
+# Which sources run. Each phase switches its sources on.
+# needs: env vars the source requires (it is skipped, with a log line, if missing).
+target_brands: {enabled: true}          # reads every brand in target_brands.yaml with a known ATS
+greenhouse: {enabled: true}
+lever: {enabled: true}
+ashby: {enabled: true}
+workday: {enabled: true}
+smartrecruiters: {enabled: true}
+workable: {enabled: true}
+teamtailor: {enabled: true}
+personio: {enabled: true}
+recruitee: {enabled: true}
+successfactors: {enabled: true}
+oracle: {enabled: true}
+adzuna:                                 # phase 4 (keys in query params; never logged)
+  enabled: true
+  needs: [ADZUNA_APP_ID, ADZUNA_APP_KEY]
+  locations: [London, null]             # null = UK-wide search for "<term> remote"
+  salary_min: null                      # pay rule is applied later (Senior+ roles pass at any pay)
+  what_exclude: "aws gcp recruitment recruiter junior graduate"
+  pages: 2                              # 50 results a page; deep backfill uses deep_pages
+  deep_pages: 5
+reed:                                   # phase 4 (basic auth: key as username)
+  enabled: true
+  needs: [REED_API_KEY]
+  locations: [London, null]
+  distance_miles: 15
+  minimum_salary: null
+  pages: 1                              # 100 results a page
+  deep_pages: 3
+search_xray:                            # phase 4 (SerpApi Google search; see sources/search_xray.py)
+  enabled: false                        # switched on in phase 4, with this radar's own budget
+  needs: [SERPAPI_KEY]
+  monthly_budget: 40                    # this radar's own cap (Tom, 2026-12-11); key shared with Rachel's radar
+  reserve: 15                           # Rachel's radar reserve on the shared key: never touched
+  max_searches_per_run: 4
+  deep_max_searches: 12
+  time_filter: qdr:m
+  deep_time_filter: null
+  reread_board_days: 45
+  max_boards_per_run: 80
+  places: [London]
+  sites: [job-boards.greenhouse.io, jobs.lever.co, jobs.ashbyhq.com, apply.workable.com,
+          jobs.eu.lever.co, teamtailor.com, myworkdayjobs.com, job-boards.eu.greenhouse.io]
+  term_groups:                          # finalised in phase 4
+    - [AKS, Terraform]
+
+http:
+  user_agent: "DevOpsJobRadar/0.1 (personal job search; contact via repo owner)"
+  per_domain_delay_seconds: 1.0
+  timeout_seconds: 20
+  retries: 3

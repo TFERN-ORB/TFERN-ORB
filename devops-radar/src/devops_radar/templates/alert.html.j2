@@ -1,0 +1,10 @@
+{% include "_frame_top.html.j2" %}
+  <tr><td style="background:#0f6cbd;border-radius:8px 8px 0 0;padding:20px 24px 16px;color:#ffffff;">
+    <div style="font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#d4e6f8;">Azure DevOps Radar &middot; new today</div>
+    <div style="font-size:24px;font-weight:700;line-height:1.25;margin-top:6px;">{{ "Strong match" if jobs|length == 1 else jobs|length ~ " strong matches" }}</div>
+    <div style="font-size:14px;margin-top:6px;line-height:1.5;">AKS named, Terraform, no AWS or GCP, pay stated at or above the floor, in-house. It will also lead the next Tuesday digest.</div>
+  </td></tr>
+  <tr><td style="background:#ffffff;padding:6px 20px 14px;">
+    {% for job in jobs %}{% with strong=true, alerted=false %}{% include "_job_card.html.j2" %}{% endwith %}{% endfor %}
+  </td></tr>
+{% include "_frame_bottom.html.j2" %}

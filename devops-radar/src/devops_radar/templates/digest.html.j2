@@ -1,0 +1,37 @@
+{% include "_frame_top.html.j2" %}
+  <tr><td style="background:#13202f;border-radius:8px 8px 0 0;padding:22px 24px 18px;color:#ffffff;">
+    <div style="font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#8fb8e6;">Azure DevOps Radar &middot; {{ today|nice_date }}</div>
+    <div style="font-size:24px;font-weight:700;line-height:1.25;margin-top:6px;">
+      {% if total == 0 %}No new roles this week{% else %}{{ shown }} role{{ "s" if shown != 1 }} on AKS + Terraform{% endif %}
+    </div>
+    <div style="font-size:14px;margin-top:6px;line-height:1.5;color:#d4dde7;">
+      {% if total == 0 %}Nothing new cleared every rule since the last digest.
+      {% else %}{{ strong|length }} strong match{{ "es" if strong|length != 1 }}, {{ matches|length }} other match{{ "es" if matches|length != 1 }}{% if more %}; {{ more }} more not shown{% endif %}. Each role's AKS and Terraform lines are quoted from its advert.{% endif %}
+    </div>
+  </td></tr>
+  <tr><td style="background:#ffffff;padding:6px 20px 14px;">
+
+  {% if strong %}
+  <div style="padding:14px 0 0;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0f6cbd;">Strong matches</div>
+  {% for job in strong %}{% with strong=true, alerted=job.alert_sent_at is not none %}{% include "_job_card.html.j2" %}{% endwith %}{% endfor %}
+  {% endif %}
+
+  {% if matches %}
+  <div style="padding:14px 0 0;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#5b6b7d;">Other matches</div>
+  {% for job in matches %}{% with strong=false, alerted=false %}{% include "_job_card.html.j2" %}{% endwith %}{% endfor %}
+  {% endif %}
+
+  {% if closing %}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:14px 0;background:#fff6e5;border-radius:6px;">
+  <tr><td style="padding:12px 16px;font-size:14px;line-height:1.6;">
+    <div style="font-weight:700;margin-bottom:4px;">Sent before, closing within a week</div>
+    {% for job in closing %}<div><a href="{{ job.url }}" style="color:#7a4a00;font-weight:700;">{{ job.title }}</a> &ndash; {{ job.employer }} &middot; closes {{ job.closing_date|nice_date }}</div>{% endfor %}
+  </td></tr></table>
+  {% endif %}
+
+  {% if quiet_brands %}
+  <div style="margin:14px 0 4px;font-size:13px;line-height:1.6;color:#5b6b7d;"><b>Target employers with nothing new:</b> {{ quiet_brands|join(", ") }}</div>
+  {% endif %}
+
+  </td></tr>
+{% include "_frame_bottom.html.j2" %}

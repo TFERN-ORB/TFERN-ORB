@@ -1,0 +1,64 @@
+{
+ "_note": "SYNTHETIC: hand-built from the API's documented fields (no key yet). Replace with a real response.",
+ "count": 3,
+ "results": [
+  {
+   "id": "5001",
+   "title": "Senior Client Partner",
+   "description": "Join our in-house team at a London sports brand. Hybrid, 3 days in our Shoreditch office...",
+   "redirect_url": "https://www.adzuna.co.uk/jobs/land/ad/5001",
+   "created": "2026-12-07T09:00:00Z",
+   "company": {
+    "display_name": "Strava"
+   },
+   "location": {
+    "display_name": "London",
+    "area": [
+     "UK",
+     "London"
+    ]
+   },
+   "salary_min": 60000,
+   "salary_max": 70000,
+   "salary_is_predicted": "0",
+   "contract_type": "permanent"
+  },
+  {
+   "id": "5002",
+   "title": "Account Manager",
+   "description": "My client, a leading fintech, is looking for...",
+   "redirect_url": "https://www.adzuna.co.uk/jobs/land/ad/5002",
+   "created": "2026-12-06T09:00:00Z",
+   "company": {
+    "display_name": "Hays"
+   },
+   "location": {
+    "display_name": "London",
+    "area": [
+     "UK",
+     "London"
+    ]
+   },
+   "salary_min": 55000,
+   "salary_max": 55000,
+   "salary_is_predicted": "1"
+  },
+  {
+   "id": "5003",
+   "title": "Software Engineer",
+   "description": "Python...",
+   "redirect_url": "https://www.adzuna.co.uk/jobs/land/ad/5003",
+   "created": "2026-12-06T09:00:00Z",
+   "company": {
+    "display_name": "Acme"
+   },
+   "location": {
+    "display_name": "London",
+    "area": [
+     "UK",
+     "London"
+    ]
+   }
+  }
+ ]
+}

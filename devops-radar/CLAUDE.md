@@ -1,0 +1,81 @@
+# DevOps Job Radar: working notes for Claude
+
+A separate tool from `../rachel-job-radar/`, built the same way (copied, not imported). Full
+brief: `SPEC.md`. This file repeats the rules (spec §1) and the build plan (spec §9).
+**Never change anything in `rachel-job-radar/` from this project.**
+
+## Rules (spec §1; Tom's answers of 2026-12-11)
+
+**Roles:** DevOps Engineer, Platform Engineer, Site Reliability Engineer, Cloud Engineer,
+Infrastructure Engineer, Kubernetes Engineer, Cloud Platform/Infrastructure Lead. All levels,
+subject to the pay rule (juniors/graduates/interns are dropped: they can't meet it).
+
+**Must have both, read from the description (not the title):**
+- **AKS**: "AKS" (whole word, capitals) or "Azure Kubernetes Service". Plain "Kubernetes" only
+  counts when the role is clearly Azure-only (no AWS/GCP term at all); it is then marked
+  *AKS inferred* and is never a strong match.
+- **Terraform.**
+
+**Exclude:**
+- AWS or GCP required or a main part of the stack (EKS, GKE, EC2, S3, Lambda, CloudFormation,
+  BigQuery…). Multi-cloud roles are out. A passing mention is **allowed** if the stack is
+  predominantly Azure (few AWS/GCP mentions, Azure terms far outnumber them; thresholds in
+  `config/criteria.yaml`). The allowed mention is quoted as a watch-out.
+- Location: only London (on-site or hybrid) or remote within the UK. "Remote EMEA/Europe" is
+  out unless the UK is named.
+- Recruitment-agency postings (blocklist + phrases like "on behalf of our client"). In-house only.
+
+**Contract type:** both perm and contract (FTC too).
+**Pay:** Senior or above (senior, lead, principal, staff, head, manager) at any pay; otherwise
+stated pay must reach **£70k** a year or **£500/day** (top of a range counts). No salary stated
+→ kept and flagged "salary not stated".
+**Evidence:** every result quotes the line naming AKS and the line naming Terraform.
+**Live:** each role is confirmed open on its own page before sending. Each role is sent once.
+
+**Strong match** (instant alert): every rule above, AKS named (not inferred), no AWS/GCP
+mention at all, pay stated and at/above the floor, in-house.
+
+**Outputs:** daily 07:00 UK collect + strong-match alerts; weekly digest **Tuesday 08:00 UK**,
+strong matches first. Own plain look, no emoji. Recipient and admin addresses live in `.env`
+/ GitHub secrets only (`RECIPIENT_EMAIL`, `ADMIN_EMAIL`): this repo is public, so no address
+is committed. Own go-live switch `DEVOPS_RADAR_GO_LIVE` (Rachel's `RADAR_GO_LIVE` never applies).
+
+## Build phases (do in order; after each: pytest + dry run, commit, push to claude/devops-radar)
+
+1. ✅ Skeleton: copy + rename to `devops_radar`, DevOps job model and schema, config, CLI,
+   clock (07:00 daily / Tue 08:00 digest), plain templates, sample jobs, `--dry-run`.
+2. Matching engine (`matching.py`): AKS / Terraform evidence lines, AWS/GCP judgement, location,
+   seniority, pay parsing (£k, ranges, day rates), perm/contract, agency, watch-out, fit score.
+3. Target employers: Azure-heavy UK list → `discover` + `ats-detect` → coverage report.
+4. X-ray search with this radar's own budget (see below).
+5. Reed + Adzuna with DevOps fixtures (skipped with a warning if keys are missing).
+6. Liveness checker (fetch each role's own page) + sent record.
+7. Email polish; `devops-radar test-email` to ADMIN_EMAIL.
+8. After Tom approves the test and says "go live": GitHub Actions schedule (repo-root
+   `.github/workflows/`, `working-directory: devops-radar`), timezone guard, DB committed back.
+
+## Working agreement
+- **All email stays `--dry-run` until Tom says "go live".** Send him a test first.
+- Set up the schedule only after Tom has approved the test email.
+- Never scrape LinkedIn or Indeed. Respect robots.txt, ~1 request/second per domain, honest
+  User-Agent (`DevOpsJobRadar/0.1`).
+- One failing source must never kill a run: catch, log to `runs`, carry on.
+- Never commit secrets; keys go in `params=`/`auth=`, never in a URL string.
+- Tests never touch the network (`tests/conftest.py` blocks sockets). Save real responses as
+  fixtures. The ATS fixtures copied from Rachel's radar hold account-manager roles; reader tests
+  parse them with `conftest.RECORDED_FAMILY`.
+
+## SerpApi budget (shared key)
+`SERPAPI_KEY` is shared with Rachel's radar (free plan, 250 searches/month). This radar:
+- spends at most **40 searches a month** (`search_xray.monthly_budget`), counted in its own DB;
+- never searches when the account has 15 + margin or fewer left (Rachel's reserve is 15);
+- a dry run still spends searches.
+Rachel's radar paces itself on what the account has left, so every search here slightly
+shrinks her daily share; keep this budget small.
+
+## Layout notes
+- Lives in `devops-radar/` of the `tfern-orb` repo. Package `devops_radar`, command
+  `devops-radar` (so it can sit in the same Python env as Rachel's `radar`).
+- `data/radar.db` is committed on purpose (root `.gitignore` ignores `data/`; the local one
+  re-includes it).
+- Run: `pip install -e .[dev]`, then `devops-radar --help`; tests: `pytest` from this folder.

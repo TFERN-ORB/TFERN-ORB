@@ -1,0 +1,108 @@
+# Recruitment-agency postings are out: in-house employers only (brief, 2026-12-11).
+# Matched against the employer name: "Hays" catches "Hays Specialist Recruitment" but not
+# "Hays Travel" (see filters._is_agency_name).
+recruitment_agencies:
+  # Named in the brief
+  - Hays
+  - Harvey Nash
+  - Hamilton Barnes
+  # Cloud / Microsoft-stack specialists (very active on AKS and Azure roles)
+  - Nigel Frank
+  - Nigel Frank International
+  - Jefferson Frank
+  - Tenth Revolution Group
+  - Frank Recruitment Group
+  - Mason Frank
+  - Computer Futures
+  - Real Staffing
+  - Progressive Recruitment
+  - SThree
+  - Huxley
+  # General UK tech recruiters
+  - Lorien
+  - La Fosse
+  - Understanding Recruitment
+  - Explore Group
+  - Oliver Bernard
+  - Opus Recruitment Solutions
+  - Searchability
+  - Burns Sheehan
+  - Venquis
+  - Trust In SODA
+  - Xpertise Recruitment
+  - Cathcart Technology
+  - Hunter Bond
+  - Montash
+  - Haybrook IT
+  - Templeton & Partners
+  - Spectrum IT
+  - Spectrum IT Recruitment
+  - Salt
+  - Talent International
+  - Square One Resources
+  - Primus Connect
+  - Akkodis
+  - Modis
+  - Experis
+  - Gravitas Recruitment
+  - Gravitas Recruitment Group
+  - Method Resourcing
+  - Corriculo
+  - Corriculo Recruitment
+  - McGregor Boyall
+  - Formula Recruitment
+  - Damia Group
+  - Stackstudio
+  - Datatech Analytics
+  - ECOM Recruitment
+  - Rullion
+  - Sanderson
+  - Sanderson Recruitment
+  - Matchtech
+  - Network IT
+  - Opus
+  - Ampstek
+  - Jumar Solutions
+  - Adecco
+  - Manpower
+  - Randstad
+  - Robert Half
+  - Robert Walters
+  - Michael Page
+  - Page Personnel
+  - PageGroup
+  - Morgan McKinley
+  - Reed Specialist Recruitment
+  - Reed Recruitment
+  - Reed Technology
+  - Kforce
+  - Totaljobs
+  - CV-Library
+  - Jobserve
+
+# Phrases that mark an agency ad, whatever the poster's name. Whole words, lower case.
+recruitment_phrases:
+  - on behalf of our client
+  - on behalf of my client
+  - my client
+  - our client is
+  - our client are
+  - our client, a
+  - our client has
+  - we are recruiting for
+  - we are partnering with
+  - we're partnering with
+  - i am recruiting
+  - i'm recruiting
+  - exclusively partnering
+  - recruitment agency
+  - employment agency
+  - acting as an employment
+  - acting as an employment agency
+  - acting as an employment business
+  - employment business
+
+# Not used for this radar (Rachel's creative-agency rule). Kept empty so the shared filter code
+# needs no change.
+creative_agency_markers: []
+agency_exception_markers: []

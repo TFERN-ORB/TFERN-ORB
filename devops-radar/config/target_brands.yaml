@@ -1,0 +1,8 @@
+# Azure-heavy UK employers -> job system (ATS). Filled in phase 3 with `devops-radar discover`
+# and `devops-radar ats-detect`; each slug is checked by hand (guesses often hit a DIFFERENT
+# company with the same name).
+# ats values: greenhouse | greenhouse_eu | lever | lever_eu | ashby | workable | smartrecruiters |
+#             workday | teamtailor | personio | recruitee | successfactors | oracle | custom | unknown
+# sector = employer category: microsoft_partner | consultancy | public_sector | fintech |
+#          financial_services | retail | media | health | energy | other
+[]

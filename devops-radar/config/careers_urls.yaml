@@ -1,0 +1,4 @@
+# Careers URLs for brands whose job system isn't known yet (used by `devops-radar ats-detect`).
+# A brand's own `careers_url` in target_brands.yaml wins over this file.
+# source: manual = entered by hand; search = found with one SerpApi search (`--lookup N`).
+{}

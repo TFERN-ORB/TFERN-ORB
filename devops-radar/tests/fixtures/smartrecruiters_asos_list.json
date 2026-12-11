@@ -1,0 +1,202 @@
+{
+ "offset": 0,
+ "limit": 100,
+ "totalFound": 2,
+ "content": [
+  {
+   "id": "744000166034489",
+   "name": "Buying Assistant",
+   "uuid": "770c7f65-e3b5-4c9c-9d56-c894449747bb",
+   "jobAdId": "2a3c75e0-8a50-48c9-b5bc-4884e17888ad",
+   "defaultJobAd": true,
+   "refNumber": "REF5856P",
+   "company": {
+    "identifier": "ASOS",
+    "name": "ASOS"
+   },
+   "releasedDate": "2026-12-08T17:31:33.273Z",
+   "location": {
+    "city": "London",
+    "region": "England",
+    "country": "gb",
+    "address": "Hampstead Road",
+    "postalCode": "NW1 7FB",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "London, England, United Kingdom"
+   },
+   "industry": {
+    "id": "retail",
+    "label": "Retail"
+   },
+   "department": {
+    "id": "6568331",
+    "label": "Product"
+   },
+   "function": {
+    "id": "general_business",
+    "label": "General Business"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "associate",
+    "label": "Associate"
+   },
+   "customField": [
+    {
+     "fieldId": "6228c0d3c08d735635024224",
+     "fieldLabel": "Location",
+     "valueId": "GLH - 37",
+     "valueLabel": "GLH - 37"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "gb",
+     "valueLabel": "United Kingdom"
+    },
+    {
+     "fieldId": "6228cfa9a2e96a0438a7b853",
+     "fieldLabel": "Sub Department / Domain",
+     "valueId": "3014ec0e-2806-4db1-b35e-6de0c4ab8541",
+     "valueLabel": "ASOS Design WW"
+    },
+    {
+     "fieldId": "6228c8344bb15e58f4d30703",
+     "fieldLabel": "Contract Type",
+     "valueId": "5c848408-12fb-487c-aee5-92d0ae2a6902",
+     "valueLabel": "Permanent"
+    },
+    {
+     "fieldId": "61b1cf287630c42019e23ae5",
+     "fieldLabel": "Department",
+     "valueId": "6568331",
+     "valueLabel": "Product"
+    },
+    {
+     "fieldId": "61b1cf287630c42019e23ae4",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "ASOS"
+    },
+    {
+     "fieldId": "6228c117312e6c6f845be778",
+     "fieldLabel": "Worker Type",
+     "valueId": "d17acb2a-691f-4abe-9286-f4b29ada0a64",
+     "valueLabel": "Employee (Fixed Term or Permanent)"
+    },
+    {
+     "fieldId": "6228c7b4862b981bb37663e1",
+     "fieldLabel": "Career Level",
+     "valueId": "ed3e2676-040f-4df8-a0b6-c56a3306f322",
+     "valueLabel": "Core"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/asos/postings/744000166034489",
+   "language": {
+    "code": "en-GB",
+    "label": "English (UK)",
+    "labelNative": "English (UK)"
+   },
+   "unpublishOn": "2026-12-10T00:00:00.000Z"
+  },
+  {
+   "id": "744000164844732",
+   "name": "Account Management Assistant (ASOS Partner Fulfilment)",
+   "uuid": "3e0e5dfa-d468-4bca-954c-f8e42c7091ec",
+   "jobAdId": "04fbf46f-f6fd-4e41-a090-82cb2ba16f92",
+   "defaultJobAd": true,
+   "refNumber": "REF6514E",
+   "company": {
+    "identifier": "ASOS",
+    "name": "ASOS"
+   },
+   "releasedDate": "2026-12-02T16:56:17.775Z",
+   "location": {
+    "city": "London",
+    "region": "England",
+    "country": "gb",
+    "address": "Hampstead Road",
+    "postalCode": "NW1 7FB",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "London, England, United Kingdom"
+   },
+   "industry": {
+    "id": "retail",
+    "label": "Retail"
+   },
+   "department": {
+    "id": "6568331",
+    "label": "Product"
+   },
+   "function": {
+    "id": "general_business",
+    "label": "General Business"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "associate",
+    "label": "Associate"
+   },
+   "customField": [
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "gb",
+     "valueLabel": "United Kingdom"
+    },
+    {
+     "fieldId": "6228cfa9a2e96a0438a7b853",
+     "fieldLabel": "Sub Department / Domain",
+     "valueId": "d5f5cef3-0058-43b6-817c-f5747e05ada6",
+     "valueLabel": "Partner Brands"
+    },
+    {
+     "fieldId": "6228c8344bb15e58f4d30703",
+     "fieldLabel": "Contract Type",
+     "valueId": "5c848408-12fb-487c-aee5-92d0ae2a6902",
+     "valueLabel": "Permanent"
+    },
+    {
+     "fieldId": "61b1cf287630c42019e23ae5",
+     "fieldLabel": "Department",
+     "valueId": "6568331",
+     "valueLabel": "Product"
+    },
+    {
+     "fieldId": "61b1cf287630c42019e23ae4",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "ASOS"
+    },
+    {
+     "fieldId": "6228c117312e6c6f845be778",
+     "fieldLabel": "Worker Type",
+     "valueId": "d17acb2a-691f-4abe-9286-f4b29ada0a64",
+     "valueLabel": "Employee (Fixed Term or Permanent)"
+    },
+    {
+     "fieldId": "6228c7b4862b981bb37663e1",
+     "fieldLabel": "Career Level",
+     "valueId": "ed3e2676-040f-4df8-a0b6-c56a3306f322",
+     "valueLabel": "Core"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/asos/postings/744000164844732",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  }
+ ]
+}
