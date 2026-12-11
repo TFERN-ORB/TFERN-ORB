@@ -138,7 +138,9 @@ def xcfg(cfg, monkeypatch):
                                   "sites": ["job-boards.greenhouse.io"],
                                   "term_groups": [["account manager", "client success"]]}
     cfg.criteria["title_family"] = RECORDED_FAMILY     # the saved board holds AM roles
-    cfg.brands.append({"name": "Beauhurst", "ats": "greenhouse", "slug": "beauhurst", "sector": "other"})
+    # The saved search hits are fixed: only Beauhurst counts as a target brand here, whatever
+    # the real target list holds (Modulr is on it since 2026-12-11).
+    cfg.brands = [{"name": "Beauhurst", "ats": "greenhouse", "slug": "beauhurst", "sector": "other"}]
     return cfg
 
 
