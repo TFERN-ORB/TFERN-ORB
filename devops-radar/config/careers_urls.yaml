@@ -1,4 +1,120 @@
 # Careers URLs for brands whose job system isn't known yet (used by `devops-radar ats-detect`).
 # A brand's own `careers_url` in target_brands.yaml wins over this file.
-# source: manual = entered by hand; search = found with one SerpApi search (`--lookup N`).
-{}
+# source: manual = entered by hand (2026-12-11; some are homepages); search = found with one SerpApi search (`--lookup N`).
+Version 1: {source: manual, url: 'https://www.version1.com/careers/'}
+Kainos: {source: manual, url: 'https://careers.kainos.com/'}
+Endava: {source: manual, url: 'https://careers.endava.com/'}
+Avanade: {source: manual, url: 'https://careers.avanade.com/'}
+Cloud Direct: {source: manual, url: 'https://www.clouddirect.net/careers/'}
+Advania: {source: manual, url: 'https://www.advania.co.uk/careers/'}
+Ultima: {source: manual, url: 'https://www.ultima.com/careers'}
+Transparity: {source: manual, url: 'https://www.transparity.com/careers/'}
+Coeo: {source: manual, url: 'https://www.coeo.com/careers/'}
+ANS: {source: manual, url: 'https://www.ans.co.uk/careers/'}
+Synextra: {source: manual, url: 'https://www.synextra.co.uk/careers/'}
+Content+Cloud: {source: manual, url: 'https://www.contentandcloud.com/careers/'}
+Nasstar: {source: manual, url: 'https://www.nasstar.com/careers/'}
+Ensono: {source: manual, url: 'https://www.ensono.com/careers/'}
+BJSS: {source: manual, url: 'https://www.bjss.com/careers'}
+Answer Digital: {source: manual, url: 'https://answerdigital.com/careers/'}
+Hippo Digital: {source: manual, url: 'https://hippodigital.co.uk/careers/'}
+Equal Experts: {source: manual, url: 'https://www.equalexperts.com/careers/'}
+Contino: {source: manual, url: 'https://www.contino.io/careers'}
+Appvia: {source: manual, url: 'https://www.appvia.io/careers'}
+LiveWyer: {source: manual, url: 'https://livewyer.io/careers/'}
+Mesh-AI: {source: manual, url: 'https://www.mesh-ai.com/careers'}
+Ten10: {source: manual, url: 'https://ten10.com/careers/'}
+Sopra Steria: {source: manual, url: 'https://careers.soprasteria.co.uk/'}
+Capgemini: {source: manual, url: 'https://www.capgemini.com/gb-en/careers/'}
+Kubrick: {source: manual, url: 'https://www.kubrickgroup.com/careers'}
+Infinity Works: {source: manual, url: 'https://www.infinityworks.com/careers/'}
+Softcat: {source: manual, url: 'https://www.softcat.com/careers'}
+Bytes: {source: manual, url: 'https://www.bytes.co.uk/careers'}
+Computacenter: {source: manual, url: 'https://careers.computacenter.com/'}
+CDW: {source: manual, url: 'https://www.cdw.com/content/cdw/en/careers.html'}
+Crayon: {source: manual, url: 'https://www.crayon.com/careers/'}
+Quorum Cyber: {source: manual, url: 'https://www.quorumcyber.com/careers/'}
+London Stock Exchange Group: {source: manual, url: 'https://www.lseg.com/en/careers'}
+Schroders: {source: manual, url: 'https://www.schroders.com/en/global/individual/careers/'}
+M&G: {source: manual, url: 'https://www.mandgplc.com/careers'}
+abrdn: {source: manual, url: 'https://www.abrdn.com/en-gb/corporate/careers'}
+Phoenix Group: {source: manual, url: 'https://www.thephoenixgroup.com/careers'}
+Legal & General: {source: manual, url: 'https://www.legalandgeneralgroup.com/careers/'}
+Aviva: {source: manual, url: 'https://careers.aviva.co.uk/'}
+Nationwide Building Society: {source: manual, url: 'https://careers.nationwide.co.uk/'}
+Coventry Building Society: {source: manual, url: 'https://careers.coventrybuildingsociety.co.uk/'}
+Hargreaves Lansdown: {source: manual, url: 'https://www.hl.co.uk/about-us/careers'}
+Investec: {source: manual, url: 'https://www.investec.com/en_gb/careers.html'}
+Rathbones: {source: manual, url: 'https://www.rathbones.com/careers'}
+Man Group: {source: manual, url: 'https://www.man.com/careers'}
+Marshall Wace: {source: manual, url: 'https://www.mwam.com/careers/'}
+Hiscox: {source: manual, url: 'https://careers.hiscox.com/'}
+Beazley: {source: manual, url: 'https://www.beazley.com/en/careers'}
+Lloyd's of London: {source: manual, url: 'https://www.lloyds.com/about-lloyds/careers'}
+Admiral: {source: manual, url: 'https://admiraljobs.co.uk/'}
+Direct Line Group: {source: manual, url: 'https://www.directlinegroup.co.uk/en/careers.html'}
+WTW: {source: manual, url: 'https://careers.wtwco.com/'}
+Howden: {source: manual, url: 'https://www.howdengroupholdings.com/careers'}
+Bank of England: {source: manual, url: 'https://www.bankofengland.co.uk/careers'}
+Financial Conduct Authority: {source: manual, url: 'https://www.fca.org.uk/careers'}
+Allica Bank: {source: manual, url: 'https://www.allica.bank/careers'}
+Atom bank: {source: manual, url: 'https://www.atombank.co.uk/careers/'}
+Ebury: {source: manual, url: 'https://careers.ebury.com/'}
+Paysafe: {source: manual, url: 'https://www.paysafe.com/en/careers/'}
+Moneybox: {source: manual, url: 'https://www.moneyboxapp.com/careers/'}
+Kroo: {source: manual, url: 'https://kroo.com/careers'}
+Clear Junction: {source: manual, url: 'https://clearjunction.com/careers/'}
+Chip: {source: manual, url: 'https://www.getchip.uk/careers'}
+Zilch: {source: manual, url: 'https://www.zilch.com/uk/careers/'}
+Flagstone: {source: manual, url: 'https://www.flagstoneim.com/careers'}
+Smart Pension: {source: manual, url: 'https://www.smart.co/careers'}
+PensionBee: {source: manual, url: 'https://www.pensionbee.com/careers'}
+Lendable: {source: manual, url: 'https://www.lendable.co.uk/careers'}
+Experian: {source: manual, url: 'https://jobs.experian.com/'}
+Marks & Spencer: {source: manual, url: 'https://jobs.marksandspencer.com/'}
+ASOS: {source: manual, url: 'https://www.asoscareers.com/'}
+Tesco: {source: manual, url: 'https://www.tesco-careers.com/'}
+Boots: {source: manual, url: 'https://www.boots.jobs/'}
+Asda: {source: manual, url: 'https://www.asda.jobs/'}
+Currys: {source: manual, url: 'https://www.currysjobs.com/'}
+The Very Group: {source: manual, url: 'https://careers.theverygroup.com/'}
+Holland & Barrett: {source: manual, url: 'https://careers.hollandandbarrett.com/'}
+Whitbread: {source: manual, url: 'https://www.whitbreadcareers.com/'}
+Frasers Group: {source: manual, url: 'https://careers.frasers.group/'}
+Rolls-Royce: {source: manual, url: 'https://careers.rolls-royce.com/'}
+National Grid: {source: manual, url: 'https://careers.nationalgrid.com/'}
+SSE: {source: manual, url: 'https://careers.sse.com/'}
+Shell: {source: manual, url: 'https://www.shell.co.uk/careers.html'}
+Centrica: {source: manual, url: 'https://www.centrica.com/careers/'}
+Thames Water: {source: manual, url: 'https://jobs.thameswater.co.uk/'}
+Severn Trent: {source: manual, url: 'https://careers.severntrent.com/'}
+Elexon: {source: manual, url: 'https://www.elexon.co.uk/about/careers/'}
+Kraken: {source: manual, url: 'https://kraken.tech/careers'}
+Transport for London: {source: manual, url: 'https://tfl.gov.uk/corporate/careers/'}
+Network Rail: {source: manual, url: 'https://www.networkrail.co.uk/careers/'}
+Ordnance Survey: {source: manual, url: 'https://www.ordnancesurvey.co.uk/careers'}
+Met Office: {source: manual, url: 'https://careers.metoffice.gov.uk/'}
+UK Health Security Agency: {source: manual, url: 'https://www.gov.uk/government/organisations/uk-health-security-agency/about/recruitment'}
+NHS England: {source: manual, url: 'https://www.england.nhs.uk/about/working-for/'}
+Mott MacDonald: {source: manual, url: 'https://www.mottmac.com/careers'}
+Arup: {source: manual, url: 'https://www.arup.com/careers/'}
+AtkinsRéalis: {source: manual, url: 'https://careers.atkinsrealis.com/'}
+Bupa: {source: manual, url: 'https://careers.bupa.co.uk/'}
+Vitality: {source: manual, url: 'https://careers.vitality.co.uk/'}
+Cera: {source: manual, url: 'https://ceracare.co.uk/careers'}
+Huma: {source: manual, url: 'https://www.huma.com/careers'}
+Babylon: {source: manual, url: 'https://www.babylonhealth.com/careers'}
+IRIS Software Group: {source: manual, url: 'https://www.iris.co.uk/careers/'}
+The Access Group: {source: manual, url: 'https://www.theaccessgroup.com/en-gb/careers/'}
+Advanced: {source: manual, url: 'https://www.oneadvanced.com/careers/'}
+Civica: {source: manual, url: 'https://www.civica.com/en-gb/careers/'}
+Zellis: {source: manual, url: 'https://www.zellis.com/careers/'}
+Sage: {source: manual, url: 'https://www.sage.com/en-gb/company/careers/'}
+Unit4: {source: manual, url: 'https://www.unit4.com/careers'}
+ITV: {source: manual, url: 'https://careers.itv.com/'}
+BBC: {source: manual, url: 'https://careers.bbc.co.uk/'}
+Sky: {source: manual, url: 'https://careers.sky.com/'}
+Channel 4: {source: manual, url: 'https://careers.channel4.com/'}
+Hays: {source: manual, url: 'https://www.haysplc.com/careers'}
+Capita: {source: manual, url: 'https://www.capita.com/careers'}
+Jet2: {source: manual, url: 'https://www.jet2careers.com/'}

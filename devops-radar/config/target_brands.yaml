@@ -5,4 +5,120 @@
 #             workday | teamtailor | personio | recruitee | successfactors | oracle | custom | unknown
 # sector = employer category: microsoft_partner | consultancy | public_sector | fintech |
 #          financial_services | retail | media | health | energy | other
-[]
+- {name: "Version 1", ats: unknown, sector: microsoft_partner}
+- {name: "Kainos", ats: unknown, sector: microsoft_partner}
+- {name: "Endava", ats: unknown, sector: consultancy}
+- {name: "Avanade", ats: unknown, sector: microsoft_partner}
+- {name: "Cloud Direct", ats: unknown, sector: microsoft_partner}
+- {name: "Advania", ats: unknown, sector: microsoft_partner}
+- {name: "Ultima", ats: unknown, sector: microsoft_partner}
+- {name: "Transparity", ats: unknown, sector: microsoft_partner}
+- {name: "Coeo", ats: unknown, sector: microsoft_partner}
+- {name: "ANS", ats: unknown, sector: microsoft_partner}
+- {name: "Synextra", ats: unknown, sector: microsoft_partner}
+- {name: "Content+Cloud", ats: unknown, sector: microsoft_partner}
+- {name: "Nasstar", ats: unknown, sector: microsoft_partner}
+- {name: "Ensono", ats: unknown, sector: consultancy}
+- {name: "BJSS", ats: unknown, sector: consultancy}
+- {name: "Answer Digital", ats: unknown, sector: consultancy}
+- {name: "Hippo Digital", ats: unknown, sector: consultancy}
+- {name: "Equal Experts", ats: unknown, sector: consultancy}
+- {name: "Contino", ats: unknown, sector: consultancy}
+- {name: "Appvia", ats: unknown, sector: consultancy}
+- {name: "LiveWyer", ats: unknown, sector: consultancy}
+- {name: "Mesh-AI", ats: unknown, sector: consultancy}
+- {name: "Ten10", ats: unknown, sector: consultancy}
+- {name: "Sopra Steria", ats: unknown, sector: consultancy}
+- {name: "Capgemini", ats: unknown, sector: consultancy}
+- {name: "Kubrick", ats: unknown, sector: consultancy}
+- {name: "Infinity Works", ats: unknown, sector: consultancy}
+- {name: "Softcat", ats: unknown, sector: microsoft_partner}
+- {name: "Bytes", ats: unknown, sector: microsoft_partner}
+- {name: "Computacenter", ats: unknown, sector: microsoft_partner}
+- {name: "CDW", ats: unknown, sector: microsoft_partner}
+- {name: "Crayon", ats: unknown, sector: microsoft_partner}
+- {name: "Quorum Cyber", ats: unknown, sector: microsoft_partner}
+- {name: "London Stock Exchange Group", ats: unknown, sector: financial_services}
+- {name: "Schroders", ats: unknown, sector: financial_services}
+- {name: "M&G", ats: unknown, sector: financial_services}
+- {name: "abrdn", ats: unknown, sector: financial_services}
+- {name: "Phoenix Group", ats: unknown, sector: financial_services}
+- {name: "Legal & General", ats: unknown, sector: financial_services}
+- {name: "Aviva", ats: unknown, sector: financial_services}
+- {name: "Nationwide Building Society", ats: unknown, sector: financial_services}
+- {name: "Coventry Building Society", ats: unknown, sector: financial_services}
+- {name: "Hargreaves Lansdown", ats: unknown, sector: financial_services}
+- {name: "Investec", ats: unknown, sector: financial_services}
+- {name: "Rathbones", ats: unknown, sector: financial_services}
+- {name: "Man Group", ats: unknown, sector: financial_services}
+- {name: "Marshall Wace", ats: unknown, sector: financial_services}
+- {name: "Hiscox", ats: unknown, sector: financial_services}
+- {name: "Beazley", ats: unknown, sector: financial_services}
+- {name: "Lloyd's of London", ats: unknown, sector: financial_services}
+- {name: "Admiral", ats: unknown, sector: financial_services}
+- {name: "Direct Line Group", ats: unknown, sector: financial_services}
+- {name: "WTW", ats: unknown, sector: financial_services}
+- {name: "Howden", ats: unknown, sector: financial_services}
+- {name: "Bank of England", ats: unknown, sector: public_sector}
+- {name: "Financial Conduct Authority", ats: unknown, sector: public_sector}
+- {name: "Allica Bank", ats: unknown, sector: fintech}
+- {name: "Atom bank", ats: unknown, sector: fintech}
+- {name: "Ebury", ats: unknown, sector: fintech}
+- {name: "Paysafe", ats: unknown, sector: fintech}
+- {name: "Moneybox", ats: unknown, sector: fintech}
+- {name: "Kroo", ats: unknown, sector: fintech}
+- {name: "Clear Junction", ats: unknown, sector: fintech}
+- {name: "Chip", ats: unknown, sector: fintech}
+- {name: "Zilch", ats: unknown, sector: fintech}
+- {name: "Flagstone", ats: unknown, sector: fintech}
+- {name: "Smart Pension", ats: unknown, sector: fintech}
+- {name: "PensionBee", ats: unknown, sector: fintech}
+- {name: "Lendable", ats: unknown, sector: fintech}
+- {name: "Experian", ats: unknown, sector: financial_services}
+- {name: "Marks & Spencer", ats: unknown, sector: retail}
+- {name: "ASOS", ats: unknown, sector: retail}
+- {name: "Tesco", ats: unknown, sector: retail}
+- {name: "Boots", ats: unknown, sector: retail}
+- {name: "Asda", ats: unknown, sector: retail}
+- {name: "Currys", ats: unknown, sector: retail}
+- {name: "The Very Group", ats: unknown, sector: retail}
+- {name: "Holland & Barrett", ats: unknown, sector: retail}
+- {name: "Whitbread", ats: unknown, sector: retail}
+- {name: "Frasers Group", ats: unknown, sector: retail}
+- {name: "Rolls-Royce", ats: unknown, sector: other}
+- {name: "National Grid", ats: unknown, sector: energy}
+- {name: "SSE", ats: unknown, sector: energy}
+- {name: "Shell", ats: unknown, sector: energy}
+- {name: "Centrica", ats: unknown, sector: energy}
+- {name: "Thames Water", ats: unknown, sector: energy}
+- {name: "Severn Trent", ats: unknown, sector: energy}
+- {name: "Elexon", ats: unknown, sector: energy}
+- {name: "Kraken", ats: unknown, sector: energy}
+- {name: "Transport for London", ats: unknown, sector: public_sector}
+- {name: "Network Rail", ats: unknown, sector: public_sector}
+- {name: "Ordnance Survey", ats: unknown, sector: public_sector}
+- {name: "Met Office", ats: unknown, sector: public_sector}
+- {name: "UK Health Security Agency", ats: unknown, sector: public_sector}
+- {name: "NHS England", ats: unknown, sector: public_sector}
+- {name: "Mott MacDonald", ats: unknown, sector: other}
+- {name: "Arup", ats: unknown, sector: other}
+- {name: "AtkinsR\u00e9alis", ats: unknown, sector: other}
+- {name: "Bupa", ats: unknown, sector: health}
+- {name: "Vitality", ats: unknown, sector: health}
+- {name: "Cera", ats: unknown, sector: health}
+- {name: "Huma", ats: unknown, sector: health}
+- {name: "Babylon", ats: unknown, sector: health}
+- {name: "IRIS Software Group", ats: unknown, sector: other}
+- {name: "The Access Group", ats: unknown, sector: other}
+- {name: "Advanced", ats: unknown, sector: other}
+- {name: "Civica", ats: unknown, sector: other}
+- {name: "Zellis", ats: unknown, sector: other}
+- {name: "Sage", ats: unknown, sector: other}
+- {name: "Unit4", ats: unknown, sector: other}
+- {name: "ITV", ats: unknown, sector: media}
+- {name: "BBC", ats: unknown, sector: media}
+- {name: "Sky", ats: unknown, sector: media}
+- {name: "Channel 4", ats: unknown, sector: media}
+- {name: "Hays", ats: unknown, sector: other}
+- {name: "Capita", ats: unknown, sector: consultancy}
+- {name: "Jet2", ats: unknown, sector: other}
