@@ -9,9 +9,9 @@ from typing import Any
 import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-CONFIG_DIR = Path(os.environ.get("RADAR_CONFIG_DIR", PROJECT_ROOT / "config"))
-DEFAULT_DB = Path(os.environ.get("RADAR_DB", PROJECT_ROOT / "data" / "devops_radar.db"))
-DEFAULT_OUT = Path(os.environ.get("RADAR_OUT", PROJECT_ROOT / "out"))
+CONFIG_DIR = Path(os.environ.get("DEVOPS_RADAR_CONFIG_DIR", PROJECT_ROOT / "config"))
+DEFAULT_DB = Path(os.environ.get("DEVOPS_RADAR_DB", PROJECT_ROOT / "data" / "radar.db"))
+DEFAULT_OUT = Path(os.environ.get("DEVOPS_RADAR_OUT", PROJECT_ROOT / "out"))
 
 
 def _load(name: str, config_dir: Path) -> Any:
