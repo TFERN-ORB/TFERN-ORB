@@ -85,10 +85,9 @@ aks_inferred_min_azure: 3
 kubernetes_terms: [kubernetes, k8s]
 terraform_terms: [terraform]
 
-# Terms that show Azure (counted to judge whether the stack is predominantly Azure).
+# Terms that show Azure (counted, with AKS, to judge whether the stack is predominantly Azure).
 azure_terms:
   - azure
-  - aks
   - entra
   - azure ad
   - bicep

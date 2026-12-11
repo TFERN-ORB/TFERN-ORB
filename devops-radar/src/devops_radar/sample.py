@@ -69,5 +69,7 @@ def sample_jobs(today: date) -> list[Job]:
             title="[SAMPLE] Platform Engineer", employer="Example Cloud Recruiters",
             url="https://example.com/jobs/agency-5", location_raw="London", work_pattern="hybrid",
             salary_min=80000, salary_stated=True, salary_period="annual",
+            description_text="We are recruiting on behalf of our client, a fintech running AKS "
+                             "and Terraform on Azure. London, hybrid. £80,000.",
             rejected_reason="agency phrase: 'on behalf of our client'"),
     ]

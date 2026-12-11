@@ -8,6 +8,7 @@ from devops_radar.clock import london_now
 from devops_radar.config import Config
 from devops_radar.emailer import Digest, Sender, render_alert, render_digest
 from devops_radar.filters import apply_rule_filter, is_strong_match
+from devops_radar.matching import evaluate
 from devops_radar.models import normalise_employer
 from devops_radar.sources import SourceContext, enabled_sources, load_all
 
@@ -42,13 +43,16 @@ def collect(store: Store, cfg: Config, ctx: SourceContext) -> tuple[dict, dict]:
 
 
 def refresh_matches(store: Store, cfg: Config) -> int:
-    """Recompute is_strong_match from current fields. Returns how many are strong."""
+    """Re-judge every role that isn't closed (matching.evaluate: title, agency, AKS/Terraform
+    evidence, AWS/GCP, location, pay, contract), then its strong-match flag. Rules changed in
+    config apply to everything stored. Returns how many live roles are strong matches."""
     n = 0
     for job in store.query("status != 'closed'"):
-        flag = is_strong_match(job, cfg.criteria)
-        n += int(flag)
-        if flag != job.is_strong_match:
-            job.is_strong_match = flag
+        before = job.model_dump()
+        evaluate(job, cfg)
+        job.is_strong_match = is_strong_match(job, cfg.criteria)
+        n += int(job.is_strong_match and job.status == "live")
+        if job.model_dump() != before:
             store.save(job)
     return n
 

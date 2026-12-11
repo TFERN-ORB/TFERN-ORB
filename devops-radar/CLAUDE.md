@@ -32,6 +32,11 @@ stated pay must reach **£70k** a year or **£500/day** (top of a range counts).
 **Evidence:** every result quotes the line naming AKS and the line naming Terraform.
 **Live:** each role is confirmed open on its own page before sending. Each role is sent once.
 
+**AWS/GCP judgement** (`matching.judge_clouds`): out if multi-cloud wording, or an AWS/GCP line
+reads as a requirement (in the line or under a Requirements/Essential header, unless it is in a
+nice-to-have line/section or an "Azure or AWS" alternative), or more than 2 mentions, or Azure
+mentions under 3x the AWS/GCP ones. Adjacent terms ("AWS Lambda") count once.
+
 **Strong match** (instant alert): every rule above, AKS named (not inferred), no AWS/GCP
 mention at all, pay stated and at/above the floor, in-house.
 
@@ -44,8 +49,11 @@ is committed. Own go-live switch `DEVOPS_RADAR_GO_LIVE` (Rachel's `RADAR_GO_LIVE
 
 1. ✅ Skeleton: copy + rename to `devops_radar`, DevOps job model and schema, config, CLI,
    clock (07:00 daily / Tue 08:00 digest), plain templates, sample jobs, `--dry-run`.
-2. Matching engine (`matching.py`): AKS / Terraform evidence lines, AWS/GCP judgement, location,
+2. ✅ Matching engine (`matching.py`): AKS / Terraform evidence lines, AWS/GCP judgement, location,
    seniority, pay parsing (£k, ranges, day rates), perm/contract, agency, watch-out, fit score.
+   `pipeline.refresh_matches` re-judges every non-closed role each run. Tested on adverts
+   written in the style of real ones (tests/test_matching.py); real saved adverts come with
+   phase 3 (this session's network blocked the ATS APIs, 2026-12-11).
 3. Target employers: Azure-heavy UK list → `discover` + `ats-detect` → coverage report.
 4. X-ray search with this radar's own budget (see below).
 5. Reed + Adzuna with DevOps fixtures (skipped with a warning if keys are missing).
