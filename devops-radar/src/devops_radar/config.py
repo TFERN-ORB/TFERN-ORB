@@ -25,6 +25,7 @@ class Config:
     brands: list[dict[str, Any]]
     blocklist: dict[str, list[str]]
     sources: dict[str, Any]
+    excluded: dict[str, list[str]] = field(default_factory=dict)
     config_dir: Path = field(default=CONFIG_DIR)
 
     @classmethod
@@ -35,8 +36,17 @@ class Config:
             brands=_load("target_brands.yaml", d) or [],
             blocklist=_load("agency_blocklist.yaml", d),
             sources=_load("sources.yaml", d),
+            excluded=(_load("excluded_employers.yaml", d) or {}) if (d / "excluded_employers.yaml").exists() else {},
             config_dir=d,
         )
+
+    def brand(self, employer: str) -> dict[str, Any]:
+        """The target_brands.yaml entry for this employer name ({} if none)."""
+        from devops_radar.models import normalise_employer
+
+        if not hasattr(self, "_brand_index"):
+            self._brand_index = {normalise_employer(b["name"]): b for b in self.brands}
+        return self._brand_index.get(normalise_employer(employer), {})
 
     def source_enabled(self, name: str) -> bool:
         return bool((self.sources.get(name) or {}).get("enabled"))

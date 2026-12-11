@@ -32,7 +32,7 @@ _env.filters["nice_date"] = lambda d: f"{d:%a} {d.day} {d:%b %Y}" if d else ""
 # Employer category -> label on the card (target_brands.yaml `sector`).
 _SECTORS = {
     "microsoft_partner": "Microsoft partner", "consultancy": "Consultancy",
-    "public_sector": "Public sector", "fintech": "Fintech",
+    "public_sector": "Public sector", "fintech": "Fintech", "payments": "Payments",
     "financial_services": "Financial services", "retail": "Retail", "media": "Media",
     "health": "Health", "energy": "Energy",
 }

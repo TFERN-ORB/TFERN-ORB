@@ -6,6 +6,7 @@
     </div>
     <div style="font-size:19px;font-weight:700;margin-top:4px;line-height:1.3;"><a href="{{ job.url }}" style="color:#13202f;text-decoration:none;">{{ job.title }}</a></div>
     <div style="font-size:15px;color:#3d4b5c;margin-top:3px;">{{ job.employer }}</div>
+    {% if job.fit_reason %}<div style="font-size:13px;font-weight:700;color:#1d7a46;margin-top:4px;">{{ job.fit_reason }}</div>{% endif %}
     <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:10px;font-size:14px;color:#3d4b5c;line-height:1.6;">
       <tr><td style="padding-right:12px;color:#6b7a8c;">Location</td><td>{{ job.location_raw or "Not stated" }}{% if (job.work_pattern|pattern_label|lower) not in (job.location_raw|lower) %} &middot; {{ job.work_pattern|pattern_label }}{% endif %}</td></tr>
       <tr><td style="padding-right:12px;color:#6b7a8c;">Pay</td><td>{% if job.salary_unknown %}<span style="color:#9a5b00;font-weight:700;">Salary not stated</span>{% else %}{{ job.salary_display }}{% endif %}</td></tr>

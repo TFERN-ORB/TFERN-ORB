@@ -10,6 +10,22 @@ senior_levels: [senior, lead, principal, staff, head, manager]
 # --- contract type (Tom, 2026-12-11: both perm and contract) --------------------------------
 employment_allowed: [perm, contract, ftc, unknown]
 
+# --- priorities (Tom, 2026-12-11: "prioritise £100k+, Fintech / Payments, companies of 10-1000")
+# These don't reject anything: they raise the fit score, so these roles come first in the digest.
+# Excluded employers (giants, big/Indian consultancies) are in excluded_employers.yaml.
+priority:
+  salary: 100000                # stated pay (top of range) reaching this
+  day_rate: 700                 # same ratio as the £70k / £500 floor
+  sectors: [fintech, payments]  # target_brands.yaml `sector`
+  # Roles from job boards have no sector: the advert counts as fintech/payments when it says so.
+  sector_phrases: [fintech, fin-tech, payments company, payments platform, payment platform,
+                   payments provider, payment service provider, payments infrastructure,
+                   payment processing, open banking, digital bank, challenger bank, neobank,
+                   e-money, electronic money institution, card issuing, acquiring]
+  size_min: 10                  # target_brands.yaml `employees` (approximate headcount)
+  size_max: 1000
+  points: {pay: 15, sector: 10, size: 10}
+
 # --- digest / alert ---------------------------------------------------------------------------
 digest_min_fit_score: 0         # every qualifying role goes in; fit only orders them
 digest_cap: 15

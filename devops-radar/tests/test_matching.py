@@ -283,7 +283,7 @@ def test_evaluate_is_idempotent(cfg):
 
 def test_strong_match_end_to_end(cfg):
     j = ev(cfg, desc=AZURE_CORE + "Salary £85,000 - £95,000. Hybrid, 2 days a week in the office.")
-    assert j.rejected_reason is None and is_strong_match(j, cfg.criteria) and j.fit_score >= 90
+    assert j.rejected_reason is None and is_strong_match(j, cfg.criteria) and j.fit_score >= 70
 
 
 def test_rule_change_applies_to_stored_roles(seeded, cfg):
@@ -295,3 +295,43 @@ def test_rule_change_applies_to_stored_roles(seeded, cfg):
     assert refresh_matches(seeded, cfg) == 0
     assert all(j.rejected_reason == "no Terraform in the description"
                for j in seeded.query("source = 'sample' AND employer_type = 'in_house'"))
+
+
+# --- Tom's priorities and excluded employers (2026-12-11) ------------------------------------------
+@pytest.mark.parametrize("employer,reason", [
+    ("HSBC UK Bank plc", "large employer"), ("Lloyds Banking Group", "large employer"),
+    ("Bloomberg L.P.", "large employer"), ("Tata Consultancy Services", "large consultancy"),
+    ("HCLTech", "large consultancy"), ("Capgemini UK", "large consultancy"),
+    ("Accenture", "large consultancy"), ("Deloitte LLP", "large consultancy"),
+])
+def test_excluded_employers(cfg, employer, reason):
+    j = evaluate(Job(source="greenhouse", url="https://example.com/j/1", employer=employer,
+                     title="Senior Platform Engineer", location_raw="London",
+                     description_text=AZURE_CORE + "Salary £90,000."), cfg)
+    assert j.rejected_reason and reason in j.rejected_reason
+
+
+@pytest.mark.parametrize("employer", ["Lloyd's of London", "Marshmallow", "Citizens Advice", "Metaswitch"])
+def test_exclusion_needs_a_whole_word_prefix(cfg, employer):
+    j = evaluate(Job(source="greenhouse", url="https://example.com/j/1", employer=employer,
+                     title="Senior Platform Engineer", location_raw="London",
+                     description_text=AZURE_CORE + "Salary £90,000."), cfg)
+    assert j.rejected_reason is None
+
+
+def test_priorities_raise_the_fit_score(cfg):
+    plain = ev(cfg, desc=AZURE_CORE + "Salary £85,000.")
+    rich = ev(cfg, desc=AZURE_CORE + "We are a fast-growing payments platform. Salary £95,000 - £110,000.")
+    assert plain.fit_reason is None
+    assert rich.fit_reason == "Priority: £100k+, fintech/payments (from the advert)"
+    assert rich.fit_score == plain.fit_score + 25
+
+
+def test_priority_size_and_sector_from_target_brands(cfg):
+    cfg.brands = cfg.brands + [{"name": "Tiny Pay", "ats": "unknown", "sector": "payments", "employees": 120}]
+    if hasattr(cfg, "_brand_index"):
+        del cfg._brand_index
+    j = evaluate(Job(source="greenhouse", url="https://example.com/j/1", employer="Tiny Pay Ltd",
+                     title="Senior Platform Engineer", location_raw="London",
+                     description_text=AZURE_CORE + "Day rate £750."), cfg)
+    assert j.fit_reason == "Priority: £100k+, fintech/payments, 10-1000 staff"

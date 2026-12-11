@@ -104,3 +104,38 @@ def apply_rule_filter(job: Job, criteria: dict[str, Any]) -> Job:
     if not job.rejected_reason:
         job.rejected_reason = rule_reason(job, criteria)
     return job
+
+
+# --- excluded employers (Tom, 2026-12-11: giants and big/Indian consultancies) ----------------
+def excluded_reason(job: Job, excluded: dict[str, list[str]]) -> str | None:
+    """'HSBC' catches 'HSBC UK Bank plc' (whole-word prefix of the normalised name)."""
+    e = normalise_employer(job.employer)
+    labels = {"giant_employers": "large employer", "consultancies": "large consultancy"}
+    for key, label in labels.items():
+        for name in excluded.get(key, []) or []:
+            n = normalise_employer(name)
+            if n and (e == n or e.startswith(n + " ")):
+                return f"excluded employer ({label}): {name}"
+    return None
+
+
+# --- priorities (Tom, 2026-12-11) ------------------------------------------------------------
+def priority_reasons(job: Job, criteria: dict[str, Any], brand: dict[str, Any]) -> list[str]:
+    """Which of Tom's priorities this role meets: £100k+, fintech/payments, 10-1000 staff."""
+    p = criteria.get("priority") or {}
+    out: list[str] = []
+    if job.salary_stated:
+        top = job.salary_max or job.salary_min or 0
+        if (top / 220 >= p.get("day_rate", 700)) if job.salary_period == "daily" else top >= p.get("salary", 100000):
+            out.append("£100k+")
+    sector = brand.get("sector") or job.sector
+    if sector in set(p.get("sectors", [])):
+        out.append("fintech/payments")
+    else:
+        text = f"{job.title}\n{job.description_text}".lower()
+        if any(_word_in(ph.lower(), text) for ph in p.get("sector_phrases", [])):
+            out.append("fintech/payments (from the advert)")
+    size = brand.get("employees")
+    if isinstance(size, int) and p.get("size_min", 10) <= size <= p.get("size_max", 1000):
+        out.append(f"{p.get('size_min', 10)}-{p.get('size_max', 1000)} staff")
+    return out

@@ -12,7 +12,8 @@ from dataclasses import dataclass, field
 from typing import Any, Optional
 
 from devops_radar.config import Config
-from devops_radar.filters import _word_in, apply_agency_filter, meets_pay_floor, rule_reason
+from devops_radar.filters import (_word_in, apply_agency_filter, excluded_reason, meets_pay_floor,
+                                  priority_reasons, rule_reason)
 from devops_radar.models import Job
 from devops_radar.sources.common import location_flags
 
@@ -340,6 +341,8 @@ def evaluate(job: Job, cfg: Config) -> Job:
         v.reasons.append(job.rejected_reason)
     if job.employer_type == "unknown":
         job.employer_type = "in_house"
+    if r := excluded_reason(job, cfg.excluded):
+        v.reasons.append(r)
 
     # Stack.
     job.aks_evidence = find_first(lines, t.aks)
@@ -404,13 +407,16 @@ def evaluate(job: Job, cfg: Config) -> Job:
 
     job.rejected_reason = v.reasons[0] if v.reasons else None
     job.watch_outs = "; ".join(v.watch[:2]) or None
-    job.fit_score = fit_score(job, c)
+    prio = priority_reasons(job, c, cfg.brand(job.employer))
+    job.fit_reason = ("Priority: " + ", ".join(prio)) if prio else None
+    job.fit_score = fit_score(job, c, prio)
     return job
 
 
-def fit_score(job: Job, c: dict[str, Any]) -> int:
-    """Rule-based, for ordering only."""
-    s = 50
+def fit_score(job: Job, c: dict[str, Any], priorities: list[str] | None = None) -> int:
+    """Rule-based, for ordering only. Tom's priorities (£100k+, fintech/payments, 10-1000
+    staff) add `priority.points` each, so those roles sort first."""
+    s = 20
     if job.aks_evidence and not job.aks_inferred:
         s += 20
     elif job.aks_evidence:
@@ -424,4 +430,7 @@ def fit_score(job: Job, c: dict[str, Any]) -> int:
         s += 5
     if job.work_pattern in ("hybrid", "remote"):
         s += 5
+    pts = (c.get("priority") or {}).get("points") or {}
+    for r in priorities or []:
+        s += pts.get("pay" if r.startswith("£") else "sector" if r.startswith("fintech") else "size", 0)
     return max(0, min(100, s))

@@ -1,0 +1,140 @@
+# Employers Tom does not want to see at all (Tom, 2026-12-11): "gigantic businesses like HSBC,
+# Lloyds, Bloomberg", "Indian consultancies like TCS, HCL", "the likes of Capgemini, Accenture
+# and Deloitte". A role from any of these is rejected whatever the source.
+# Matched on the employer name, as a whole-word prefix after normalising ("HSBC" catches
+# "HSBC UK Bank plc"; "Lloyds Bank" does not catch "Lloyd's of London").
+# Gigantic = roughly 10,000+ staff. Firms of 1,000-10,000 are not excluded, just not prioritised.
+
+giant_employers:
+  # Named by Tom
+  - HSBC
+  - Lloyds Bank
+  - Lloyds Banking Group
+  - Bloomberg
+  # Big banks and financial groups
+  - Barclays
+  - NatWest
+  - Royal Bank of Scotland
+  - Santander
+  - Standard Chartered
+  - JPMorgan
+  - JP Morgan
+  - J.P. Morgan
+  - JPMorgan Chase
+  - Chase UK
+  - Goldman Sachs
+  - Morgan Stanley
+  - Citi
+  - Citigroup
+  - Citibank
+  - Deutsche Bank
+  - UBS
+  - BNP Paribas
+  - Societe Generale
+  - Credit Suisse
+  - Bank of America
+  - BlackRock
+  - State Street
+  - BNY
+  - BNY Mellon
+  - Nationwide Building Society
+  - Legal & General
+  - Aviva
+  - Prudential
+  - Admiral
+  - Direct Line
+  - Allianz
+  - AXA
+  - Zurich
+  - WTW
+  - Willis Towers Watson
+  - Marsh
+  - Aon
+  - Howden
+  - Experian
+  - Equifax
+  - TransUnion
+  - London Stock Exchange Group
+  - LSEG
+  - Refinitiv
+  - Thomson Reuters
+  - Reuters
+  - S&P Global
+  - Moody's
+  - Fidelity International
+  # Big payments
+  - Visa
+  - Mastercard
+  - American Express
+  - PayPal
+  - Fiserv
+  - FIS
+  - Worldpay
+  - Global Payments
+  - Revolut
+  - Wise
+  # Big tech
+  - Microsoft
+  - Amazon
+  - Amazon Web Services
+  - Google
+  - Meta
+  - Apple
+  - Oracle
+  - IBM
+  - Salesforce
+  - SAP
+
+consultancies:
+  # Indian IT consultancies (Tom named TCS and HCL)
+  - TCS
+  - Tata Consultancy Services
+  - HCL
+  - HCLTech
+  - HCL Technologies
+  - Infosys
+  - Wipro
+  - Tech Mahindra
+  - Cognizant
+  - LTIMindtree
+  - LTI
+  - Mindtree
+  - Mphasis
+  - Hexaware
+  - Persistent Systems
+  - Zensar
+  - Coforge
+  - Birlasoft
+  - NIIT Technologies
+  - Larsen & Toubro Infotech
+  - Happiest Minds
+  - Sonata Software
+  - Cyient
+  - KPIT
+  # Large global consultancies (Tom named Capgemini, Accenture, Deloitte)
+  - Capgemini
+  - Accenture
+  - Avanade
+  - Deloitte
+  - PwC
+  - PricewaterhouseCoopers
+  - EY
+  - Ernst & Young
+  - KPMG
+  - CGI
+  - Atos
+  - Eviden
+  - DXC
+  - DXC Technology
+  - NTT Data
+  - Fujitsu
+  - Kyndryl
+  - Sopra Steria
+  - Capita
+  - Endava
+  - EPAM
+  - Globant
+  - Publicis Sapient
+  - Thoughtworks
+  - BearingPoint
+  - Computacenter

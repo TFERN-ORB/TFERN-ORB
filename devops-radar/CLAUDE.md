@@ -24,6 +24,17 @@ subject to the pay rule (juniors/graduates/interns are dropped: they can't meet 
 - Location: only London (on-site or hybrid) or remote within the UK. "Remote EMEA/Europe" is
   out unless the UK is named.
 - Recruitment-agency postings (blocklist + phrases like "on behalf of our client"). In-house only.
+- Employers Tom doesn't want to see (Tom, 2026-12-11): giants ("HSBC, Lloyds, Bloomberg"),
+  Indian consultancies ("TCS, HCL") and big consultancies ("Capgemini, Accenture, Deloitte").
+  List in `config/excluded_employers.yaml` (giant = roughly 10,000+ staff); rejected from every
+  source. Firms of 1,000-10,000 are not excluded, only not prioritised.
+
+**Priorities** (Tom, 2026-12-11; `priority` in `config/criteria.yaml`): **£100k+** (or £700/day),
+**fintech / payments**, companies of **10-1000 staff**. They reject nothing: each one met adds
+points to the fit score, so these roles come first in the digest, and the card says which
+were met ("Priority: £100k+, fintech/payments"). Sector and size come from the employer's
+target_brands.yaml entry (`sector`, approximate `employees`); for other sources, fintech/payments
+is read from the advert's wording. Strong match (instant alert) is unchanged by priorities.
 
 **Contract type:** both perm and contract (FTC too).
 **Pay:** Senior or above (senior, lead, principal, staff, head, manager) at any pay; otherwise
@@ -54,7 +65,7 @@ is committed. Own go-live switch `DEVOPS_RADAR_GO_LIVE` (Rachel's `RADAR_GO_LIVE
    `pipeline.refresh_matches` re-judges every non-closed role each run. Tested on adverts
    written in the style of real ones (tests/test_matching.py); real saved adverts come with
    phase 3 (this session's network blocked the ATS APIs, 2026-12-11).
-3. Target employers: Azure-heavy UK list → `discover` + `ats-detect` → coverage report.
+3. Target employers: fintech/payments-first UK list (rebuilt for the priorities, 2026-12-11) → `discover` + `ats-detect` → coverage report.
 4. X-ray search with this radar's own budget (see below).
 5. Reed + Adzuna with DevOps fixtures (skipped with a warning if keys are missing).
 6. Liveness checker (fetch each role's own page) + sent record.
